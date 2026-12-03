@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Media;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -21,6 +22,7 @@ namespace FirelockCompanion
 
         private ModList loadedMods;
         private bool modifiedModsList = false;
+        private bool missingContentWarned = false;
 
         public CustomContentManager()
         {
@@ -80,11 +82,24 @@ namespace FirelockCompanion
             // To do: add "Apply & Restart" button and "Quit" button
         }
 
-        private void ToggleMod()
+        private void EnableNode(TreeNode node)
         {
-            // Pass in a mod (string?) and move it to whichever ModList category it's not currently in
-            // Maybe keep enable and disable seperate? Since there are two different buttons
-            // Maybe pass true/false instead and update to that
+            modifiedModsList = true;
+
+            disabledModsTree.Nodes.Remove(node);
+            disabledModsTree.SelectedNode = null; // To prevent multi-clicking
+            enabledModsTree.Nodes.Add(node);
+            enabledModsTree.SelectedNode = node;
+        }
+
+        private void DisableNode(TreeNode node)
+        {
+            modifiedModsList = true;
+
+            enabledModsTree.Nodes.Remove(node);
+            enabledModsTree.SelectedNode = null; // To prevent multi-clicking
+            disabledModsTree.Nodes.Add(node);
+            disabledModsTree.SelectedNode = node;
         }
 
         public void LoadUnloadedMods()
@@ -100,50 +115,81 @@ namespace FirelockCompanion
                 return;
             }
 
+            if (loadedMods == null) return;
+
             // This basically gets all the json files except the manifest file
             var modFiles = Directory.GetFiles(contentPath, "*.json")
-                .Where(file => !Path.GetFileName(file) 
+                .Where(file => !Path.GetFileName(file)
                 .Equals("mods.manifest.json", StringComparison.OrdinalIgnoreCase))
                 .Select(Path.GetFileNameWithoutExtension)
                 .ToList();
 
-            // Check each mod against the loaded manifest
+            // Add mods not currently in the manifest
             foreach (string mod in modFiles)
             {
                 if (!loadedMods.enabled.Contains(mod) && !loadedMods.disabled.Contains(mod))
                 {
-                   loadedMods.disabled.Add(mod);
+                    loadedMods.disabled.Add(mod);
                 }
+            }
+
+            var removedMods = loadedMods.enabled
+                .Concat(loadedMods.disabled)
+                .Where(mod => !modFiles.Contains(mod))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            // Delete mods that are in the manifest, but not the folder
+            loadedMods.enabled.RemoveAll(mod => !modFiles.Contains(mod));
+            loadedMods.disabled.RemoveAll(mod => !modFiles.Contains(mod));
+
+            if (removedMods.Count > 0 && !missingContentWarned)
+            {
+                missingContentWarned = true;
+                MessageBox.Show($"The following custom content was removed from the manifest because their files could not be found:\n\n{string.Join(", ", removedMods)}", "Missing Content", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
         }
 
         private void enableButton_Click(object sender, EventArgs e)
         {
-            // Get currently selected mod in disabledModsTree and move it to enabled
-            // Ensure not null
             TreeNode? node = disabledModsTree.SelectedNode;
-            if (node == null) return;
+            if (node == null)
+            {
+                SystemSounds.Exclamation.Play();
+                return;
+            }
 
-            disabledModsTree.Nodes.Remove(node);
-            enabledModsTree.Nodes.Add(node);
-            enabledModsTree.SelectedNode = node;
+            EnableNode(node);
         }
 
         private void disableButton_Click(object sender, EventArgs e)
         {
-            // See able but disable
             TreeNode? node = enabledModsTree.SelectedNode;
-            if (node == null) return;
+            if (node == null)
+            {
+                SystemSounds.Exclamation.Play();
+                return;
+            }
 
-            enabledModsTree.Nodes.Remove(node);
-            disabledModsTree.Nodes.Add(node);
-            disabledModsTree.SelectedNode = node;
+            DisableNode(node);
         }
 
         private void refreshButton_Click(object sender, EventArgs e)
         {
             // Warn if modifiedModList is true
             ReloadModsList();
+        }
+
+        private void enabledModsTree_NodeMouseDoubleClick(object sender, TreeNodeMouseClickEventArgs e)
+        {
+            TreeNode? node = enabledModsTree.SelectedNode;
+            DisableNode(node); // "But... but... but couldn't this be null??" asks the compiler. NO. How would you double click on a node that doesn't exist??
+        }
+
+        private void disabledModsTree_NodeMouseDoubleClick(object sender, TreeNodeMouseClickEventArgs e)
+        {
+            TreeNode? node = disabledModsTree.SelectedNode;
+            EnableNode(node);
         }
     }
 }

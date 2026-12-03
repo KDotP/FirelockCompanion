@@ -64,6 +64,7 @@
             enabledModsTree.Name = "enabledModsTree";
             enabledModsTree.Size = new Size(523, 144);
             enabledModsTree.TabIndex = 1;
+            enabledModsTree.NodeMouseDoubleClick += enabledModsTree_NodeMouseDoubleClick;
             // 
             // disabledModsTree
             // 
@@ -71,6 +72,7 @@
             disabledModsTree.Name = "disabledModsTree";
             disabledModsTree.Size = new Size(523, 168);
             disabledModsTree.TabIndex = 2;
+            disabledModsTree.NodeMouseDoubleClick += disabledModsTree_NodeMouseDoubleClick;
             // 
             // enableButton
             // 
@@ -191,7 +193,7 @@
             MinimizeBox = false;
             Name = "CustomContentManager";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "CustomContentManager";
+            Text = "Custom Content Manager";
             ((System.ComponentModel.ISupportInitialize)hotDogImage).EndInit();
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel1.PerformLayout();
