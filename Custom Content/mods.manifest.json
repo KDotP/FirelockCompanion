@@ -1,9 +1,9 @@
 {
   "enabled": [
-    "mod1.json",
-    "mod3.json"
+    "mod1",
+    "mod3"
   ],
   "disabled": [
-    "mod2.json"
+    "mod2"
   ]
 }

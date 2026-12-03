@@ -264,5 +264,11 @@ namespace FirelockCompanion
                 UseShellExecute = true
             });
         }
+
+        private void modManagerButton_Click(object sender, EventArgs e)
+        {
+            CustomContentManager manager = new CustomContentManager();
+            manager.Show();
+        }
     }
 }

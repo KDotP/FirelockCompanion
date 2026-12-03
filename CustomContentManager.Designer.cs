@@ -35,8 +35,8 @@
             enableButton = new Button();
             disableButton = new Button();
             splitContainer1 = new SplitContainer();
-            titleTextbox = new TextBox();
-            button3 = new Button();
+            label3 = new Label();
+            refreshButton = new Button();
             label2 = new Label();
             label1 = new Label();
             pizzaDogImage = new PictureBox();
@@ -108,8 +108,8 @@
             // 
             // splitContainer1.Panel1
             // 
-            splitContainer1.Panel1.Controls.Add(titleTextbox);
-            splitContainer1.Panel1.Controls.Add(button3);
+            splitContainer1.Panel1.Controls.Add(label3);
+            splitContainer1.Panel1.Controls.Add(refreshButton);
             // 
             // splitContainer1.Panel2
             // 
@@ -125,27 +125,26 @@
             splitContainer1.SplitterDistance = 25;
             splitContainer1.TabIndex = 5;
             // 
-            // titleTextbox
+            // label3
             // 
-            titleTextbox.Anchor = AnchorStyles.Top;
-            titleTextbox.BackColor = SystemColors.Control;
-            titleTextbox.BorderStyle = BorderStyle.None;
-            titleTextbox.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            titleTextbox.Location = new Point(167, 0);
-            titleTextbox.Name = "titleTextbox";
-            titleTextbox.Size = new Size(211, 22);
-            titleTextbox.TabIndex = 1;
-            titleTextbox.Text = "Custom Content Manager";
-            titleTextbox.TextAlign = HorizontalAlignment.Center;
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
+            label3.Location = new Point(181, 1);
+            label3.Name = "label3";
+            label3.Size = new Size(198, 21);
+            label3.TabIndex = 2;
+            label3.Text = "Custom Content Manager";
+            label3.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // button3
+            // refreshButton
             // 
-            button3.Location = new Point(469, -1);
-            button3.Name = "button3";
-            button3.Size = new Size(75, 23);
-            button3.TabIndex = 0;
-            button3.Text = "↻ Refresh";
-            button3.UseVisualStyleBackColor = true;
+            refreshButton.Location = new Point(469, -1);
+            refreshButton.Name = "refreshButton";
+            refreshButton.Size = new Size(75, 23);
+            refreshButton.TabIndex = 0;
+            refreshButton.Text = "↻ Refresh";
+            refreshButton.UseVisualStyleBackColor = true;
+            refreshButton.Click += refreshButton_Click;
             // 
             // label2
             // 
@@ -191,6 +190,7 @@
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "CustomContentManager";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "CustomContentManager";
             ((System.ComponentModel.ISupportInitialize)hotDogImage).EndInit();
             splitContainer1.Panel1.ResumeLayout(false);
@@ -211,10 +211,10 @@
         private Button enableButton;
         private Button disableButton;
         private SplitContainer splitContainer1;
-        private TextBox titleTextbox;
-        private Button button3;
+        private Button refreshButton;
         private Label label1;
         private Label label2;
         private PictureBox pizzaDogImage;
+        private Label label3;
     }
 }

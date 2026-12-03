@@ -39,6 +39,7 @@
             label2 = new Label();
             versionLabel = new Label();
             versionControlLinkLabel = new Label();
+            modManagerButton = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -143,11 +144,25 @@
             versionControlLinkLabel.Text = "Checking...";
             versionControlLinkLabel.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // modManagerButton
+            // 
+            modManagerButton.Anchor = AnchorStyles.Bottom;
+            modManagerButton.AutoSize = true;
+            modManagerButton.BackColor = Color.Transparent;
+            modManagerButton.Location = new Point(170, 282);
+            modManagerButton.Name = "modManagerButton";
+            modManagerButton.Size = new Size(115, 25);
+            modManagerButton.TabIndex = 10;
+            modManagerButton.Text = "Mods Loaded: 0";
+            modManagerButton.UseVisualStyleBackColor = false;
+            modManagerButton.Click += modManagerButton_Click;
+            // 
             // StartUpMenu
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(460, 304);
+            Controls.Add(modManagerButton);
             Controls.Add(versionControlLinkLabel);
             Controls.Add(versionLabel);
             Controls.Add(label2);
@@ -181,5 +196,6 @@
         private Label label2;
         private Label versionLabel;
         private Label versionControlLinkLabel;
+        private Button modManagerButton;
     }
 }
