@@ -149,11 +149,11 @@
             modManagerButton.Anchor = AnchorStyles.Bottom;
             modManagerButton.AutoSize = true;
             modManagerButton.BackColor = Color.Transparent;
-            modManagerButton.Location = new Point(170, 282);
+            modManagerButton.Location = new Point(148, 279);
             modManagerButton.Name = "modManagerButton";
-            modManagerButton.Size = new Size(115, 25);
+            modManagerButton.Size = new Size(162, 25);
             modManagerButton.TabIndex = 10;
-            modManagerButton.Text = "Mods Loaded: 0";
+            modManagerButton.Text = "Mod Manager (NA Loaded)";
             modManagerButton.UseVisualStyleBackColor = false;
             modManagerButton.Click += modManagerButton_Click;
             // 

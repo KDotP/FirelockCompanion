@@ -208,7 +208,7 @@ namespace FirelockCompanion
         {
             if (modifiedModsList)
             {
-                DialogResult modifiedWarn = MessageBox.Show("You have unsaved changes to your mod manifest.\nSave now?", "Exiting Editor", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+                DialogResult modifiedWarn = MessageBox.Show("You have unsaved changes to your mod manifest.\nSave before exiting?", "Exiting Editor", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
                 if (modifiedWarn == DialogResult.Yes)
                 {
                     UpdateModManifest();

@@ -34,6 +34,7 @@ namespace FirelockCompanion
             InitializeComponent();
             LoadConfig();
             LoadManifest();
+            LoadModManifest();
             if (!versionControlEnabled)
             {
                 versionLabel.Visible = false;
@@ -188,7 +189,7 @@ namespace FirelockCompanion
                 {
                     string jsonContent = File.ReadAllText(manifestPath);
                     var manifestData = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, object>>(jsonContent);
-                    if (manifestData == null) return;
+                    if (manifestData == null) return; // Did I really need this?
                     if (manifestData.ContainsKey("version"))
                     {
                         version = manifestData["version"].ToString();
@@ -198,6 +199,30 @@ namespace FirelockCompanion
                 {
                     MessageBox.Show($"Error reading manifest: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
+            }
+            
+        }
+
+        private void LoadModManifest()
+        {
+            string modManifestPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Custom Content/mods.manifest.json");
+            if (File.Exists(modManifestPath))
+            {
+                try
+                {
+                    string jsonContent = File.ReadAllText(modManifestPath);
+                    var modManifestData = JsonDocument.Parse(jsonContent);
+                    int modsLoaded = modManifestData.RootElement.GetProperty("enabled").GetArrayLength();
+                    modManagerButton.Text = $"Mod Manager ({modsLoaded} Loaded)";
+                }
+                catch
+                {
+                    modManagerButton.Text = "Mod Manager (Error)";
+                }
+            }
+            else
+            {
+                modManagerButton.Text = "Mod Manager (No Manifest)";
             }
         }
 
@@ -269,6 +294,10 @@ namespace FirelockCompanion
         {
             CustomContentManager manager = new CustomContentManager();
             manager.Show();
+            manager.FormClosed += (s, args) =>
+            {
+                LoadModManifest(); // Refresh the mod manifest when the manager closes
+            };
         }
     }
 }
