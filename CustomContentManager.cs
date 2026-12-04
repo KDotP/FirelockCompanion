@@ -23,11 +23,13 @@ namespace FirelockCompanion
         private ModList loadedMods;
         private bool modifiedModsList = false;
         private bool missingContentWarned = false;
+        private string manifestPath;
 
         public CustomContentManager()
         {
             InitializeComponent();
             pizzaDogImage.Image?.RotateFlip(RotateFlipType.Rotate180FlipY); // Why is there no option for this in the editor??
+            manifestPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Custom Content/mods.manifest.json");
             ReloadModsList();
         }
 
@@ -47,10 +49,6 @@ namespace FirelockCompanion
 
         private void LoadModManifest()
         {
-            // Load mods.manifest.json from \Custom Content
-            // Bind info to ModList loadedMods
-            // To do: verify all listed mods exist in the folder, removing ones that do not exist
-            string manifestPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Custom Content/mods.manifest.json");
             if (!File.Exists(manifestPath))
             {
                 MessageBox.Show($"mods.manifest.json file not found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -78,8 +76,21 @@ namespace FirelockCompanion
 
         private void UpdateModManifest()
         {
-            // Before restarting app, update the mods.manifest.json file to reflect changes
-            // To do: add "Apply & Restart" button and "Quit" button
+            ModList newModList = new ModList();
+            foreach (TreeNode node in enabledModsTree.Nodes)
+            {
+                newModList.enabled.Add(node.Text);
+            }
+            foreach (TreeNode node in disabledModsTree.Nodes)
+            {
+                newModList.disabled.Add(node.Text);
+            }
+
+            string modsJson = JsonSerializer.Serialize(newModList);
+            File.WriteAllText(manifestPath, modsJson);
+
+            modifiedModsList = false;
+            MessageBox.Show("Mods manifest successfully saved!", "Manifest Save", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void EnableNode(TreeNode node)
@@ -145,7 +156,8 @@ namespace FirelockCompanion
 
             if (removedMods.Count > 0 && !missingContentWarned)
             {
-                missingContentWarned = true;
+                modifiedModsList = true; // Removing missing files should request a save when exiting
+                missingContentWarned = true; // Supress warnings when reloading
                 MessageBox.Show($"The following custom content was removed from the manifest because their files could not be found:\n\n{string.Join(", ", removedMods)}", "Missing Content", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
         }
@@ -191,5 +203,25 @@ namespace FirelockCompanion
             TreeNode? node = disabledModsTree.SelectedNode;
             EnableNode(node);
         }
+
+        private void exitButton_Click(object sender, EventArgs e)
+        {
+            if (modifiedModsList)
+            {
+                DialogResult modifiedWarn = MessageBox.Show("You have unsaved changes to your mod manifest.\nSave now?", "Exiting Editor", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+                if (modifiedWarn == DialogResult.Yes)
+                {
+                    UpdateModManifest();
+                }
+                else if (modifiedWarn == DialogResult.Cancel)
+                {
+                    return;
+                }
+            }
+
+            Close();
+        }
+
+        private void saveButton_Click(object sender, EventArgs e) => UpdateModManifest();
     }
 }

@@ -40,10 +40,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Custom Content\Example_Army_Disabled.json">
+    <None Update="Custom Content\Example_Army.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Custom Content\Felidae_Verteidigungsministerium_Disabled.json">
+    <None Update="Custom Content\Felidae_Verteidigungsministerium.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Custom Content\mods.manifest.json">

@@ -56,6 +56,7 @@ partial class ArmyBuilder
         viewToolStripMenuItem = new ToolStripMenuItem();
         armyStatsToolStripMenuItem = new ToolStripMenuItem();
         asTextToolStripMenuItem = new ToolStripMenuItem();
+        hitCalculatorToolStripMenuItem = new ToolStripMenuItem();
         pointsLabel = new Label();
         factionNameLabel = new Label();
         armyNameLabel = new Label();
@@ -88,7 +89,6 @@ partial class ArmyBuilder
         detailsTextBox = new RichTextBox();
         availableUnitsMenu = new ContextMenuStrip(components);
         addUnitToolStripMenuItem = new ToolStripMenuItem();
-        hitCalculatorToolStripMenuItem = new ToolStripMenuItem();
         ((System.ComponentModel.ISupportInitialize)initalSplit).BeginInit();
         initalSplit.Panel1.SuspendLayout();
         initalSplit.Panel2.SuspendLayout();
@@ -138,7 +138,7 @@ partial class ArmyBuilder
         initalSplit.Panel2.Controls.Add(allUnitsSplit);
         initalSplit.Size = new Size(1013, 637);
         initalSplit.SplitterDistance = 56;
-        initalSplit.TabIndex = 0;
+        initalSplit.TabIndex = 10;
         // 
         // commandRibbon
         // 
@@ -309,16 +309,24 @@ partial class ArmyBuilder
         // 
         armyStatsToolStripMenuItem.CheckOnClick = true;
         armyStatsToolStripMenuItem.Name = "armyStatsToolStripMenuItem";
-        armyStatsToolStripMenuItem.Size = new Size(180, 22);
+        armyStatsToolStripMenuItem.Size = new Size(147, 22);
         armyStatsToolStripMenuItem.Text = "Army Stats";
         armyStatsToolStripMenuItem.Click += armyStatsToolStripMenuItem_Click;
         // 
         // asTextToolStripMenuItem
         // 
         asTextToolStripMenuItem.Name = "asTextToolStripMenuItem";
-        asTextToolStripMenuItem.Size = new Size(180, 22);
+        asTextToolStripMenuItem.Size = new Size(147, 22);
         asTextToolStripMenuItem.Text = "As Text";
         asTextToolStripMenuItem.Click += asTextToolStripMenuItem_Click;
+        // 
+        // hitCalculatorToolStripMenuItem
+        // 
+        hitCalculatorToolStripMenuItem.CheckOnClick = true;
+        hitCalculatorToolStripMenuItem.Name = "hitCalculatorToolStripMenuItem";
+        hitCalculatorToolStripMenuItem.Size = new Size(147, 22);
+        hitCalculatorToolStripMenuItem.Text = "Hit Calculator";
+        hitCalculatorToolStripMenuItem.Click += hitCalculatorToolStripMenuItem_Click;
         // 
         // pointsLabel
         // 
@@ -718,14 +726,6 @@ partial class ArmyBuilder
         addUnitToolStripMenuItem.Name = "addUnitToolStripMenuItem";
         addUnitToolStripMenuItem.Size = new Size(121, 22);
         addUnitToolStripMenuItem.Text = "Add Unit";
-        // 
-        // hitCalculatorToolStripMenuItem
-        // 
-        hitCalculatorToolStripMenuItem.CheckOnClick = true;
-        hitCalculatorToolStripMenuItem.Name = "hitCalculatorToolStripMenuItem";
-        hitCalculatorToolStripMenuItem.Size = new Size(180, 22);
-        hitCalculatorToolStripMenuItem.Text = "Hit Calculator";
-        hitCalculatorToolStripMenuItem.Click += hitCalculatorToolStripMenuItem_Click;
         // 
         // ArmyBuilder
         // 

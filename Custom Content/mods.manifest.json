@@ -1,9 +1,8 @@
 {
   "enabled": [
-    "mod1",
-    "mod3"
+
   ],
   "disabled": [
-    "mod2"
+    
   ]
 }

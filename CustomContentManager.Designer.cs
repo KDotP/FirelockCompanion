@@ -35,9 +35,11 @@
             enableButton = new Button();
             disableButton = new Button();
             splitContainer1 = new SplitContainer();
+            saveButton = new Button();
+            exitButton = new Button();
             label3 = new Label();
-            refreshButton = new Button();
             label2 = new Label();
+            refreshButton = new Button();
             label1 = new Label();
             pizzaDogImage = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)hotDogImage).BeginInit();
@@ -110,12 +112,14 @@
             // 
             // splitContainer1.Panel1
             // 
+            splitContainer1.Panel1.Controls.Add(saveButton);
+            splitContainer1.Panel1.Controls.Add(exitButton);
             splitContainer1.Panel1.Controls.Add(label3);
-            splitContainer1.Panel1.Controls.Add(refreshButton);
             // 
             // splitContainer1.Panel2
             // 
             splitContainer1.Panel2.Controls.Add(label2);
+            splitContainer1.Panel2.Controls.Add(refreshButton);
             splitContainer1.Panel2.Controls.Add(label1);
             splitContainer1.Panel2.Controls.Add(enabledModsTree);
             splitContainer1.Panel2.Controls.Add(disableButton);
@@ -127,37 +131,57 @@
             splitContainer1.SplitterDistance = 25;
             splitContainer1.TabIndex = 5;
             // 
+            // saveButton
+            // 
+            saveButton.Location = new Point(469, -1);
+            saveButton.Name = "saveButton";
+            saveButton.Size = new Size(75, 23);
+            saveButton.TabIndex = 4;
+            saveButton.Text = "🖫 Save";
+            saveButton.UseVisualStyleBackColor = true;
+            saveButton.Click += saveButton_Click;
+            // 
+            // exitButton
+            // 
+            exitButton.Location = new Point(-1, -1);
+            exitButton.Name = "exitButton";
+            exitButton.Size = new Size(68, 23);
+            exitButton.TabIndex = 3;
+            exitButton.Text = "🢠 Exit";
+            exitButton.UseVisualStyleBackColor = true;
+            exitButton.Click += exitButton_Click;
+            // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            label3.Location = new Point(181, 1);
+            label3.Location = new Point(181, -1);
             label3.Name = "label3";
             label3.Size = new Size(198, 21);
             label3.TabIndex = 2;
             label3.Text = "Custom Content Manager";
             label3.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 12F, FontStyle.Underline, GraphicsUnit.Point, 0);
+            label2.Location = new Point(237, 199);
+            label2.Name = "label2";
+            label2.Size = new Size(70, 21);
+            label2.TabIndex = 5;
+            label2.Text = "Disabled";
+            label2.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // refreshButton
             // 
-            refreshButton.Location = new Point(469, -1);
+            refreshButton.Location = new Point(235, 168);
             refreshButton.Name = "refreshButton";
             refreshButton.Size = new Size(75, 23);
             refreshButton.TabIndex = 0;
             refreshButton.Text = "↻ Refresh";
             refreshButton.UseVisualStyleBackColor = true;
             refreshButton.Click += refreshButton_Click;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 12F, FontStyle.Underline, GraphicsUnit.Point, 0);
-            label2.Location = new Point(236, 199);
-            label2.Name = "label2";
-            label2.Size = new Size(70, 21);
-            label2.TabIndex = 5;
-            label2.Text = "Disabled";
-            label2.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // label1
             // 
@@ -218,5 +242,7 @@
         private Label label2;
         private PictureBox pizzaDogImage;
         private Label label3;
+        private Button exitButton;
+        private Button saveButton;
     }
 }
