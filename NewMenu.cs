@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -20,6 +21,13 @@ namespace FirelockCompanion
         public string ArmyName { get; private set; }
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public int SelectedPoints { get; private set; }
+
+        // Needs both to properly compile I think idk I'm tired
+        private class CustomFactions
+        {
+            public List<string> enabled { get; set; } = new List<string>();
+            public List<string> disabled { get; set; } = new List<string>();
+        }
 
         public NewMenu()
         {
@@ -40,15 +48,13 @@ namespace FirelockCompanion
                 // Custom content loader
                 try
                 {
-                    string[] customContentFiles = Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, "Custom Content"));
-                    for (int i = 0; i < customContentFiles.Length; i++)
+                    string modManifestPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Custom Content/mods.manifest.json");
+                    string json = File.ReadAllText(modManifestPath);
+                    List<string> loadedMods = JsonSerializer.Deserialize<CustomFactions>(json).enabled;
+                    foreach(string mod in loadedMods)
                     {
-                        if (customContentFiles[i].ToLower().Contains("disabled"))
-                            continue;
-                        if (!customContentFiles[i].EndsWith(".json"))
-                            continue;
-                        string customString = System.IO.File.ReadAllText(customContentFiles[i]) ?? "null";
-
+                        string modPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, $"Custom Content/{mod}.json");
+                        string customString = System.IO.File.ReadAllText(modPath) ?? "null";
                         if (customString != "null")
                         {
                             GameData customData = System.Text.Json.JsonSerializer.Deserialize<GameData>(customString);
@@ -58,7 +64,7 @@ namespace FirelockCompanion
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Error loading custom content: {ex.Message}", "Custom Content Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"Error loading custom content. Check Mod Manager.\n{ex.Message}", "Custom Content Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
 
                 factionBox.Items.Clear();
