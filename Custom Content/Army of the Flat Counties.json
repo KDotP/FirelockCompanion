@@ -1,0 +1,1041 @@
+{
+    "keywords": {
+        "Camo Nets": "This unit gains ambush when it is in terrain that only provides the benefit of cover or partial shadow, but does not provide ambush. This also applies to fields. \nThis ambush is lost when the unit and desanting or embarked infantry fire a non Discreet weapon, or if the unit is spotted by Sense or Designators. Infantry units desanting on this unit also benefit from the ambush Camo Nets provides. \nIn the Fire Phase, a friendly infantry unit in basal contact of a vehicle with Camo Nets may take a discreet fire action (non stationary) to re-arrange the Camo Nets and allow the vehicle to benefit from them again. This action may only be done if the vehicle is not currently being spotted.",
+        "Fearful": "When this unit reaches six pin tokens during the Fire Phase, the unit must roll a 4+ check on a D6 to either burrow or panic. \nIf a unit with six pin tokens is within 6” of a Fearless unit, it may reroll its check only once per Fire Phase. \nOn a success, place a burrowed token on the unit. When a unit gains a burrowed token, it receives a -1 Cover modifier cumulative with the terrain the unit is placed on without exceeding a -2 Cover modifier. This cover lasts until the beginning of the Support Phase, remove the burrowed token. \nOn a failure, place a panicked token on the unit. When a unit gains a panicked token it must make an obligatory move at the beginning of the Maneuver Phase to sprint in a straight line away from the line of sight of the closest enemy unit, if it has not fired at stationary accuracy. This move occurs before any other unit moves, including Berserk luparic units, ignores pin tokens and always sprints even after firing at moving accuracy, and does not cost command tokens. This effect lasts until the beginning of the Support Phase, remove the panicked token. \nWhen a panicked unit enters close combat it can only try to retreat unless a non panicked friendly unit is participating in the same close combat instance.",
+        "Passenger Operated": "Embarked units may choose to use this weapon for their fire action instead of any of their own weapons. Fire actions conducted this way do not reveal the embarked unit. \nThis action may only be made once per round in the Close Combat phase.",
+        "Rapid Advance": "This unit does not lose its ability to sprint in the Maneuver Phase after firing at moving accuracy."
+    },
+    "formats": {
+        "Army of the Flat Counties": {
+            "group_name": "Grúpa X",
+            "save_name": "lago"
+        }
+    },
+    "factions": {
+        "Army of the Flat Counties": [
+            {
+                "id": "lago_sectional_commander",
+                "name": "Sectional Commander",
+                "subname": "Command Team",
+                "type": "TACOM",
+                "class": "TACOM",
+                "cost": 0,
+                "unit_stats": "Inf, H1, S24\", M5\", Q4, T1-/1-/1-, C3",
+                "keywords": [ "Brigade (3, 8\")", "Fearless", "Rapid Advance" ],
+                "bonus_traits": "All units targeted in a brigade (including self) lose all pin tokens.",
+                "weapons": [
+                    {
+                        "name": "RAC-58 7.5mm Battle Rifle",
+                        "weapon_stats": "All, R10\", A4+/4+, S1/1+, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "LGL-64 40mm Lateral Grenade Launcher",
+                        "weapon_stats": "R8\", D1, Ammo 2",
+                        "keywords": [ "Underbarrel (RAC-58)" ],
+                        "ammos": [
+                            {
+                                "name": "40mm HEDP",
+                                "ammo_stats": "Inf/Vec, A*, S5/1+, D1",
+                                "keywords": [ "Shaped Charge", "Slow Round" ]
+                            },
+                            {
+                                "name": "40mm Smoke",
+                                "ammo_stats": "Gnd, A++/++, D1",
+                                "keywords": [ "No CC", "Smoke (2\")" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_warren_coordinator",
+                "name": "Warren Coordinator",
+                "subname": "Reinforcement Command Team",
+                "type": "TACOM",
+                "class": "TACOM",
+                "cost": 15,
+                "unit_stats": "Inf, H1, S24\", M4\", Q5, T1+/1/1-, C5",
+                "keywords": [ "Brigade (2, 4\")", "Fearless", "Rapid Advance" ],
+                "bonus_traits": "While this unit is alive, regardless of quantity, Combat Sappers and Conscripts increase their quality by 1. Only Warren Coordinators may call a Reinforcement mission.",
+                "weapons": [
+                    {
+                        "name": "EC-60 18mm Shotgun",
+                        "weapon_stats": "Inf/Vec, R6\", A3+/3+",
+                        "keywords": [ "Small Arm" ],
+                        "ammos": [
+                            {
+                                "name": "18mm Buckshot",
+                                "ammo_stats": "S1-/1+, D2",
+                                "keywords": []
+                            },
+                            {
+                                "name": "18mm Slug",
+                                "ammo_stats": "S1+/2, D1",
+                                "keywords": []
+                            }
+                        ]
+                    },
+                    {
+                        "name": "RSR-E-64 80mm Incendiary Launcher",
+                        "weapon_stats": "Inf/Vec, R16\", A3+/xx, S1+/1+, D1, Ammo 2",
+                        "keywords": [ "Air-Filling", "Ignore Cover (2)", "No CC (Inf.)", "Rear Attack" ]
+                    },
+                    {
+                        "name": "EXQ-76 Chemical Explosive",
+                        "weapon_stats": "Vec, R0\", A1+/1+, S10/10, D1, Ammo 1",
+                        "keywords": [ "Melee" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_lumber_c",
+                "name": "TDR-3C \"Lumber C\"",
+                "subname": "Mobile Command Post",
+                "type": "TACOM",
+                "class": "TACOM",
+                "cost": 20,
+                "unit_stats": "Vec (W), H2, S32\", M10\", Q4, T5/4/4, C4",
+                "keywords": [ "Active Protection (1)", "Amphibious", "Brigade (2, 12\")", "Camo Nets", "PC (1, sides)" ],
+                "weapons": [
+                    {
+                        "name": "AC-54 20mm Autocannon",
+                        "weapon_stats": "All, R32\", A4+/5+, S4/6, D2, Ammo 4",
+                        "keywords": [ "No CC (Inf.)", "Turret" ]
+                    },
+                    {
+                        "name": "AMPG-50 7.5mm Machine Gun",
+                        "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+                        "keywords": [ "Passenger Operated", "Turret" ]
+                    },
+                    {
+                        "name": "ITP-68 Bearing Transmitter",
+                        "weapon_stats": "All, R32\", A++/++, D1",
+                        "keywords": [ "Designator", "Discreet", "Turret" ]
+                    },
+                    {
+                        "name": "DH-56 60mm Smoke Launchers",
+                        "weapon_stats": "Gnd, R0\", A++/++, D1, Ammo 1",
+                        "keywords": [ "Light Indirect (0)", "No CC", "Smoke (2\")", "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_conscripts",
+                "name": "Conscripts",
+                "subname": "Reserve Squad",
+                "type": "Infantry",
+                "class": "Line Units",
+                "cost": 5,
+                "unit_stats": "Inf (S), H1, S24\", M5\", Q1, T1-/1-/1-",
+                "keywords": [ "Fearful" ],
+                "weapons": [
+                    {
+                        "name": "SF-40 9mm SMG",
+                        "weapon_stats": "All, R8\", A5+/5+, S1-/1, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "Makeshift Incendiary Explosives",
+                        "weapon_stats": "Inf/Vec, R0\", A4+/4+, S1+/1+, D2, Ammo 2",
+                        "keywords": [ "Melee", "Rear Attack" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_fusiliers",
+                "name": "Fusiliers",
+                "subname": "Line Squad",
+                "type": "Infantry",
+                "class": "Line Units",
+                "cost": 10,
+                "unit_stats": "Inf (S), H1, S24\", M5\", Q2, T1-/1-/1-",
+                "keywords": [ "Fearful", "Rapid Advance" ],
+                "weapons": [
+                    {
+                        "name": "RAC-58 7.5mm Battle Rifle",
+                        "weapon_stats": "All, R10\", A4+/4+, S1/1+, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "LG-53 40mm Grenade Launcher",
+                        "weapon_stats": "R8\", D1, Ammo 4",
+                        "keywords": [ "Light Indirect (0)", "Small Arm" ],
+                        "ammos": [
+                            {
+                                "name": "40mm HEDP",
+                                "ammo_stats": "Inf/Vec, A3+/4+, S5/1+, D1",
+                                "keywords": [ "Shaped Charge", "Slow Round" ]
+                            },
+                            {
+                                "name": "40mm Smoke",
+                                "ammo_stats": "Gnd, A++/++, D1",
+                                "keywords": [ "No CC", "Smoke (2\")" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_commandos",
+                "name": "Commandos",
+                "subname": "Elite Line Squad",
+                "type": "Infantry",
+                "class": "Line Units",
+                "cost": 20,
+                "unit_stats": "Inf (S), H1, S24\", M5\", Q4, T1/1-/1-",
+                "keywords": [ "Brigade (2, 6\")", "Fearless", "Rapid Advance" ],
+                "bonus_traits": "When this unit charges an enemy unit, all friendly units (excluding itself) already participating in the Close Combat are rallied.",
+                "weapons": [
+                    {
+                        "name": "RA-59 6.5mm Assault Rifle",
+                        "weapon_stats": "All, R8\", A3+/4+, S1/1, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "LLI-60 Underbarrel Flamethrower",
+                        "weapon_stats": "Inf/Vec, R2\", A3+/3+, S1+/1+, D3, Ammo 2",
+                        "keywords": [ "Ignore Cover (2)", "Rear Attack", "Small Arm" ]
+                    },
+                    {
+                        "name": "RSR-66 80mm RPG",
+                        "weapon_stats": "Inf/Vec, R8\", A3+/5+, S8/1+, D1, Ammo 3",
+                        "keywords": [ "Shaped Charge", "Slow Round", "Small Arm" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_combat_sappers",
+                "name": "Combat Sappers",
+                "subname": "Reinforcement Team",
+                "type": "Infantry",
+                "class": "Fire Team",
+                "cost": 15,
+                "unit_stats": "Inf, H1, S24\", M4\", Q3, T1+/1/1-",
+                "keywords": [ "Fearful", "Rapid Advance" ],
+                "weapons": [
+                    {
+                        "name": "EC-60 18mm Shotgun",
+                        "weapon_stats": "Inf/Vec, R6\", A3+/3+",
+                        "keywords": [ "Small Arm" ],
+                        "ammos": [
+                            {
+                                "name": "18mm Buckshot",
+                                "ammo_stats": "S1-/1+, D2",
+                                "keywords": []
+                            },
+                            {
+                                "name": "18mm Slug",
+                                "ammo_stats": "S1+/2, D1",
+                                "keywords": []
+                            }
+                        ]
+                    },
+                    {
+                        "name": "RSR-E-64 80mm Incendiary Launcher",
+                        "weapon_stats": "Inf/Vec, R16\", A3+/xx, S1+/1+, D1, Ammo 4",
+                        "keywords": [ "Air-Filling", "Ignore Cover (2)", "No CC (Inf.)", "Rear Attack" ]
+                    },
+                    {
+                        "name": "EXQ-76 Chemical Explosive",
+                        "weapon_stats": "Vec, R0\", A1+/1+, S10/10, D1, Ammo 2",
+                        "keywords": [ "Melee" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_recoilless_rifle_team",
+                "name": "Recoilless Rifle Team",
+                "subname": "Light Anti-Tank Team",
+                "type": "Infantry",
+                "class": "Fire Team",
+                "cost": 15,
+                "unit_stats": "Inf, H1, S24\", M5\", Q2, T1-/1-/1-",
+                "keywords": [ "Fearful" ],
+                "weapons": [
+                    {
+                        "name": "RAC-58 7.5mm Battle Rifle",
+                        "weapon_stats": "All, R10\", A4+/4+, S1/1+, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "RSR-64 82mm Recoilless Rifle",
+                        "weapon_stats": "R24\", A3+/xx, D1, Ammo 3",
+                        "keywords": [ "No CC (Inf.)" ],
+                        "ammos": [
+                            {
+                                "name": "82mm HEAT",
+                                "ammo_stats": "Inf/Vec, S9/1+",
+                                "keywords": [ "Shaped Charge", "Slow Round" ]
+                            },
+                            {
+                                "name": "82mm WP",
+                                "ammo_stats": "Gnd, S1+/1+",
+                                "keywords": [ "Ignore Cover (2)", "Rear Attack", "Smoke (3\")" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_atgm_team",
+                "name": "ATGM Team",
+                "subname": "Heavy Anti-Tank Team",
+                "type": "Infantry",
+                "class": "Fire Team",
+                "cost": 15,
+                "unit_stats": "Inf, H1, S32\", M5\", Q2, T1-/1-/1-",
+                "keywords": [ "Fearful" ],
+                "weapons": [
+                    {
+                        "name": "RAC-58 7.5mm Battle Rifle",
+                        "weapon_stats": "All, R10\", A4+/4+, S1/1+, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "MATG-74 120mm ATGM",
+                        "weapon_stats": "Vec, R6-60\", A3+/xx, S15/2, D1, Ammo 2",
+                        "keywords": [ "Guided Missile (2)", "Shaped Charge" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_manpads_team",
+                "name": "MANPADS Team",
+                "subname": "Anti-Air Team",
+                "type": "Infantry",
+                "class": "Fire Team",
+                "cost": 15,
+                "unit_stats": "Inf, H1, S32\", M5\", Q2, T1-/1-/1-",
+                "keywords": [ "Fearful" ],
+                "weapons": [
+                    {
+                        "name": "RAC-58 7.5mm Battle Rifle",
+                        "weapon_stats": "All, R10\", A4+/4+, S1/1+, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "SMAAP-70 85mm MANPADS",
+                        "weapon_stats": "S5/5, D1, Ammo 3",
+                        "keywords": [ "Small Arm" ],
+                        "ammos": [
+                            {
+                                "name": "MANPADS Mode",
+                                "ammo_stats": "Air, A4+/xx, R60\"",
+                                "keywords": [ "Air-Filling", "Homing", "Guided Missile (2)" ]
+                            },
+                            {
+                                "name": "Emergency Mode",
+                                "ammo_stats": "Vec, A5+/xx, R6-30\"",
+                                "keywords": [ "Guided Missile (1)", "No CC" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_reconnaissance_team",
+                "name": "Reconnaissance Team",
+                "subname": "Junior Command Team",
+                "type": "Infantry",
+                "class": "Special Inf",
+                "cost": 15,
+                "unit_stats": "Inf, H1, S32\", M5\", Q4, T1-/1-/1-",
+                "keywords": [ "Fearful", "Rapid Advance" ],
+                "bonus_traits": "This unit may be activated in the Support Phase to declare a mission using its own LOS, replacing a TACOM's turn.",
+                "weapons": [
+                    {
+                        "name": "SF-40 9mm SMG",
+                        "weapon_stats": "All, R8\", A3+/3+, S1-/1, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "LG-53 40mm Grenade Launcher",
+                        "weapon_stats": "R8\", D1, Ammo 2",
+                        "keywords": [ "Light Indirect (0)", "Small Arm" ],
+                        "ammos": [
+                            {
+                                "name": "40mm HEDP",
+                                "ammo_stats": "Inf/Vec, R8\", A3+/4+, S5/1+, D1",
+                                "keywords": [ "Shaped Charge", "Slow Round" ]
+                            },
+                            {
+                                "name": "40mm Smoke",
+                                "ammo_stats": "Gnd, R8\", A++/++, D1",
+                                "keywords": [ "No CC", "Smoke (2\")" ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "IDL-72 Laser Designator",
+                        "weapon_stats": "All, R40\", A++/xx, D1",
+                        "keywords": [ "Designator", "Discreet" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_sniper_team",
+                "name": "Sniper Team",
+                "subname": "Sniper/Anti-Materiel Team",
+                "type": "Infantry",
+                "class": "Special Inf",
+                "cost": 15,
+                "unit_stats": "Inf, H1, S32\", M5\", Q4, T1-/1-/1-",
+                "keywords": [ "Fearless" ],
+                "weapons": [
+                    {
+                        "name": "RP-80 13mm Anti-Materiel Rifle",
+                        "weapon_stats": "All, R24\", A3+/xx, S2/3, D1",
+                        "keywords": [ "No CC (Inf.)", "Scoped", "Thermal Sights" ]
+                    },
+                    {
+                        "name": "SF-S-40 9mm Suppressed SMG",
+                        "weapon_stats": "All, R8\", A3+/3+, S1-/1, D2",
+                        "keywords": [ "Discreet", "Small Arm" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_mule",
+                "name": "CTP-11 \"Mule\"",
+                "subname": "Logistics Truck",
+                "type": "Vehicle",
+                "class": "Logistics",
+                "cost": 10,
+                "unit_stats": "Vec (W), H2, S24\", M8\", Q2, T3/2/1",
+                "keywords": [ "PC (3, Rear)", "Resupply (4)", "Tow (2)" ],
+                "weapons": [
+                    {
+                        "name": "AMPG-50 7.5mm MG",
+                        "weapon_stats": "All, R12\", A4+/6+, S1/1+, D2",
+                        "keywords": [ "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_taxi",
+                "name": "TDP-1 \"Taxi\"",
+                "subname": "Armored Personnel Carrier",
+                "type": "Vehicle",
+                "class": "Carrier",
+                "cost": 10,
+                "unit_stats": "Vec, H1, S24\", M8\", Q2, T4/4/3",
+                "keywords": [ "NBC", "PC (2, Rear)" ],
+                "weapons": [
+                    {
+                        "name": "AMP-46 13mm HMG",
+                        "weapon_stats": "All, R20\", A4+/6+, D2, S2/3",
+                        "keywords": [ "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_cinder",
+                "name": "TDR-2 \"Cinder\"",
+                "subname": "Fire Support Vehicle",
+                "type": "Vehicle",
+                "class": "Carrier",
+                "cost": 15,
+                "unit_stats": "Vec (W), H2, S32\", M8\", Q2, T5/4/4",
+                "keywords": [ "Amphibious", "Camo Nets", "NBC", "PC (2, Sides)" ],
+                "weapons": [
+                    {
+                        "name": "AMP-50 7.5mm MG",
+                        "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+                        "keywords": [ "Passenger Operated", "Turret" ]
+                    },
+                    {
+                        "name": "CBP-60 50mm Low Pressure Gun",
+                        "weapon_stats": "R24\", A4+/5+, D1, Ammo 4",
+                        "keywords": [ "Turret" ],
+                        "ammos": [
+                            {
+                                "name": "50mm HEDP",
+                                "ammo_stats": "Inf/Vec, S5/1+",
+                                "keywords": [ "No CC (Inf.)", "Shaped Charge", "Slow Round" ]
+                            },
+                            {
+                                "name": "50mm White Phosphorus",
+                                "ammo_stats": "Gnd, S1+/1+",
+                                "keywords": [ "Ignore Cover (2)", "No CC", "Smoke (2\")", "Rear Attack" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_lumber",
+                "name": "TDR-3 \"Lumber\"",
+                "subname": "Infantry Fighting Vehicle",
+                "type": "Vehicle",
+                "class": "Carrier",
+                "cost": 25,
+                "unit_stats": "Vec (W), H2, S32\", M10\", Q3, T5/4/4",
+                "keywords": [ "Amphibious", "Camo Nets", "NBC", "PC (2, Sides)" ],
+                "weapons": [
+                    {
+                        "name": "AC-54 20mm Autocannon",
+                        "weapon_stats": "All, R32\", A4+/5+, S4/6, D2, Ammo 4",
+                        "keywords": [ "No CC (Inf.)", "Turret" ]
+                    },
+                    {
+                        "name": "AMPG-50 7.5mm MG",
+                        "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+                        "keywords": [ "Passenger Operated", "Turret" ]
+                    },
+                    {
+                        "name": "MATG-L-74 120mm ATGM",
+                        "weapon_stats": "Vec, R6-60\", A3+/xx, S15/2, D1, Ammo 2",
+                        "keywords": [ "Guided Missile (2)", "Shaped Charge", "Turret" ]
+                    },
+                    {
+                        "name": "DH-56 60mm Smoke Launchers",
+                        "weapon_stats": "Gnd, R0\", A++/++, D1, Ammo 1",
+                        "keywords": [ "Light Indirect (0)", "No CC", "Smoke (2\")", "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_veldjen",
+                "name": "TKM-I-40 \"Veldjen\"",
+                "subname": "Medium Tank",
+                "type": "Vehicle",
+                "class": "Armor",
+                "cost": 20,
+                "unit_stats": "Vec, H2, S32\", M8\", Q2, T8/6/5",
+                "keywords": [ "Camo Nets", "NBC" ],
+                "weapons": [
+                    {
+                        "name": "AMPG-50 7.5mm MG",
+                        "weapon_stats": "All, R12\", A4+/6+, S1/1+, D2",
+                        "keywords": [ "Turret" ]
+                    },
+                    {
+                        "name": "AC-40 20mm Anti-tank Rifle",
+                        "weapon_stats": "Inf/Vec, R32\", A4+/5+, S4/6, D1, Ammo 3",
+                        "keywords": [ "Multi-gun", "No CC (Inf.)" ]
+                    },
+                    {
+                        "name": "CT-40 76mm Gun",
+                        "weapon_stats": "Ammo 6",
+                        "keywords": [ "Turret" ],
+                        "ammos": [
+                            {
+                                "name": "76mm APHE",
+                                "ammo_stats": "Vec, R32\", A4+/6+, S8/12, D1",
+                                "keywords": [ "Slow Round" ]
+                            },
+                            {
+                                "name": "76mm Canister",
+                                "ammo_stats": "Inf/Vec, R16\", A4+/6+, S1/1+, D3",
+                                "keywords": [ "Def CC" ]
+                            },
+                            {
+                                "name": "76mm Smoke",
+                                "ammo_stats": "Gnd, R32\", A++/++, D1",
+                                "keywords": [ "No CC", "Smoke (3\")" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_cricket",
+                "name": "TKR-1 \"Cricket\"",
+                "subname": "Reconnaissance Vehicle",
+                "type": "Vehicle",
+                "class": "Armor",
+                "cost": 20,
+                "unit_stats": "Vec (W), H2, S32\", M10\", Q3, T6/5/4",
+                "keywords": [ "Camo Nets", "NBC" ],
+                "weapons": [
+                    {
+                        "name": "AMPG-50 7.5mm MG",
+                        "weapon_stats": "All, R12\", A4+/6+, S1/1+, D2",
+                        "keywords": [ "Turret" ]
+                    },
+                    {
+                        "name": "CT-76 90mm HEAT Gun",
+                        "weapon_stats": "Inf/Vec, R40\", A3+/6+, S10/2, D1, Ammo 4",
+                        "keywords": [ "No CC (Inf.)", "Shaped Charge", "Slow Round", "Turret" ]
+                    },
+                    {
+                        "name": "DH-56 60mm Smoke Launchers",
+                        "weapon_stats": "Gnd, R0\", A++/++, D1, Ammo 1",
+                        "keywords": [ "Light Indirect (0)", "No CC", "Smoke (2\")", "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_hornet",
+                "name": "TKR-2 \"Hornet\"",
+                "subname": "Tank Destroyer",
+                "type": "Vehicle",
+                "class": "Armor",
+                "cost": 40,
+                "unit_stats": "Vec (W), H2, S32\", M10\", Q4, T6/5/4",
+                "keywords": [ "Active Protection (2)", "Camo Nets", "NBC" ],
+                "weapons": [
+                    {
+                        "name": "APMG-52 7.5mm MG",
+                        "weapon_stats": "All, R12\", A4+/4+, S1/1+, D2",
+                        "keywords": [ "Thermal Sights", "Turret" ]
+                    },
+                    {
+                        "name": "CT-80 105mm Gun",
+                        "weapon_stats": "R40\", A2+/4+, D1, Ammo 4",
+                        "keywords": [ "No CC (Inf.)", "Thermal Sights", "Turret" ],
+                        "ammos": [
+                            {
+                                "name": "105mm Sabot",
+                                "ammo_stats": "Vec, S14/21",
+                                "keywords": []
+                            },
+                            {
+                                "name": "105mm HEAT",
+                                "ammo_stats": "Inf/Vec, S12/2",
+                                "keywords": [ "Shaped Charge", "Slow Round" ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "DH-56 60mm Smoke Launchers",
+                        "weapon_stats": "Gnd, R0\", A++/++, D1, Ammo 1",
+                        "keywords": [ "Light Indirect (0)", "No CC", "Smoke (2\")", "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_root",
+                "name": "CFI-70 \"Root\"",
+                "subname": "Towed Howitzer",
+                "type": "Vehicle",
+                "class": "Fire Support",
+                "cost": 25,
+                "unit_stats": "Vec (C), H1, S32\", M2\", Q2, T1/1/1",
+                "keywords": [ "Camo Nets" ],
+                "weapons": [
+                    {
+                        "name": "RAC-58 7.5mm Battle Rifle",
+                        "weapon_stats": "All, R10\", A4+/4+, S1/1+, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "HTZ-70 150mm Gun",
+                        "weapon_stats": "Ammo 3",
+                        "keywords": [ "No CC" ],
+                        "ammos": [
+                            {
+                                "name": "150mm HEAT",
+                                "ammo_stats": "Inf/Vec, R40\", A3+/xx, S14/2, D1",
+                                "keywords": [ "Shaped Charge", "Slow Round" ]
+                            },
+                            {
+                                "name": "150mm Frag",
+                                "ammo_stats": "Gnd, R∞\", A4+/xx, S[1D6], D2",
+                                "keywords": [ "Air-Filling", "Heavy Indirect (3)", "Radius (3\")" ]
+                            },
+                            {
+                                "name": "150mm WP",
+                                "ammo_stats": "Gnd, R∞\", A4+/xx, S1+/1+, D2",
+                                "keywords": [ "Air-Filling", "Ignore Cover (2)", "Heavy Indirect (3)", "Smoke (3\")", "Rear Attack" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_thorn",
+                "name": "VAT-72 \"Thorn\"",
+                "subname": "Self Propelled Gun",
+                "type": "Vehicle",
+                "class": "Fire Support",
+                "cost": 30,
+                "unit_stats": "Vec, H2, S32\", M8\", Q2, T8/4/4",
+                "keywords": [ "Camo Nets", "NBC" ],
+                "weapons": [
+                    {
+                        "name": "AMPG-50 7.5mm MG",
+                        "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+                        "keywords": [ "Turret" ]
+                    },
+                    {
+                        "name": "CPG-72 122mm Gun",
+                        "weapon_stats": "Ammo 4",
+                        "keywords": [ "No CC (Inf)", "Turret" ],
+                        "ammos": [
+                            {
+                                "name": "122mm HEAT",
+                                "ammo_stats": "Inf/Vec, R40\", A3+/5+, S13/2, D1",
+                                "keywords": [ "Shaped Charge", "Slow Round" ]
+                            },
+                            {
+                                "name": "122mm Frag",
+                                "ammo_stats": "Gnd, R∞\", A4+/5+, S[1D3], D3",
+                                "keywords": [ "Air-Filling", "Heavy Indirect (3)", "No CC", "Radius (3\")" ]
+                            },
+                            {
+                                "name": "122mm Smoke",
+                                "ammo_stats": "Gnd, R∞\", A++/++, D2",
+                                "keywords": [ "Heavy Indirect (3)", "No CC", "Smoke (3\")" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_stump",
+                "name": "VAA-71 \"Stump\"",
+                "subname": "Anti-Air Missile Carrier",
+                "type": "Vehicle",
+                "class": "Fire Support",
+                "cost": 30,
+                "unit_stats": "Vec (W), H2, S32\", M8\", Q3, T4/4/3",
+                "keywords": [ "Amphibious", "Camo Nets", "NBC", "PC (1, Sides)" ],
+                "weapons": [
+                    {
+                        "name": "SF-40 9mm SMG",
+                        "weapon_stats": "All, R8\", A4+/4+, S1-/1, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "MAA-71 95mm Anti-Air Missiles",
+                        "weapon_stats": "S6/6, D1, Ammo 6",
+                        "keywords": [ "Barrage (2, point)", "Thermal Sights", "Turret" ],
+                        "ammos": [
+                            {
+                                "name": "Anti-Air Mode",
+                                "ammo_stats": "Air, A4+/xx, R60\"",
+                                "keywords": [ "Air-Filling", "Homing", "Guided Missile (2)" ]
+                            },
+                            {
+                                "name": "Emergency Mode",
+                                "ammo_stats": "Vec, A5+/xx, R6-30\"",
+                                "keywords": [ "Guided Missile (1)", "No CC" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_log",
+                "name": "VFI-2 \"Log\"",
+                "subname": "Self Propelled Mortar",
+                "type": "Vehicle",
+                "class": "Fire Support",
+                "cost": 20,
+                "unit_stats": "Vec (W), H2, S32\", M8\", Q2, T4/4/1+",
+                "keywords": [ "Amphibious", "Camo Nets", "PC (1, Sides)" ],
+                "weapons": [
+                    {
+                        "name": "AMPG-50 7.5mm MG",
+                        "weapon_stats": "All, R12\", A4+/6+, S1/1+, D2",
+                        "keywords": [ "Turret" ]
+                    },
+                    {
+                        "name": "HTZ-44 75mm Howitzer Short Gun",
+                        "weapon_stats": "Ammo 4",
+                        "keywords": [ "No CC (Inf.)", "Turret" ],
+                        "ammos": [
+                            {
+                                "name": "75mm Frag",
+                                "ammo_stats": "Gnd, R32\", A4+/6+, S[1D3], D1",
+                                "keywords": [ "Air-Filling", "Light Indirect (2)", "No CC", "Radius (2\")" ]
+                            },
+                            {
+                                "name": "75mm HEAT",
+                                "ammo_stats": "Inf/Vec, R24\", A4+/6+, S8/1+, D1",
+                                "keywords": [ "Shaped Charge", "Slow Round" ]
+                            },
+                            {
+                                "name": "75mm Smoke",
+                                "ammo_stats": "Gnd, R32\", A++/++, D2",
+                                "keywords": [ "Light Indirect (2)", "No CC", "Smoke (3\")" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_trunk",
+                "name": "VFA-4 \"Trunk\"",
+                "subname": "Recoilless Rifle Carrier",
+                "type": "Vehicle",
+                "class": "Fire Support",
+                "cost": 15,
+                "unit_stats": "Vec (W), H1, S24\", M10\", Q2, T1+/1/1",
+                "keywords": [],
+                "bonus_traits": "Infantry cannot desant.",
+                "weapons": [
+                    {
+                        "name": "P-39 9mm Pistol",
+                        "weapon_stats": "All, R2\", A4+/4+, S1/1, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "RSR-58 106mm Recoilless Rifle",
+                        "weapon_stats": "R28\", Ammo 4",
+                        "keywords": [ "No CC (Inf.)", "Turret" ],
+                        "ammos": [
+                            {
+                                "name": "106mm HEAT",
+                                "ammo_stats": "Inf/Vec, A4+/6+, S12/2, D1",
+                                "keywords": [ "Shaped Charge", "Slow Round" ]
+                            },
+                            {
+                                "name": "106mm HE-F",
+                                "ammo_stats": "Inf/Vec, A4+/6+, S4/4, D1",
+                                "keywords": [ "Ignore Cover (1)", "Slow Round" ]
+                            },
+                            {
+                                "name": "106mm Smoke",
+                                "ammo_stats": "Gnd, A++/++, D1",
+                                "keywords": [ "No CC", "Smoke (3\")" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_veldjen_aa",
+                "name": "TKM-I-AA-40 \"Veldjen AA\"",
+                "subname": "Self Propelled Anti-Air Gun",
+                "type": "Vehicle",
+                "class": "Fire Support",
+                "cost": 25,
+                "unit_stats": "Vec, H2, S32\", M6\", Q3, T8/6/5",
+                "keywords": [ "Camo Nets", "NBC" ],
+                "weapons": [
+                    {
+                        "name": "AMPG-50 7.5mm MG, Hull",
+                        "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+                        "keywords": [ "Multi-Gun" ]
+                    },
+                    {
+                        "name": "AMPG-50 7.5mm MG",
+                        "weapon_stats": "All, R12\", A4+/4+, S1/1+, D2",
+                        "keywords": [ "Turret" ]
+                    },
+                    {
+                        "name": "AC-40-A 20mm Autocannon Quad Mount",
+                        "weapon_stats": "All, R32\", A4+/4+, S4/6, D3, Ammo 4",
+                        "keywords": [ "No CC (Inf.)", "Tracking Anti-Air", "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_salmon",
+                "name": "BDP-5 \"Salmon\"",
+                "subname": "Patrol Boat",
+                "type": "Vehicle",
+                "class": "Special Vec",
+                "cost": 20,
+                "unit_stats": "Vec, H2, S32\", M8\", Q2, T4/4/1+",
+                "keywords": [ "PC (2, Any)", "Watercraft" ],
+                "weapons": [
+                    {
+                        "name": "AC-54 20mm Autocannon",
+                        "weapon_stats": "All, R32\", A4+/4+, S4/6, D1, Ammo 5",
+                        "keywords": [ "Tracking Anti-Air", "Turret", "No CC (Inf.)" ]
+                    },
+                    {
+                        "name": "AMP-46 13mm HMG",
+                        "weapon_stats": "All, R20\", A4+/4+, S2/3, D2",
+                        "keywords": [ "Turret", "Multi-Gun" ]
+                    },
+                    {
+                        "name": "AMPG-50 7.5mm MG",
+                        "weapon_stats": "All, R12\", A4+/4+, S1/1+, D2",
+                        "keywords": [ "Passenger Operated", "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_pigeon",
+                "name": "HDT-6 \"Pigeon\"",
+                "subname": "Transport Helicopter",
+                "type": "Aircraft",
+                "class": "Helicopter",
+                "cost": 20,
+                "unit_stats": "Air, H2, S32\", M28\", Q2, T2/2/2",
+                "keywords": [ "Decoy Protection (1)", "NBC", "PC (4, Sides)", "Tow (2)" ],
+                "weapons": [
+                    {
+                        "name": "AMP-46 13mm HMG",
+                        "weapon_stats": "All, R20\", A4+/5+, S2/3, D2",
+                        "keywords": [ "Door Gun (Sides)" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_goose",
+                "name": "HDE-8 \"Goose\"",
+                "subname": "Scout Helicopter",
+                "type": "Aircraft",
+                "class": "Helicopter",
+                "cost": 20,
+                "unit_stats": "Air, H1, S32\", M32\", Q2, T2/2/2",
+                "keywords": [ "Decoy Protection (1)" ],
+                "weapons": [
+                    {
+                        "name": "AMP-56 15mm HMG",
+                        "weapon_stats": "All, R24\", A4+/5+, S3/4, D3",
+                        "keywords": []
+                    },
+                    {
+                        "name": "CLC-70 76mm Dual WP Rocket Pods",
+                        "weapon_stats": "Gnd, R28\", A4+/4+, S1+/1+, D1, Ammo 2",
+                        "keywords": [ "Barrage (2)", "Ignore Cover (2)", "Smoke (2\")", "Rear Attack" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_cuckoo",
+                "name": "HDD-7 \"Cuckoo\"",
+                "subname": "Anti-Tank Helicopter",
+                "type": "Aircraft",
+                "class": "Helicopter",
+                "cost": 25,
+                "unit_stats": "Air, H1, S32\", M32\", Q2, T2/2/2",
+                "keywords": [ "Decoy Protection (1)" ],
+                "weapons": [
+                    {
+                        "name": "MATG-H-72 120mm ATGM",
+                        "weapon_stats": "Vec, R6-60\", A3+/4+, S15/2, D1, Ammo 4",
+                        "keywords": [ "Guided Missile (2)", "Shaped Charge", "Thermal Sights" ]
+                    },
+                    {
+                        "name": "AMPG-50 7.5mm MG",
+                        "weapon_stats": "All, R12\", A4+/4+, S1/1+, D2",
+                        "keywords": [ "Thermal Sights", "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_crane",
+                "name": "AVS-9 \"Crane\"",
+                "subname": "Supply Aircraft",
+                "type": "Aircraft",
+                "class": "Plane",
+                "cost": 10,
+                "unit_stats": "Air (CAS), M10\", Q2, T4, E0",
+                "keywords": [ "Decoy Protection (3)", "Loiter" ],
+                "weapons": [
+                    {
+                        "name": "AMP-AV-46 13mm HMG, Octet",
+                        "weapon_stats": "All, R4\", A6+, S2, D3",
+                        "keywords": []
+                    },
+                    {
+                        "name": "Supply Crates, various",
+                        "weapon_stats": "Gnd, R0\", A++, D1, Ammo 3",
+                        "keywords": [ "Radius (4\")*", "Friendlies within the radius replenish 2 Ammo for any weapon" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_rufe",
+                "name": "AVA-I-16 \"Rufe\"",
+                "subname": "Ground Attack Aircraft",
+                "type": "Aircraft",
+                "class": "Plane",
+                "cost": 20,
+                "unit_stats": "Air (CAS), M12\", Q3, T4, E1",
+                "keywords": [ "Decoy Protection (1)" ],
+                "weapons": [
+                    {
+                        "name": "AC-I-16 23mm Autocannons, Triplet",
+                        "weapon_stats": "All, R8\", A4+, S4, D3, Ammo 3",
+                        "keywords": [ "Radar Anti-Air" ]
+                    },
+                    {
+                        "name": "CLC-72 70mm HEAT Rocket Pod",
+                        "weapon_stats": "Inf/Vec, R6\", A4+, S7/1, D4, Ammo 2",
+                        "keywords": [ "Barrage (2)", "Shaped Charge" ]
+                    },
+                    {
+                        "name": "BPG-60 350kg Bombs",
+                        "weapon_stats": "Gnd, R0\", A3+, S6, D1, Ammo 2",
+                        "keywords": [ "Air-Filling", "Barrage (2)", "Radius (3\")", "Rear Attack" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_vulture",
+                "name": "AVC-4 \"Vulture\"",
+                "subname": "Multi-Role Fighter",
+                "type": "Aircraft",
+                "class": "Plane",
+                "cost": 35,
+                "unit_stats": "Air (CAP), M14\", Q3, T3, E2",
+                "keywords": [ "Decoy Protection (1)", "Loiter" ],
+                "bonus_traits": "Does not break designation when it moves. Designation is broken when the target leaves frontal arc.",
+                "weapons": [
+                    {
+                        "name": "AC-56 30mm Dual Autocannons",
+                        "weapon_stats": "All, R8\", A3+, S5, D2, Ammo 4",
+                        "keywords": [ "Radar Anti-Air" ]
+                    },
+                    {
+                        "name": "MAV-73 105mm High Velocity Missile",
+                        "weapon_stats": "R40\", S8, D1, Ammo 4",
+                        "keywords": [ "Guided Missile (1)", "No CC." ],
+                        "ammos": [
+                            {
+                                "name": "Air Targeting Mode",
+                                "ammo_stats": "Air, A3+",
+                                "keywords": []
+                            },
+                            {
+                                "name": "Ground Targeting Mode",
+                                "ammo_stats": "Vec, A2+",
+                                "keywords": [ "Standoff" ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "IDL-AV-73 Laser Designation Pod",
+                        "weapon_stats": "All, R40\", A++, D1",
+                        "keywords": [ "Designator" ]
+                    }
+                ]
+            },
+            {
+                "id": "lago_infantry_blind",
+                "name": "Infantry Blind",
+                "subname": "Information Warfare",
+                "type": "Infantry",
+                "class": "Blind",
+                "roles": [ "Information Warfare" ],
+                "cost": 5,
+                "unit_stats": "Inf, HX, S0\", MX\", QX, T0/0/0",
+                "keywords": [ "Dummy" ],
+                "weapons": []
+            },
+            {
+                "id": "lago_vehicle_blind",
+                "name": "Vehicle Blind",
+                "subname": "Information Warfare",
+                "type": "Vehicle",
+                "class": "Blind",
+                "roles": [ "Information Warfare" ],
+                "cost": 5,
+                "unit_stats": "Vec, HX, S0\", MX\", QX, T0/0/0",
+                "keywords": [ "Dummy" ],
+                "weapons": []
+            },
+            {
+                "id": "lago_aircraft_blind",
+                "name": "Aircraft Blind",
+                "subname": "Information Warfare",
+                "type": "Aircraft",
+                "class": "Blind",
+                "roles": [ "Information Warfare" ],
+                "cost": 5,
+                "unit_stats": "Air, MX\", QX, T1, EX",
+                "keywords": [ "Dummy" ],
+                "weapons": []
+            }
+        ]
+    }
+}

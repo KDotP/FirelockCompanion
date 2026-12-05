@@ -40,6 +40,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Custom Content\Army of the Flat Counties.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Custom Content\Example_Army.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

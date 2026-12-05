@@ -1011,6 +1011,42 @@
             "keywords": [ "Radius (2\")", "Shaped Charge" ]
           }
         ]
+      },
+      {
+        "id": "felidae_infantry_blind",
+        "name": "Infantry Blind",
+        "subname": "Information Warfare",
+        "type": "Infantry",
+        "class": "Blind",
+        "roles": [ "Information Warfare" ],
+        "cost": 5,
+        "unit_stats": "Inf, HX, S0\", MX\", QX, T0/0/0",
+        "keywords": [ "Dummy" ],
+        "weapons": []
+      },
+      {
+        "id": "felidae_vehicle_blind",
+        "name": "Vehicle Blind",
+        "subname": "Information Warfare",
+        "type": "Vehicle",
+        "class": "Blind",
+        "roles": [ "Information Warfare" ],
+        "cost": 5,
+        "unit_stats": "Vec, HX, S0\", MX\", QX, T0/0/0",
+        "keywords": [ "Dummy" ],
+        "weapons": []
+      },
+      {
+        "id": "felidae_aircraft_blind",
+        "name": "Aircraft Blind",
+        "subname": "Information Warfare",
+        "type": "Aircraft",
+        "class": "Blind",
+        "roles": [ "Information Warfare" ],
+        "cost": 5,
+        "unit_stats": "Air, MX\", QX, T1, EX",
+        "keywords": [ "Dummy" ],
+        "weapons": []
       }
     ]
   }

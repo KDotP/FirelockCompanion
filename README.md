@@ -35,7 +35,9 @@ You are free to build the app yourself, but I honestly just use Visual Studio 20
 
 ## Screenshots
 
-Screenshots of the 0.3.0 release of Firelock Companion, with all the charm of an old Windows 7 standalone app.
+Screenshots of the 0.3.0 release of Firelock Companion, with all the charm of an old Windows XP standalone app.
+
+Note: As of writing, Firelock Companion has reached 0.8.0! A lot of menu enchancements have been made, but the overall look is very similar. There's just too many menus to capture them all!
 
 Main Menu
 
@@ -53,7 +55,7 @@ Play Menu
 
 See something you'd like change? Don't see it because it's handled by code and you can't read the gibberish I've written? Just go to issues and open a new issue with the correct label. 
 
-If you'd like something to be added, please open a new issue with the `enhancement` label! I will never be mad a request, so don't afraid. No promises I'll actually work on it though.
+If you'd like something to be added, please open a new issue with the `enhancement` label or ping me on Discord (@Burrtail)! I will never be mad a request, so don't afraid. No promises I'll actually work on it though.
 
 ## Contributing
 
@@ -75,3 +77,4 @@ There's a healthy mix of some of the best coding I've ever done and "eh, good en
 
  - The Felidae Verteidigungsministerium was made by @mr.minigunthefox [>link<](https://docs.google.com/document/d/1jnyQCojqAybxi6F4bnQtqjug9zRkmW5GntRNJ91w6os/edit?tab=t.0) 
  - The Golden Hoard of Elektra was made by @Morgis [>link<](https://docs.google.com/document/d/1jCsIz0MDgUWVms92ny3cJUp_kED7dHNIkLH7Hss8oWA/edit?tab=t.0#heading=h.v0wsrqww9t3)
+ - The Army of the Flat Counties was made by @Yerikim [>link<](https://docs.google.com/document/d/1ZPIKORBrY3KwI5AUOilD03VwK0QAD3VFeIaIjaM_N0E/edit?tab=t.0#heading=h.dmozfy5h94ej)

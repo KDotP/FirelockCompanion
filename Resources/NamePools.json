@@ -931,6 +931,34 @@
       "FE-28",
       "LU-66",
       "QJ-03"
+    ],
+    "Natural": [
+      "Stream",
+      "Brook",
+      "River",
+      "Creek",
+      "Pebble",
+      "Rock",
+      "Stone",
+      "Boulder",
+      "Oak",
+      "Ash",
+      "Rowan",
+      "Holly",
+      "Pine",
+      "Yew",
+      "Willow",
+      "Alder",
+      "Hazel",
+      "Cherry",
+      "Elm",
+      "Birch",
+      "Juniper",
+      "Hawthorn",
+      "Aspen",
+      "Whitebeam",
+      "Rose",
+      "Spindle"
     ]
   }
 }
