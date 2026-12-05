@@ -1,0 +1,1268 @@
+{
+    "notes": [ 
+        "Libra has an unresolved bonus trait placeholder, review"
+    ],
+    "keywords": {
+        "Alpha Strike (X)": "When this unit attacks for the first while in ambush, this weapon gains Barrage (X)",
+        "Compact": "When this unit is charge in CC, they immediately take 2 pin. The attacker must confirm hits unless they have Assault Specialist or are attacking with a Melee weapon. \nWhen embarked in a vehicle, one unit with Compact takes up one less space.",
+        "Dragonet": "When landed, this unit is treated as Inf; it may fire all weapons, move, desant, embark, and enter close combat as if it were infantry. While landed, this unit uses its second movement number. \nMay land inside of forests and buildings as a team-sized garrison. May only take off at the beginning of movement or land at the end of it. May not take off and land on the same turn.",
+        "Solidarity": "After an enemy has fired on this unit and inflicted Pin, subsequent attacks by a friendly unit against that enemy removes 1 Pin, so long as this unit can draw LOS to its attacker. This effect only applies during the turn it was fired upon. A maximum of 3 Pin can be removed from this unit per round this way. \nWhen in Close Combat, this unit ignores 1 Pin for each other friendly unit participating, to a max of 3 Pin."
+    },
+    "formats": {
+        "Golden Hoard of Elektra": {
+            "group_name": "Jokat X",
+            "save_name": "golden"
+        }
+    },
+    "factions": {
+        "Golden Hoard of Elektra": [
+            {
+                "id": "golden_princesa",
+                "name": "Princesa",
+                "subname": "Airborne Command Team",
+                "type": "TACOM",
+                "class": "TACOM",
+                "cost": 0,
+                "unit_stats": "Air, H1, S24\", M18/4\", Q4, T1/1/1, C3",
+                "keywords": [ "Brigade (3, 8\")", "Dragonet" ],
+                "bonus_traits": "All units targeted in Brigade (including self) lose all pin tokens.",
+                "weapons": [
+                    {
+                        "name": "s.G/44 6.5mm Automatic Rifle",
+                        "weapon_stats": "All, R10\", A4+/5+, S1/1+, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "ES/L-30 Designator Unit",
+                        "weapon_stats": "All, R32\", A++/xx",
+                        "keywords": [ "Designator", "Discreet" ]
+                    },
+                    {
+                        "name": "Fire Breath",
+                        "weapon_stats": "Inf/Vec, R2\", A1+/1+, S1+/1+, D3, Ammo 2",
+                        "keywords": [ "Ignore Cover (2)", "Rear Attack", "Small Arm" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_florin_pk",
+                "name": "ZV14 K \"Florin PK\"",
+                "subname": "Command APC",
+                "type": "TACOM",
+                "class": "TACOM",
+                "cost": 10,
+                "unit_stats": "Vec (W), H2, S32\", M10\", Q3, T4/4/3, C4",
+                "keywords": [ "Amphibious", "Brigade (2, 12\")", "NBC" ],
+                "weapons": [
+                    {
+                        "name": "G/50 6.5mm GPMG",
+                        "weapon_stats": "All, R12”, A4+/6+, S1/1+, D2",
+                        "keywords": [ "Turret" ]
+                    },
+                    {
+                        "name": "2K15A 40mm Grenade Launcher",
+                        "weapon_stats": "R20\", D2, Ammo",
+                        "keywords": [ "Turret" ],
+                        "ammos": [
+                            {
+                                "name": "40mm HEDP",
+                                "ammo_stats": "Inf/Vec, A4+/6+, S5/1+",
+                                "keywords": [ "Shaped Charge", "Slow Round" ]
+                            },
+                            {
+                                "name": "40mm Smoke",
+                                "ammo_stats": "Gnd, A++/++",
+                                "keywords": [ "Smoke (2\")" ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "t.NA/46 63mm Smoke Discharger",
+                        "weapon_stats": "Gnd, R0\", A++/++, D1, Ammo 1",
+                        "keywords": [ "Light Indirect (0)", "No CC", "Smoke (2\")" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_gun_group_c",
+                "name": "Gun Group (Command)",
+                "subname": "Point of Contact Anti-Personnel Team",
+                "type": "TACOM",
+                "class": "TACOM",
+                "cost": 5,
+                "unit_stats": "Inf (S), H1, S24\", M4\", Q3, T1-/1-/1-, C4",
+                "keywords": [ "Compact", "Brigade (4, 8\")", "Solidarity" ],
+                "weapons": [
+                    {
+                        "name": "H/64 6.5mm Battle Rifle",
+                        "weapon_stats": "All, R8\", A4+/5+, S1/1, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "G/50 6.5mm GPMG",
+                        "weapon_stats": "All, R14\", A4+/xx, S1/1+, D2",
+                        "keywords": [ "Defensive CC" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_atgm_group_c",
+                "name": "ATGM Group (Command)",
+                "subname": "Point of Contact Anti-Tank Team",
+                "type": "TACOM",
+                "class": "TACOM",
+                "cost": 10,
+                "unit_stats": "Inf (S), H1, S32\", M3\", Q3, T1-/1-/1-, C4",
+                "keywords": [ "Compact", "Brigade (4, 8\")", "Solidarity" ],
+                "weapons": [
+                    {
+                        "name": "H/64 6.5mm Battle Rifle",
+                        "weapon_stats": "All, R8\", A4+/5+, S1/1, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "ATM/73-A \"Kite 2\" 115mm ATGM",
+                        "weapon_stats": "Vec, R4-40\", A3+/xx, S14/2, D1, Ammo 2",
+                        "keywords": [ "Guided Missile (2)", "Shaped Charge" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_laad_group_c",
+                "name": "LAAD Group (Command)",
+                "subname": "Point of Contact Anti-Air Team",
+                "type": "TACOM",
+                "class": "TACOM",
+                "cost": 20,
+                "unit_stats": "Inf (S), H1, S32\", M4\", Q3, T1-/1-/1-, C4",
+                "keywords": [ "Compact", "Brigade (4, 8\")", "Solidarity" ],
+                "weapons": [
+                    {
+                        "name": "H/64 6.5mm Battle Rifle",
+                        "weapon_stats": "All, R8\", A4+/5+, S1/1, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "\"Omen\" 75mm MANPADS",
+                        "weapon_stats": "Air, R60\", A3+/xx, S5/5, D1, Ammo 2, Homing, Guided Missile (2), Small Arm, Thermal Sights",
+                        "keywords": []
+                    }
+                ]
+            },
+            {
+                "id": "golden_mortar_group_c",
+                "name": "Mortar Group (Command)",
+                "subname": "Point of Contact Fire Support Team",
+                "type": "TACOM",
+                "class": "TACOM",
+                "cost": 10,
+                "unit_stats": "Inf (S), H1, S24\", M4\", Q3, T1-/1-/1-, C4",
+                "keywords": [ "Compact", "Brigade (4, 8\")", "Solidarity" ],
+                "weapons": [
+                    {
+                        "name": "H/64 6.5mm Battle Rifle",
+                        "weapon_stats": "All, R8\", A4+/5+, S1/1, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "s.Sh/112 60mm Mortar",
+                        "weapon_stats": "R24\", Ammo 4",
+                        "keywords": [ "Light Indrect (2)", "No CC" ],
+                        "ammos": [
+                            {
+                                "name": "60mm Frag",
+                                "ammo_stats": "Inf/Vec, A4+/xx, S1/1+, D2",
+                                "keywords": [ "Air Filling" ]
+                            },
+                            {
+                                "name": "60mm Smoke",
+                                "ammo_stats": "Gnd, A++/xx, D1",
+                                "keywords": [ "Smoke (3\")" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_tank_killers_c",
+                "name": "Tank Killers (Command)",
+                "subname": "Point of Contact General Purpose Team",
+                "type": "TACOM",
+                "class": "TACOM",
+                "cost": 15,
+                "unit_stats": "Inf (S), H1, S24\", M4\", Q3, T1-/1-/1-, C4",
+                "keywords": [ "Compact", "Brigade (4, 8\")", "Solidarity" ],
+                "weapons": [
+                    {
+                        "name": "H/64 6.5mm Battle Rifle",
+                        "weapon_stats": "All, R8\", A4+/5+, S1/1, D1,",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "RW/83-67 83mm Rocket Launcher",
+                        "weapon_stats": "R12\", A4+/xx, D1, Ammo 4,",
+                        "keywords": [ "Small Arm" ],
+                        "ammos": [
+                            {
+                                "name": "83mm HEAT",
+                                "ammo_stats": "Inf/Vec, S9/1+",
+                                "keywords": [ "Alpha Strike (2)", "No CC (inf.)", "Shaped Charge", "Slow Round" ]
+                            },
+                            {
+                                "name": "83mm HE",
+                                "ammo_stats": "Inf/Vec, S3/3",
+                                "keywords": [ "Alpha Strike (2)", "Ignore Cover (1)", "No CC", "Slow Round" ]
+                            },
+                            {
+                                "name": "83mm WP Smoke",
+                                "ammo_stats": "Gnd, S1+/1+",
+                                "keywords": [ "Ignore Cover (2)", "No CC", "Rear Attack", "Smoke (3\")" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_hussards_c",
+                "name": "Hussards (Command)",
+                "subname": "Point of Contact Reconnaissance Team",
+                "type": "TACOM",
+                "class": "TACOM",
+                "cost": 15,
+                "unit_stats": "Inf (S), H1, S24\", M4\", Q3, T1-/1-/1-, C4",
+                "keywords": [ "Solidarity", "Compact", "Brigade (4, 8\")" ],
+                "weapons": [
+                    {
+                        "name": "H/77 6.5mm Assault Rifle",
+                        "weapon_stats": "All, R8\", A4+/4+, S1/1, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "NA/78 40mm Grenade Launcher",
+                        "weapon_stats": "Inf/Vec, A*, Ammo 4",
+                        "keywords": [ "Alpha Strike (2), Underbarrel (H/77)" ],
+                        "ammos": [
+                            {
+                                "name": "40mm HEDP",
+                                "ammo_stats": "R8\", S5/1+, D1",
+                                "keywords": [ "Shaped Charge, Slow Round" ]
+                            },
+                            {
+                                "name": "40mm Flechette",
+                                "ammo_stats": "R6\", S1-/1+, D2",
+                                "keywords": []
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Binoculars",
+                        "weapon_stats": "R32\", A++/xx, D1,",
+                        "keywords": [ "Designator, Discreet" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_ambassadors_c",
+                "name": "Ambassadors (Command)",
+                "subname": "Point of Contact Advisor Team",
+                "type": "TACOM",
+                "class": "TACOM",
+                "cost": 10,
+                "unit_stats": "Inf (S), H1, S24\", M5\", Q4, T1/1-/1-, C4",
+                "keywords": [ "Amphibious", "Sense (6\")", "Solidarity", "Brigade (4, 8\")" ],
+                "bonus_traits": "During the Movement phase, infantry units that start their move within a 6\" radius of this unit move as if they have Fearless.",
+                "weapons": [
+                    {
+                        "name": "s.G/44 6.5mm Automatic Rifle",
+                        "weapon_stats": "All, R10\", A4+/5+, S1/1+, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "Teeth and Claws",
+                        "weapon_stats": "Inf, R0\", A1+/1+, S1/1, D1",
+                        "keywords": [ "Melee" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_tuckers_own_c",
+                "name": "Tucker's Own (Command)",
+                "subname": "Point of Contact Sabotage Team",
+                "type": "TACOM",
+                "class": "TACOM",
+                "cost": 25,
+                "unit_stats": "Inf (S), H1, S24\", M4\", Q4, T1-/1-/1-, Q4",
+                "keywords": [ "Amphibious", "Assault Specialist", "Solidarity", "Compact", "Brigade (4, 8\")" ],
+                "weapons": [
+                    {
+                        "name": "SR85 9mm Subsonic Assault Rifle",
+                        "weapon_stats": "All, R8\", A3+/3+, S1-/1+, D2",
+                        "keywords": [ "Discreet", "Small Arm" ]
+                    },
+                    {
+                        "name": "\"Safecracker\" Explosive Charge",
+                        "weapon_stats": "Vec, R0\", A1+/1+, S12/12, D1, Ammo 2",
+                        "keywords": [ "Melee" ]
+                    },
+                    {
+                        "name": "H/64S 6.5mm Marksman Rifle",
+                        "weapon_stats": "All, R14\", A3+/6+, S1/1+, D1",
+                        "keywords": [ "Discreet", "No CC", "Scoped", "Small Arm" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_home_guard",
+                "name": "Home Guard",
+                "subname": "Militia Squad",
+                "type": "Infantry",
+                "class": "Line Units",
+                "cost": 5,
+                "unit_stats": "Inf (S), H1, S16\", M4\", Q1, T1-/1-/1-",
+                "keywords": [ "Solidarity", "Compact" ],
+                "bonus_traits": "If this unit does not deploy in a vehicle, it may move and road dash as if it were a wheeled vehicle on roads. After entering a building or after their first Fire action, this unit loses this bonus.",
+                "weapons": [
+                    {
+                        "name": "H/4 7mm Self-Loading Carbine",
+                        "weapon_stats": "All, R8\", A5+/5+, S1-/1, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "N/2 HEAT Rifle Grenade",
+                        "weapon_stats": "Inf/Vec, R6\", A5+/6+, S5/1, D1, Ammo 6",
+                        "keywords": [ "Barrage (2, Point)", "Shaped Charge", "Slow Round", "Small Arm" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_dragoons",
+                "name": "Dragoons",
+                "subname": "Line Squad",
+                "type": "Infantry",
+                "class": "Line Units",
+                "cost": 10,
+                "unit_stats": "Inf (S), H1, S16\", M4\", Q2, T1-/1-/1-",
+                "keywords": [ "Solidarity", "Compact" ],
+                "weapons": [
+                    {
+                        "name": "H/77 6.5mm Assault Rifle",
+                        "weapon_stats": "All, R8\", A4+/4+, S1/1, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "N/4 \"Arbalet\" 67mm RPG",
+                        "weapon_stats": "Inf/Vec, R8\", A5+/6+, S7/1+, D1, Ammo 6",
+                        "keywords": [ "Alpha Strike (4, Point)", "Barrage (2, Point)", "Shaped Charge", "Slow Round", "Small Arm" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_pioneers",
+                "name": "Pioneers",
+                "subname": "Engineer Squad",
+                "type": "Infantry",
+                "class": "Line Units",
+                "cost": 15,
+                "unit_stats": "Inf (S), H1, S16\", M4\", Q3, T1/1-/1-",
+                "keywords": [ "NBC", "Compact" ],
+                "weapons": [
+                    {
+                        "name": "Rz-33 9mm SMG",
+                        "weapon_stats": "All, R8\", A3+/4+, S1-/1, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "dz.H/34L Hand Flamethrower",
+                        "weapon_stats": "Inf/Vec, R2\", A2+/2+, S1+/1+, D2, Ammo 3",
+                        "keywords": [ "Ignore Cover (2)", "Rear Attack", "Small Arm" ]
+                    },
+                    {
+                        "name": "\"Tunnel Rat\" Explosive Charge",
+                        "weapon_stats": "Vec, R0\", A1+/1+, S8, D1, Ammo 2",
+                        "keywords": [ "Melee" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_gun_group",
+                "name": "Gun Group",
+                "subname": "Anti-Personnel Team",
+                "type": "Infantry",
+                "class": "Fire Team",
+                "cost": 5,
+                "unit_stats": "Inf, H1, S24\", M4\", Q2, T1-/1-/1-",
+                "keywords": [ "Compact" ],
+                "weapons": [
+                    {
+                        "name": "H/64 6.5mm Battle Rifle",
+                        "weapon_stats": "All, R8\", A4+/5+, S1/1, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "G/50 6.5mm GPMG",
+                        "weapon_stats": "All, R14\", A4+/xx, S1/1+, D2",
+                        "keywords": [ "Defensive CC" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_atgm_group",
+                "name": "ATGM Group",
+                "subname": "Anti-Tank Team",
+                "type": "Infantry",
+                "class": "Fire Team",
+                "cost": 10,
+                "unit_stats": "Inf, H1, S32\", M3\", Q2, T1-/1-/1-",
+                "keywords": [ "Compact" ],
+                "weapons": [
+                    {
+                        "name": "H/64 6.5mm Battle Rifle",
+                        "weapon_stats": "All, R8\", A4+/5+, S1/1, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "ATM/73-A \"Kite 2\" 115mm ATGM",
+                        "weapon_stats": "Vec, R4-40\", A3+/xx, S14/2, D1, Ammo 2",
+                        "keywords": [ "Guided Missile (2)", "Shaped Charge" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_laad_group",
+                "name": "LAAD Group",
+                "subname": "Anti-Air Team",
+                "type": "Infantry",
+                "class": "Fire Team",
+                "cost": 20,
+                "unit_stats": "Inf, H1, S32\", M4\", Q2, T1-/1-/1-",
+                "keywords": [ "Compact" ],
+                "weapons": [
+                    {
+                        "name": "H/64 6.5mm Battle Rifle",
+                        "weapon_stats": "All, R8\", A4+/5+, S1/1, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "\"Omen\" 75mm MANPADS",
+                        "weapon_stats": "Air, R60\", A3+/xx, S5/5, D1, Ammo 2, Homing, Guided Missile (2), Small Arm, Thermal Sights",
+                        "keywords": []
+                    }
+                ]
+            },
+            {
+                "id": "golden_mortar_group",
+                "name": "Mortar Group",
+                "subname": "Fire Support Team",
+                "type": "Infantry",
+                "class": "Fire Team",
+                "cost": 10,
+                "unit_stats": "Inf, H1, S24\", M4\", Q2, T1-/1-/1-",
+                "keywords": [ "Compact" ],
+                "weapons": [
+                    {
+                        "name": "H/64 6.5mm Battle Rifle",
+                        "weapon_stats": "All, R8\", A4+/5+, S1/1, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "s.Sh/112 60mm Mortar",
+                        "weapon_stats": "R24\", Ammo 4",
+                        "keywords": [ "Light Indrect (2)", "No CC" ],
+                        "ammos": [
+                            {
+                                "name": "60mm Frag",
+                                "ammo_stats": "Inf/Vec, A4+/xx, S1/1+, D2",
+                                "keywords": [ "Air Filling" ]
+                            },
+                            {
+                                "name": "60mm Smoke",
+                                "ammo_stats": "Gnd, A++/xx, D1",
+                                "keywords": [ "Smoke (3\")" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_tank_killers",
+                "name": "Tank Killers",
+                "subname": "General Purpose Team",
+                "type": "Infantry",
+                "class": "Fire Team",
+                "cost": 15,
+                "unit_stats": "Inf, H1, S24\", M4\", Q2, T1-/1-/1-",
+                "keywords": [ "Compact" ],
+                "weapons": [
+                    {
+                        "name": "H/64 6.5mm Battle Rifle",
+                        "weapon_stats": "All, R8\", A4+/5+, S1/1, D1,",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "RW/83-67 83mm Rocket Launcher",
+                        "weapon_stats": "R12\", A4+/xx, D1, Ammo 4,",
+                        "keywords": [ "Small Arm" ],
+                        "ammos": [
+                            {
+                                "name": "83mm HEAT",
+                                "ammo_stats": "Inf/Vec, S9/1+",
+                                "keywords": [ "Alpha Strike (2)", "No CC (inf.)", "Shaped Charge", "Slow Round" ]
+                            },
+                            {
+                                "name": "83mm HE",
+                                "ammo_stats": "Inf/Vec, S3/3",
+                                "keywords": [ "Alpha Strike (2)", "Ignore Cover (1)", "No CC", "Slow Round" ]
+                            },
+                            {
+                                "name": "83mm WP Smoke",
+                                "ammo_stats": "Gnd, S1+/1+",
+                                "keywords": [ "Ignore Cover (2)", "No CC", "Rear Attack", "Smoke (3\")" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_hussards",
+                "name": "Hussards",
+                "subname": "Reconnaissance Team",
+                "type": "Infantry",
+                "class": "Special Inf",
+                "cost": 15,
+                "unit_stats": "Inf, H1, S24\", M4\", Q2, T1-/1-/1-",
+                "keywords": [ "Solidarity", "Compact"  ],
+                "weapons": [
+                    {
+                        "name": "H/77 6.5mm Assault Rifle",
+                        "weapon_stats": "All, R8\", A4+/4+, S1/1, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "NA/78 40mm Grenade Launcher",
+                        "weapon_stats": "Inf/Vec, A*, Ammo 4",
+                        "keywords": [ "Alpha Strike (2), Underbarrel (H/77)" ],
+                        "ammos": [
+                            {
+                                "name": "40mm HEDP",
+                                "ammo_stats": "R8\", S5/1+, D1",
+                                "keywords": [ "Shaped Charge, Slow Round" ]
+                            },
+                            {
+                                "name": "40mm Flechette",
+                                "ammo_stats": "R6\", S1-/1+, D2",
+                                "keywords": []
+                            }
+                        ]
+                    },
+                    {
+                        "name": "Binoculars",
+                        "weapon_stats": "R32\", A++/xx, D1,",
+                        "keywords": [ "Designator, Discreet" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_ambassadors",
+                "name": "Ambassadors",
+                "subname": "Advisor Team",
+                "type": "Infantry",
+                "class": "Special Inf",
+                "cost": 15,
+                "unit_stats": "Inf, H1, S24\", M5\", Q3, T1/1-/1-",
+                "keywords": [ "Amphibious", "Sense (6\")" ],
+                "bonus_traits": "During the Movement phase, infantry units that start their move within a 6\" radius of this unit move as if they have Fearless.",
+                "weapons": [
+                    {
+                        "name": "s.G/44 6.5mm Automatic Rifle",
+                        "weapon_stats": "All, R10\", A4+/5+, S1/1+, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "Teeth and Claws",
+                        "weapon_stats": "Inf, R0\", A1+/1+, S1/1, D1",
+                        "keywords": [ "Melee" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_diggers",
+                "name": "Diggers",
+                "subname": "Ammo Bearers",
+                "type": "Infantry",
+                "class": "Special Inf",
+                "cost": 15,
+                "unit_stats": "Inf (S), H1, S16\", M4\", Q1, T1+/1+/1+",
+                "keywords": [ "Resupply (2)", "Solidarity", "Tow (3)" ],
+                "bonus_traits": "When this unit Goes to Ground, it creates a 40x40mm Entrenchment at its base. During the Fire Phase, this unit may use its stationary fire action to assist a friendly stationary Indirect Frag attack within 3\", increasing that attack's dice value by 1. This does not stack. This cannot be used if this unit is embarked or desanting.\n\nThis unit gains max pin after surviving a close combat where it attacked.",
+                "weapons": [
+                    {
+                        "name": "Brute Strength",
+                        "weapon_stats": "Inf/Vec, R0\", A1+/1+, S2/2, D2",
+                        "keywords": [ "Melee" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_tuckers_own",
+                "name": "Tucker's Own",
+                "subname": "Sabotage Team",
+                "type": "Infantry",
+                "class": "Special Inf",
+                "cost": 25,
+                "unit_stats": "Inf, H1, S24\", M4\", Q3, T1-/1-/1-",
+                "keywords": [ "Amphibious", "Assault Specialist", "Solidarity", "Compact" ],
+                "weapons": [
+                    {
+                        "name": "SR85 9mm Subsonic Assault Rifle",
+                        "weapon_stats": "All, R8\", A3+/3+, S1-/1+, D2",
+                        "keywords": [ "Discreet", "Small Arm" ]
+                    },
+                    {
+                        "name": "\"Safecracker\" Explosive Charge",
+                        "weapon_stats": "Vec, R0\", A1+/1+, S12/12, D1, Ammo 2",
+                        "keywords": [ "Melee" ]
+                    },
+                    {
+                        "name": "H/64S 6.5mm Marksman Rifle",
+                        "weapon_stats": "All, R14\", A3+/6+, S1/1+, D1",
+                        "keywords": [ "Discreet", "No CC", "Scoped", "Small Arm" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_mina",
+                "name": "AT712M \"Mina\"",
+                "subname": "Logistics Truck",
+                "type": "Vehicle",
+                "class": "Logistics",
+                "cost": 10,
+                "unit_stats": "Vec (W), H2, S16\", M8\", Q2, T1/1/1-",
+                "keywords": [ "PC (2, Rear)", "Resupply (4)", "Tow (2)" ],
+                "weapons": [
+                    {
+                        "name": "Rz-33 9mm SMG",
+                        "weapon_stats": "All, R8\", A4+/4+, S1-/1, D2",
+                        "keywords": [ "Small Arm" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_ducat",
+                "name": "ZV11 A1 \"Ducat\"",
+                "subname": "Armored Personnel Carrier",
+                "type": "Vehicle",
+                "class": "Carrier",
+                "cost": 10,
+                "unit_stats": "Vec, H1, S24\", M8, Q2, T4/4/3",
+                "keywords": [ "NBC", "PC (2, Rear)" ],
+                "weapons": [
+                    {
+                        "name": "G/19 12.7mm HMG",
+                        "weapon_stats": "All, R20\", A4+/6+, S2/3, D2",
+                        "keywords": [ "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_florin",
+                "name": "ZV14 A1 \"Florin\"",
+                "subname": "Armored Personnel Carrier",
+                "type": "Vehicle",
+                "class": "Carrier",
+                "cost": 15,
+                "unit_stats": "Vec (W), H2, S24\", M10\", Q2, T4/3/3",
+                "keywords": [ "Amphibious", "NBC", "PC (2, Rear)" ],
+                "weapons": [
+                    {
+                        "name": "G/19 12.7mm HMG",
+                        "weapon_stats": "All, R20\", A4+/6+, S2/3, D2",
+                        "keywords": [ "Turret" ]
+                    },
+                    {
+                        "name": "t.NA/46 63mm Smoke Discharger",
+                        "weapon_stats": "Gnd, R0\", A++/++, D1, Ammo 1",
+                        "keywords": [ "Light Indirect (0)", "No CC", "Smoke (2\")" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_escudo",
+                "name": "ZV31 A1 \"Escudo\"",
+                "subname": "Infantry Fighting Vehicle",
+                "type": "Vehicle",
+                "class": "Carrier",
+                "cost": 25,
+                "unit_stats": "Vec, H2, S32\", M8\", Q3, T6/4/4",
+                "keywords": [ "Amphibious", "NBC", "PC (2, Rear)" ],
+                "weapons": [
+                    {
+                        "name": "G/50 6.5mm GPMG",
+                        "weapon_stats": "All, R12\", A4+/4+, S1/1+, D2",
+                        "keywords": [ "Turret" ]
+                    },
+                    {
+                        "name": "ODK-30 KCV 30mm Autocannon",
+                        "weapon_stats": "All, R32\", A4+/4+, S5/6, D2, Ammo 4",
+                        "keywords": [ "No CC (inf.)", "Thermal Sights", "Turret" ]
+                    },
+                    {
+                        "name": "t.NA/46 63mm Smoke Discharger",
+                        "weapon_stats": "Gnd, R0\", A++/++, D1, Ammo 1",
+                        "keywords": [ "Light Indirect (0)", "No CC, Smoke (2\")", "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_kroner",
+                "name": "T092 A2 \"Kroner\"",
+                "subname": "Light Tank",
+                "type": "Vehicle",
+                "class": "Armor",
+                "cost": 20,
+                "unit_stats": "Vec, H2, S32\", M10\", Q2, T6/5/4",
+                "keywords": [],
+                "weapons": [
+                    {
+                        "name": "G/50 6.5mm GPMG",
+                        "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+                        "keywords": [ "Turret" ]
+                    },
+                    {
+                        "name": "MT/09 90mm Low Pressure Gun",
+                        "weapon_stats": "Inf/Vec, R32\", A4+/6+,  S10/2, D1, Ammo 4",
+                        "keywords": [ "Alpha Strike (2)", "No CC (inf.)", "Shaped Charge", "Slow Round", "Turret" ]
+                    },
+                    {
+                        "name": "t.NA/46 63mm Smoke Discharger",
+                        "weapon_stats": "Gnd, R0\", A++/++, D1, Ammo 1",
+                        "keywords": [ "Light Indirect (0)", "No CC", "Smoke (2\")" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_vatu",
+                "name": "T101 A3 \"Vatu\"",
+                "subname": "Main Battle Tank",
+                "type": "Vehicle",
+                "class": "Armor",
+                "cost": 40,
+                "unit_stats": "Vec, H2, S32\", M8\", Q3, T14/10/5",
+                "keywords": [ "NBC" ],
+                "weapons": [
+                    {
+                        "name": "G/50 6.5mm GPMG",
+                        "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+                        "keywords": [ "Turret" ]
+                    },
+                    {
+                        "name": "MT/10A 105mm Gun",
+                        "weapon_stats": "R40\", A2+/4+, D1, Ammo 4",
+                        "keywords": [ "Alpha Strike (2)", "No CC (inf.)", "Thermal Sights", "Turret" ],
+                        "ammos": [
+                            {
+                                "name": "105mm APDS",
+                                "ammo_stats": "Vec, S12/18",
+                                "keywords": []
+                            },
+                            {
+                                "name": "105mm HEAT",
+                                "ammo_stats": "Inf/Vec, S12/2",
+                                "keywords": [ "Slow Round", "Shaped Charge" ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "t.NA/46 63mm Smoke Discharger",
+                        "weapon_stats": "Gnd, R0\", A++/++, D1, Ammo 1",
+                        "keywords": [ "Light Indirect (0)", "No CC", "Smoke (2\")" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_hiriki",
+                "name": "HB102 A2 \"Hiriki\"",
+                "subname": "Towed Howitzer",
+                "type": "Vehicle",
+                "class": "Fire Support",
+                "cost": 20,
+                "unit_stats": "Vec (C), H1, S32\", M3\", Q2, T2/1-/1-",
+                "keywords": [],
+                "weapons": [
+                    {
+                        "name": "H/64 6.5mm Battle Rifle",
+                        "weapon_stats": "All, R8\", A4+/5+, S1/1, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "HB101 105mm Howitzer",
+                        "weapon_stats": "Ammo 4",
+                        "keywords": [ "No CC" ],
+                        "ammos": [
+                            {
+                                "name": "105mm HEAT",
+                                "ammo_stats": "Inf/Vec, R32\", A3+/xx, S12/2, D1",
+                                "keywords": [ "Shaped Charge", "Slow Round", "Alpha Strike (2)" ]
+                            },
+                            {
+                                "name": "105mm Frag",
+                                "ammo_stats": "Gnd, R∞\", A4+/xx, S[D3], D3",
+                                "keywords": [ "Light Indirect (3)", "Radius (3\")", "Air-Filling" ]
+                            },
+                            {
+                                "name": "105mm Smoke",
+                                "ammo_stats": "Gnd, R∞\", A++/xx, D2",
+                                "keywords": [ "Light Indirect (2)", "Smoke (3\")" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_morratsuk",
+                "name": "HOP352 \"Morratsuk\"",
+                "subname": "Towed Anti-Aircraft Gun",
+                "type": "Vehicle",
+                "class": "Fire Support",
+                "cost": 20,
+                "unit_stats": "Vec (C), H1, S32\", M3\", Q3, T2/1-/1-",
+                "keywords": [],
+                "weapons": [
+                    {
+                        "name": "H/64 6.5mm Battle Rifle",
+                        "weapon_stats": "All, R8\", A4+/5+, S1/1, D1",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "ODK-35 KCV 35mm Autocannons, Dual",
+                        "weapon_stats": "All, R36\", A4+/xx, S5/7, D2, Ammo 4",
+                        "keywords": [ "No CC (inf.)", "Radar Anti-Air", "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_drachma",
+                "name": "ZV 11 RL \"Drachma\"",
+                "subname": "Rocket Launcher",
+                "type": "Vehicle",
+                "class": "Fire Support",
+                "cost": 20,
+                "unit_stats": "Vec, H1, S32\", M10\", Q2, T4/4/3",
+                "keywords": [ "NBC" ],
+                "weapons": [
+                    {
+                        "name": "Rz-33 9mm SMG",
+                        "weapon_stats": "All, R8\", A4+/4+, S1-/1, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "a.H/82 82mm Twin Rocket Launcher",
+                        "weapon_stats": "Inf/Vec, R28\", A4+/6+, S10/1+, D1, Ammo 6",
+                        "keywords": [ "Barrage (2, Point)", "No CC (inf.)", "Shaped Charge", "Slow Round", "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_libra",
+                "name": "T101 ZIM \"Libra\"",
+                "subname": "Engineering Vehicle",
+                "type": "Vehicle",
+                "class": "Fire Support",
+                "cost": 25,
+                "unit_stats": "Vec, H2, S32\", M8\", Q3, T14/8/5",
+                "keywords": [ "NBC" ],
+                "bonus_traits": "",
+                "weapons": [
+                    {
+                        "name": "G/50 6.5mm GPMG",
+                        "weapon_stats": "All, R12\", A4+/4+, S1/1+, D2",
+                        "keywords": [ "Turret" ]
+                    },
+                    {
+                        "name": "h.MT/141 145mm Demolition Gun",
+                        "weapon_stats": "Inf/Vec, R20\", A3+/4+, D1, Ammo 3",
+                        "keywords": [ "No CC (inf.)", "Slow Round" ],
+                        "ammos": [
+                            {
+                                "name": "145mm HESH",
+                                "ammo_stats": "S12/4",
+                                "keywords": [ "Shaped Charge" ]
+                            },
+                            {
+                                "name": "145mm Thermobaric",
+                                "ammo_stats": "S3/3",
+                                "keywords": [ "Ignore Cover (2)", "Rear Attack" ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "81mm Smoke Launchers",
+                        "weapon_stats": "Gnd, R6\", A++/++, D2, Ammo 1",
+                        "keywords": [ "Light Indirect (1)", "No CC", "Smoke 3\"", "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_thaler",
+                "name": "T101 HD \"Thaler\"",
+                "subname": "Self-Propelled Anti-Air Gun",
+                "type": "Vehicle",
+                "class": "Fire Support",
+                "cost": 30,
+                "unit_stats": "Vec, H2, S32\", M8\", Q2, T10/5/4",
+                "keywords": [ "NBC" ],
+                "weapons": [
+                    {
+                        "name": "Rz-33 9mm SMG",
+                        "weapon_stats": "All, R8\", A4+/4+, S1-/1, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "ODK-35 KCV 35mm Autocannons, Dual",
+                        "weapon_stats": "All, R36\", A4+/4+, S5/7, D2, Ammo 4",
+                        "keywords": [ "Radar Anti-Air", "Turret", "No CC (Inf.)" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_dinari_atm",
+                "name": "T072 R \"Dinari ATM\"",
+                "subname": "Tank Destroyer",
+                "type": "Vehicle",
+                "class": "Fire Support",
+                "cost": 30,
+                "unit_stats": "Vec, H2, S32\", M8\", Q2, T5/4/4",
+                "keywords": [],
+                "weapons": [
+                    {
+                        "name": "G/50 6.5mm GPMG",
+                        "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+                        "keywords": [ "Turret" ]
+                    },
+                    {
+                        "name": "MT/07 75mm High Velocity Gun",
+                        "weapon_stats": "R32\", A4+/6+, D1, Ammo 4",
+                        "keywords": [ "Alpha Strike (2)", "No CC (inf.)", "Slow Round", "Turret" ],
+                        "ammos": [
+                            {
+                                "name": "75mm APCBC",
+                                "ammo_stats": "Vec, S8/12",
+                                "keywords": []
+                            },
+                            {
+                                "name": "75mm HE",
+                                "ammo_stats": "Inf/Vec, S3/3",
+                                "keywords": [ "Ignore Cover (1)" ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "ATM/11A 165mm Anti-Tank Missile",
+                        "weapon_stats": "Vec, R10-60\", A3+/xx, S16/4, D1, Ammo 4",
+                        "keywords": [ "Guided Missile (2)", "MCLOS", "Shaped Charge", "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_guilder",
+                "name": "T101 HB \"Guilder\"",
+                "subname": "Self-Propelled Howitzer",
+                "type": "Vehicle",
+                "class": "Fire Support",
+                "cost": 40,
+                "unit_stats": "Vec, H2, S32\", M8\", Q3, T10/6/4",
+                "keywords": [ "NBC" ],
+                "weapons": [
+                    {
+                        "name": "G/19 12.7mm HMG",
+                        "weapon_stats": "All, R20\", A4+/6+, S2/3, D2",
+                        "keywords": [ "Turret" ]
+                    },
+                    {
+                        "name": "HB/15 155mm Howitzer",
+                        "weapon_stats": "Ammo 4",
+                        "keywords": [ "Turret" ],
+                        "ammos": [
+                            {
+                                "name": "155mm HEAT",
+                                "ammo_stats": "Inf/Vec, R40\", A3+/5+, S14/2, D1",
+                                "keywords": [ "Alpha Strike (2)", "No CC (inf.)", "Shaped Charge", "Slow Round" ]
+                            },
+                            {
+                                "name": "155mm Frag",
+                                "ammo_stats": "Gnd, R∞\", A4+/5+, S[D6], D2",
+                                "keywords": [ "Radius (3\")", "Air-Filling", "Heavy Indirect (3)", "No CC" ]
+                            },
+                            {
+                                "name": "155mm Nerve Gas",
+                                "ammo_stats": "Gnd, R∞\", A++/xx, D1",
+                                "keywords": [ "Chemical Weapon (4\")", "Heavy Indirect (3)", "No CC" ]
+                            },
+                            {
+                                "name": "155mm Smoke",
+                                "ammo_stats": "Gnd, R∞\", A++/xx, D4",
+                                "keywords": [ "Heavy Indirect (3)", "No CC", "Smoke (4\")" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_septim",
+                "name": "T072 HR \"Septim\"",
+                "subname": "Multiple Rocket Launcher",
+                "type": "Vehicle",
+                "class": "Fire Support",
+                "cost": 40,
+                "unit_stats": "Vec, H2, S32\", M8\", Q2, T4/3/2",
+                "keywords": [ "NBC" ],
+                "weapons": [
+                    {
+                        "name": "Rz-33 9mm SMG",
+                        "weapon_stats": "All, R8\", A4+/4+, S1-/1, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "h.R/160 160mm Rocket Rack",
+                        "weapon_stats": "Gnd, R12-∞\", A5+/6+, D2, Ammo 5*",
+                        "keywords": [ "Heavy Indirect (2)", "Radius (2-6\")", "Turret" ],
+                        "ammos": [
+                            {
+                                "name": "HE Rockets",
+                                "ammo_stats": "S6/6",
+                                "keywords": [ "Air-Filling" ]
+                            },
+                            {
+                                "name": "DPICM Rockets",
+                                "ammo_stats": "S5/1",
+                                "keywords": [ "Rear Attack", "Shaped Charge" ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_scull",
+                "name": "NAV-K 4 \"Scull\"",
+                "subname": "Assault Boat",
+                "type": "Vehicle",
+                "class": "Special Vec",
+                "cost": 15,
+                "unit_stats": "Vec, H1, S32\", M10\", Q2, T2/2/1+",
+                "keywords": [ "PC (2, Front, Sides)", "Watercraft" ],
+                "weapons": [
+                    {
+                        "name": "G/50 6.5mm GPMG",
+                        "weapon_stats": "All, R12\", A4+/4+, S1/1+, D2",
+                        "keywords": [ "Multi-Gun", "Turret" ]
+                    },
+                    {
+                        "name": "G/19 12.7mm HMG",
+                        "weapon_stats": "All, R20\", A4+/4+, S2/3, D2",
+                        "keywords": [ "Multi-Gun", "Turret" ]
+                    },
+                    {
+                        "name": "t.NA/46 63mm Smoke Discharger",
+                        "weapon_stats": "Gnd, R0\", A++/++, D1, Ammo 1",
+                        "keywords": [ "Light Indirect (0)", "No CC", "Smoke (2\")" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_dragonets",
+                "name": "Dragonets",
+                "subname": "Airmobile Junior Command Team",
+                "type": "Aircraft",
+                "class": "Helicopter",
+                "cost": 15,
+                "unit_stats": "Air, H1, S24\", M18/4\", Q3, T1/1-/1-",
+                "keywords": [ "Brigade (2, 6\")", "Dragonet" ],
+                "weapons": [
+                    {
+                        "name": "s.G/44 6.5mm Automatic Rifle",
+                        "weapon_stats": "All, R10\", A4+/5+, S1/1+, D2",
+                        "keywords": [ "Small Arm" ]
+                    },
+                    {
+                        "name": "N/5 \"Super Arbalet\" 90mm RPG",
+                        "weapon_stats": "Inf/Vec, R8\", A4+/6+, S9/1+, D1, Ammo 4",
+                        "keywords": [ "Shaped Charge", "Slow Round", "Small Arm" ]
+                    },
+                    {
+                        "name": "Fire Breath",
+                        "weapon_stats": "Inf/Vec, R2\", A1+/1+, S1+/1+, D2",
+                        "keywords": [ "Ignore Cover (2)", "Rear Attack", "Small Arm" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_lira_s",
+                "name": "SEP.365A \"Lira-S\"",
+                "subname": "Executive Helicopter",
+                "type": "Aircraft",
+                "class": "Helicopter",
+                "cost": 20,
+                "unit_stats": "Air, H2, S32\", M32\", Q3, T1+/1+/1+",
+                "keywords": [ "PC (2, Sides)" ],
+                "weapons": [
+                    {
+                        "name": "G/19 12.7mm HMGs, Dual",
+                        "weapon_stats": "All, R20\", A4+/5+, S2/3, D3",
+                        "keywords": []
+                    }
+                ]
+            },
+            {
+                "id": "golden_super_talent",
+                "name": "EUK.322 \"Super Talent\"",
+                "subname": "Medium-Lift Helicopter",
+                "type": "Aircraft",
+                "class": "Helicopter",
+                "cost": 25,
+                "unit_stats": "Air, H2, S24\", M24\", Q3, T3/2/2",
+                "keywords": [ "Decoy Protection (1)", "PC (4, Sides)", "Resupply (2)", "Tow (2)" ],
+                "weapons": [
+                    {
+                        "name": "G/50 6.5mm GPMG",
+                        "weapon_stats": "All, R12\", A4+/6+, S1/1+, D2",
+                        "keywords": [ "Door Gun (Sides)" ]
+                    },
+                    {
+                        "name": "ED/S-35H FLIR Camera",
+                        "weapon_stats": "All, R40\", A++/xx, D1",
+                        "keywords": [ "Designator", "Discreet", "Turret" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_lira_xp",
+                "name": "SEP.365AL \"Lira XP\"",
+                "subname": "Escort Gunship",
+                "type": "Aircraft",
+                "class": "Helicopter",
+                "cost": 30,
+                "unit_stats": "Air, H2, S32\", M32\", Q3, T2/1+/1+",
+                "keywords": [ "Decoy Protection (2)", "PC (1, Sides)" ],
+                "weapons": [
+                    {
+                        "name": "\"Grim\" 152mm ATGM",
+                        "weapon_stats": "Vec, R6-60\", A3+/4+, S16/3, D1, Ammo 2",
+                        "keywords": [ "Guided Missile (2)", "Shaped Charge" ]
+                    },
+                    {
+                        "name": "\"Omen\" 75mm MANPADS",
+                        "weapon_stats": "Air, R60\", A3+/4+, S5/5, D1, Ammo 2",
+                        "keywords": [ "Homing", "Guided Missile (2)", "Small Arm", "Thermal Sights" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_murrelet",
+                "name": "ION-6 \"Murrelet\"",
+                "subname": "Light Attack Aircraft",
+                "type": "Aircraft",
+                "class": "Plane",
+                "cost": 20,
+                "unit_stats": "Air (CAS), M14\", Q2, T2, E1",
+                "keywords": [],
+                "weapons": [
+                    {
+                        "name": "20mm Autocannon, Dual",
+                        "weapon_stats": "All, R8\", A4+, S4, D2, Ammo 3",
+                        "keywords": [ "Radar Anti-Air" ]
+                    },
+                    {
+                        "name": "340kg Napalm Bombs",
+                        "weapon_stats": "Gnd, R0\", A3+, S1+, D2, Ammo 2",
+                        "keywords": [ "Ignore Cover (2)", "Lingering", "Radius (2\")", "Rear Attack", "Barrage (2)" ]
+                    },
+                    {
+                        "name": "68 mm HE Rocket Pods",
+                        "weapon_stats": "Gnd, R8\", A4+, S6, D4, Ammo 2",
+                        "keywords": [ "Slow Round", "Barrage (2)" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_puffin",
+                "name": "F-9C(E) \"Puffin\"",
+                "subname": "Light Fighter",
+                "type": "Aircraft",
+                "class": "Plane",
+                "cost": 25,
+                "unit_stats": "Air (CAP), M16\", Q3, T2, E2",
+                "keywords": [ "Afterburner", "Decoy Protection (1)" ],
+                "weapons": [
+                    {
+                        "name": "20mm Rotary Cannon",
+                        "weapon_stats": "All, R8\", A3+, S4, D3, Ammo 2",
+                        "keywords": [ "Radar Anti-Air" ]
+                    },
+                    {
+                        "name": "250kg HE Bomb",
+                        "weapon_stats": "Gnd, R0\", A3+, S6, D1, Ammo 2",
+                        "keywords": [ "Radius (2\")", "Rear Attack", "Air-Filling", "Barrage (2)" ]
+                    },
+                    {
+                        "name": "\"Hex\" 157mm IR AAM",
+                        "weapon_stats": "Air, R30\", A4+, S6, D1, Ammo 2",
+                        "keywords": [ "Air Filling", "Guided Missile (1)", "Homing", "Thermal Sights" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_favon",
+                "name": "F-10B(E) \"Favon\"",
+                "subname": "Strike Fighter",
+                "type": "Aircraft",
+                "class": "Plane",
+                "cost": 40,
+                "unit_stats": "Air (CAS), M16\" Q3, T3, E2",
+                "keywords": [ "Afterburner", "Decoy Protection (2)" ],
+                "weapons": [
+                    {
+                        "name": "20mm Rotary Cannon",
+                        "weapon_stats": "All, R8\", A3+, S4, D3, Ammo 2",
+                        "keywords": [ "Radar Anti-Air" ]
+                    },
+                    {
+                        "name": "68 mm HEAT Rocket Pods",
+                        "weapon_stats": "Gnd, R6\", A4+, S7/1+, D4, Ammo 2",
+                        "keywords": [ "Shaped Charge", "Slow Round", "Barrage (2)" ]
+                    },
+                    {
+                        "name": "\"Cantrip\" 340mm guided AGM",
+                        "weapon_stats": "Vec, R60\", A2+, S24/8, D1, Ammo 2",
+                        "keywords": [ "Guided Missile (2)", "Shaped Charge", "Standoff" ]
+                    }
+                ]
+            },
+            {
+                "id": "golden_derecho",
+                "name": "MC.5FS \"Derecho\"",
+                "subname": "Interceptor",
+                "type": "Aircraft",
+                "class": "Plane",
+                "cost": 35,
+                "unit_stats": "Air (CAP), M18\", Q4, T3, E3",
+                "keywords": [ "Afterburner", "Decoy Protection (2)" ],
+                "weapons": [
+                    {
+                        "name": "30 mm Cannons, Dual",
+                        "weapon_stats": "All, R8\", A3+, S4, D3, Ammo 3",
+                        "keywords": [ "Radar Anti-Air" ]
+                    },
+                    {
+                        "name": "\"Hex-B\" 157mm IR AAM",
+                        "weapon_stats": "Air, R36\", A4+, S6, D1, Ammo 2",
+                        "keywords": [ "Air Filling", "Guided Missile (1)", "Homing", "Thermal Sights" ]
+                    },
+                    {
+                        "name": "\"Portent\" 263mm Semi-Active AAM",
+                        "weapon_stats": "Air, R50\", A3+, S8, D1, Ammo 2",
+                        "keywords": [ "Air-Filling", "Guided Missile (1)", "No CC" ]
+                    }
+                ]
+            }
+        ]
+    }
+}

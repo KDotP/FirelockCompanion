@@ -43,7 +43,13 @@
     <None Update="Custom Content\Example_Army.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Custom Content\Felidae Verteidigungsministerium.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Custom Content\Felidae_Verteidigungsministerium.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Custom Content\Golden Hoard.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Custom Content\mods.manifest.json">

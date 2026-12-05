@@ -1015,6 +1015,8 @@ public partial class ArmyBuilder : Form
                 int maxDesant = GetDesantCapacity(vEntry.Unit);
                 int embarkUsed = entries.Where(x => x.Entry.Status == EmbarkStatus.Embarked)
                                          .Sum(x => EmbarkWeight(x.Entry.Unit));
+                if (entries.Where(x => x.Entry.Status == EmbarkStatus.Embarked).Any(x => x.Entry.Unit.keywords.Contains("Compact"))) embarkUsed--; // For the hoard
+
                 int desantUsed = desantSupported
                     ? entries.Where(x => x.Entry.Status == EmbarkStatus.Desanted).Sum(x => EmbarkWeight(x.Entry.Unit))
                     : 0;

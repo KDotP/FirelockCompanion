@@ -69,5 +69,9 @@ There's a healthy mix of some of the best coding I've ever done and "eh, good en
     - Support Firelock 198X's development [>here<](https://www.patreon.com/RifleInfantry)
     - You can download Firelock 198X's manuals [>here<](https://drekfortmdc.itch.io/firelock-198x-09-public)
  - Thank you to everyone using Firelock Companion! I hope it helps make the game a little more approachable.
- - The Felidae army which is included in the default Custom Content folder was developed by @mr.minigunthefox on Discord
  - The kill table was made with reference from Optimore's table in Community Resource Repository in the Discord
+
+ Pre-Packed Custom Factions (Go Thank These People!)
+
+ - The Felidae Verteidigungsministerium was made by @mr.minigunthefox [>link<](https://docs.google.com/document/d/1jnyQCojqAybxi6F4bnQtqjug9zRkmW5GntRNJ91w6os/edit?tab=t.0) 
+ - The Golden Hoard of Elektra was made by @Morgis [>link<](https://docs.google.com/document/d/1jCsIz0MDgUWVms92ny3cJUp_kED7dHNIkLH7Hss8oWA/edit?tab=t.0#heading=h.v0wsrqww9t3)
