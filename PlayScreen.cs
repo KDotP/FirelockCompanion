@@ -632,7 +632,9 @@ public partial class PlayScreen : Form
 
     private static int EmbarkWeight(UnitTemplate unit)
     {
+        if (unit.keywords != null && unit.keywords.Contains("Cramped")) return 3;
         if (unit.keywords != null && unit.keywords.Contains("Squad")) return 2;
+
         Match m = LeadTagPattern.Match(unit.unit_stats ?? "");
         return (m.Success && m.Groups[3].Success && m.Groups[3].Value.Contains("S")) ? 2 : 1;
     }
@@ -675,6 +677,7 @@ public partial class PlayScreen : Form
 
     private static int GetTowWeight(UnitTemplate unit)
     {
+        if (unit.keywords != null && unit.keywords.Contains("Light")) return 2;
         Match m = TowWeightPattern.Match(unit.unit_stats ?? "");
         return m.Success ? int.Parse(m.Groups[1].Value) : 0;
     }

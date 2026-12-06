@@ -61,6 +61,9 @@
     <None Update="Custom Content\README.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Custom Content\Steel Valley Militia.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="Custom_Content.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

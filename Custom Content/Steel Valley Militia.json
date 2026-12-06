@@ -1,0 +1,1335 @@
+{
+  "keywords": {
+    "Steel Bones": "This infantry unit ignores movement penalties from Pin, but cannot sprint or ride desanted on a vehicle. In addition, they incur a 1/2 movement multiplier in Shallow Water terrain. ",
+    "Breakdown": "When this infantry unit reaches 6 pin during the Fire Phase, it panics and immediately goes to ground as an automatic action. The unit then gains a Breakdown token, preventing the unit from moving until unit reaches 0 pin, either through natural pin decay or by being Rallied.",
+    "Blasting": "This weapon or ammo type possesses sufficient power to be used for expedient earthmoving, allowing it to be used to perform a Blasting Action instead of a normal attack. If it is a Bulldozer Blade, it may also alternatively perform a Bulldozer Move.",
+    "Soap-Smoke": "This weapon functions identically to standard Smoke, but in addition it causes units to receive Sightless debuffs in certain situations.",
+    "Disk Jockeys": "This unit's first 90 degrees of movement are always free, and it ignores extra movement costs for towing when its max tow rating is greater than its current load. If it is a helicopter, it also always pays 5\" to take off and land instead of 4\".",
+    "Hulk Eater": "This weapon may target a vehicle Hulk within range and perform either a moving Salvage action or a stationary Conversion action.",
+    "Light": "Counts as T2 for the purposes of towing.",
+    "Cramped": "Requires PC (3) to embark."
+  },
+  "formats": {
+    "Steel Valley Militia": {
+      "group_name": "Crew X",
+      "save_name": "svm"
+    }
+  },
+  "factions": {
+    "Steel Valley Militia": [
+      {
+        "id": "svm_loggerhead",
+        "name": "Loggerhead",
+        "subname": "Armored Command Crawler",
+        "type": "TACOM",
+        "class": "TACOM",
+        "cost": 0,
+        "unit_stats": "Vec, H2, S32\", M10\", Q3, T9/6/6, C3",
+        "keywords": [ "NBC", "Tow (8)", "Brigade (3, 10\")", "Disk Jockeys" ],
+        "weapons": [
+          {
+            "name": "\"Pile Driver\" 400+ kPa Fastener Gun",
+            "weapon_stats": "All, R14\"",
+            "keywords": [ "Small Arm" ],
+            "ammos": [
+              {
+                "name": "Max Pressure",
+                "ammo_stats": "A3+/6+, S2/2, D1",
+                "keywords": []
+              },
+              {
+                "name": "Max Cyclic Rate",
+                "ammo_stats": "A4+/4+, S1/1, D2",
+                "keywords": []
+              }
+            ]
+          },
+          {
+            "name": "\"Pop Gun\" Expedient Demolition Launcher",
+            "weapon_stats": "Gnd, R6\", A++/++, D1",
+            "keywords": [ "Small Arm", "Multi-Gun", "Light Indirect (0)", "Blasting" ]
+          },
+          {
+            "name": "Bulldozer Blade",
+            "weapon_stats": "Vec, R0\", A2+/2+, S4/4, D1",
+            "keywords": [ "Melee", "Rear Attack", "Blasting" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_hammerhead",
+        "name": "Hammerhead",
+        "subname": "Command Autocannon Tank",
+        "type": "TACOM",
+        "class": "TACOM",
+        "cost": 30,
+        "unit_stats": "Vec, H2, S32\", M8\", Q4, T15/9/5, C4",
+        "keywords": [ "NBC", "Brigade (4, 12\")" ],
+        "weapons": [
+          {
+            "name": "\"Handsaw\" 7.76mm MMG, hull",
+            "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+            "keywords": [ "Multi-Gun" ]
+          },
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm APHE",
+            "weapon_stats": "All, R24\", A4+/4+, S3/4, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Bandsaw\" 40mm Autocannon",
+            "weapon_stats": "Inf/Vec, R40\", A4+/4+, S5/7, D2, Ammo 4",
+            "keywords": [ "No CC (Inf.)", "Turret" ]
+          },
+          {
+            "name": "\"Bottle Rocket\" 110mm High Velocity Aircraft Rocket",
+            "weapon_stats": "Inf/Vec, R32\", A4+/4+, S12/2, D1, Ammo 1",
+            "keywords": [ "Turret", "Shaped Charge", "Slow Round", "No CC (Inf.)", "Blasting" ]
+          }
+
+        ]
+      },
+
+      {
+        "id": "svm_blockveld",
+        "name": "Blockveld",
+        "subname": "Command Personnel Carrier",
+        "type": "TACOM",
+        "class": "TACOM",
+        "cost": 10,
+        "unit_stats": "Vec, H2, S32\", M8\", Q3, T8/6/6, C4",
+        "keywords": [ "NBC", "PC (3, Rear)", "Brigade (3, 8\")" ],
+        "weapons": [
+
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm HE",
+            "weapon_stats": "All, R24\", A4+/6+, S3/3, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Spud Gun\" 37mm LV Smoke Launcher",
+            "weapon_stats": "Gnd, R20\", A++/++, D1, Ammo 4",
+            "keywords": [ "Turret", "No CC", "Soap-Smoke (2\")" ]
+          },
+          {
+            "name": "\"Pearl Pipe\" 8ga Flare Gun",
+            "weapon_stats": "Gnd, R2\", A++/++, D1",
+            "keywords": [ "Small Arm", "Radius (3\")", "Rally" ]
+          }
+
+        ]
+      },
+
+      {
+        "id": "svm_beetleblock",
+        "name": "Beetle Block",
+        "subname": "Command Gun Truck",
+        "type": "TACOM",
+        "class": "TACOM",
+        "cost": 15,
+        "unit_stats": "Vec, H2, S24\", M8\", Q4, T8/6/6, C4",
+        "keywords": [ "NBC", "Brigade (3, 8\")" ],
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm APHE",
+            "weapon_stats": "All, R24\", A4+/5+, S3/4, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Spud Gun\" 37mm LV Smoke Launcher",
+            "weapon_stats": "Gnd, R20\", A++/++, D1, Ammo 4",
+            "keywords": [ "Turret", "No CC", "Soap-Smoke (2\")" ]
+          },
+          {
+            "name": "\"Pearl Pipe\" 8ga Flare Gun",
+            "weapon_stats": "Gnd, R2\", A++/++, D1",
+            "keywords": [ "Small Arm", "Radius (3\")", "Rally" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_blockbuster",
+        "name": "Block Buster",
+        "subname": "Command Autocannon Truck",
+        "type": "TACOM",
+        "class": "TACOM",
+        "cost": 15,
+        "unit_stats": "Vec, H2, S24\", M8\", Q4, T8/6/6, C4",
+        "keywords": [ "NBC", "Brigade (3, 8\")" ],
+        "weapons": [
+          {
+            "name": "\"Bandsaw\" 40mm Autocannon",
+            "weapon_stats": "Inf/Vec, R40\", A4+/5+, S5/7, D2, Ammo 4",
+            "keywords": [ "No CC (Inf.)", "Turret" ]
+          },
+          {
+            "name": "\"Handsaw\" 7.76mm MMG",
+            "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Tuber Tube\" 37mm Smoke Launcher",
+            "weapon_stats": "Gnd, R4\", A++/++, D1, Ammo 1",
+            "keywords": [ "Turret", "No CC", "Soap-Smoke (2\")" ]
+          },
+          {
+            "name": "\"Pearl Pipe\" 8ga Flare Gun",
+            "weapon_stats": "Gnd, R2\", A++/++, D1",
+            "keywords": [ "Small Arm", "Radius (3\")", "Rally" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_blocktruck",
+        "name": "Block Truck",
+        "subname": "Command Logistics Crawler",
+        "type": "TACOM",
+        "class": "TACOM",
+        "cost": 20,
+        "unit_stats": "Vec, H2, S32\", M8\", Q4, T8/6/6, C4",
+        "keywords": [ "NBC", "PC (3, Rear)", "Tow (8)", "Brigade (3, 8\")", "Disk Jockeys" ],
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm HE",
+            "weapon_stats": "All, R24\", A4+/6+, S3/3, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Tuber Tube\" 37mm Smoke Launcher",
+            "weapon_stats": "Gnd, R4\", A++/++, D1, Ammo 1",
+            "keywords": [ "Turret", "No CC", "Soap-Smoke (2\")" ]
+          },
+          {
+            "name": "\"Hulk Eater MkII\" Salvage Crane & Powered Equipment",
+            "weapon_stats": "Vec, R4\", A++/++",
+            "keywords": [ "Turret", "Hulk Eater" ]
+          },
+          {
+            "name": "\"Pearl Pipe\" 8ga Flare Gun",
+            "weapon_stats": "Gnd, R2\", A++/++, D1",
+            "keywords": [ "Small Arm", "Radius (3\")", "Rally" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_bumbleblock",
+        "name": "Bumble Block",
+        "subname": "Ad-Hoc Combat Command Vehicle",
+        "type": "TACOM",
+        "class": "TACOM",
+        "cost": 20,
+        "unit_stats": "Vec, H2, S32\", M8\", Q4, T8/6/6, C4",
+        "keywords": [ "NBC", "PC (3, Rear)", "Tow (6)", "Brigade (3, 8\")", "Disk Jockeys" ],
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm APHE",
+            "weapon_stats": "All, R24\", A4+/4+, S3/4, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Bottle Rocket\" 110mm High Velocity Aircraft Rocket Pod",
+            "weapon_stats": "Inf/Vec, R32\", A4+/5+, S12/2, D1, Ammo 3",
+            "keywords": [ "Turret", "Shaped Charge", "Slow Round", "No CC (Inf.)", "Blasting" ]
+          },
+          {
+            "name": "Bulldozer Blade",
+            "weapon_stats": "Vec, R0\", A2+/2+, S3/3, D1",
+            "keywords": [ "Melee", "Rear Attack", "Blasting" ]
+          },
+          {
+            "name": "\"Pearl Pipe\" 8ga Flare Gun",
+            "weapon_stats": "Gnd, R2\", A++/++, D1",
+            "keywords": [ "Small Arm", "Radius (3\")", "Rally" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_blockhead",
+        "name": "Blockhead",
+        "subname": "Command Medium Tank",
+        "type": "TACOM",
+        "class": "TACOM",
+        "cost": 20,
+        "unit_stats": "Vec, H2, S32\", M8\", Q4, T10/7/5, C4",
+        "keywords": [ "NBC", "Tow (2)", "Brigade (3, 8\")", "Disk Jockeys" ],
+        "weapons": [
+          {
+            "name": "\"Handsaw\" 7.76mm MMG",
+            "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+            "keywords": [ "Turret", "Thermal Sights" ]
+          },
+          {
+            "name": "\"Blast Pipe\" 76mm Pack Howitzer",
+            "weapon_stats": "Ammo 5",
+            "keywords": [ "Turret", "Thermal Sights" ],
+            "ammos": [
+              {
+                "name": "76mm HEAT",
+                "ammo_stats": "Inf/Vec, R28\", A3+/4+, S9/1+, D1",
+                "keywords": [ "No CC (Inf.)", "Shaped Charge", "Slow Round" ]
+              },
+              {
+                "name": "76mm Demolition Canister",
+                "ammo_stats": "Inf/Vec, R16\", A3+/4+, S3/2, D2",
+                "keywords": [ "Defensive CC (Inf.)", "Shaped Charge" ]
+              },
+              {
+                "name": "76mm Nacreous Smoke",
+                "ammo_stats": "Gnd, R28\", A++/++, D1",
+                "keywords": [ "No CC", "Soap-Smoke (3\")" ]
+              }
+            ]
+          },
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm APHE, sponson",
+            "weapon_stats": "All, R24\", A4+/5+, S3/4, D2",
+            "keywords": [ "Multi-Gun" ]
+          },
+          {
+            "name": "\"Pearl Pipe\" 8ga Flare Gun",
+            "weapon_stats": "Gnd, R2\", A++/++, D1",
+            "keywords": [ "Small Arm", "Radius (3\")", "Rally" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_irregulars",
+        "name": "Union Irregulars",
+        "subname": "Militia Squad",
+        "type": "Infantry",
+        "cost": 5,
+        "unit_stats": "Inf (S), H1, S16\", M4\", Q2, T1/1/1",
+        "keywords": [ "NBC", "Steel Bones", "Breakdown" ],
+        "weapons": [
+          {
+            "name": "\"Fluke\" 7.76mm Automatic Carbine",
+            "weapon_stats": "All, R8\", A5+/6+, S1/1+, D2",
+            "keywords": [ "Small Arm" ]
+          },
+          {
+            "name": "\"Bottle Bomb\" Expedient Demolition Grenades",
+            "weapon_stats": "Inf/Vec, R6\", A4+/6+, S3/1+, D2, Ammo 2",
+            "keywords": [ "Small Arm", "Light Indirect (0)", "Shaped Charge", "Slow Round", "Blasting" ]
+          }
+        ]
+      },
+      {
+        "id": "svm_regulars",
+        "name": "Militia Regulars",
+        "subname": "Line Squad",
+        "type": "Infantry",
+        "class": "Line Units",
+        "cost": 10,
+        "unit_stats": "Inf (S), H1, S16\", M3\", Q3, T2/1+/1",
+        "keywords": [ "NBC", "Steel Bones", "Breakdown", "Cramped" ],
+        "weapons": [
+          {
+            "name": "\"Dynamo-Lock\" 7.76mm SLR Conversion",
+            "weapon_stats": "All, R10\", A3+/5+, S1/1+, D1",
+            "keywords": [ "Small Arm" ]
+          },
+          {
+            "name": "\"Big Sister\" 90mm RPG",
+            "weapon_stats": "Inf/Vec, A4+/xx, D1, Ammo 5",
+            "keywords": [ "Shaped Charge, Slow Round, Small Arm" ],
+            "ammos": [
+              {
+                "name": "90mm AT Rocket",
+                "ammo_stats": "R8\", S9/1-",
+                "keywords": []
+              },
+              {
+                "name": "90mm Demolition Rocket",
+                "ammo_stats": "R18\", S4/1+",
+                "keywords": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "svm_heavies",
+        "name": "Veteran Heavies",
+        "subname": "Elite Line Squad",
+        "type": "Infantry",
+        "class": "Line Units",
+        "cost": 20,
+        "unit_stats": "Inf (S), H1, S16\", M4\", Q4, T2/2/1+",
+        "keywords": [ "NBC", "Steel Bones" ],
+        "weapons": [
+          {
+            "name": "\"Dynamo-Luxe\" 7.76mm Automatic Rifle Conversion",
+            "weapon_stats": "All, R10\", A4+/5+, S1/1+, D2",
+            "keywords": [ "Small Arm" ]
+          },
+          {
+            "name": "\"Little Friend\" 74mm Disposable RPG",
+            "weapon_stats": "Inf/Vec, R8\", A4+/5+, S7/1+, D1, Ammo 4",
+            "keywords": [ "Small Arm", "Shaped Charge", "Slow Round" ]
+          },
+          {
+            "name": "Sharpened Entrenchment Tools, various",
+            "weapon_stats": "Inf/Vec, R0\", A1+/1+, S1+/1+, D2",
+            "keywords": [ "Melee" ]
+          },
+          {
+            "name": "IDX-9 Demolition Explosives",
+            "weapon_stats": "Inf/Vec, R0\", A1+/1+, S6/6, D1, Ammo 2",
+            "keywords": [ "Melee", "Blasting" ],
+            "bonus_traits": "*This weapon may only target infantry when they are garrisoned in buildings."
+          }
+        ]
+      },
+
+      {
+        "id": "svm_fatlady",
+        "name": "Fat Lady Team",
+        "subname": "HMG Team",
+        "type": "Infantry",
+        "class": "Line Units",
+        "cost": 10,
+        "unit_stats": "Inf, H1, S24\", M3\", Q3, T1+/1/1",
+        "keywords": [ "NBC", "Steel Bones", "Breakdown" ],
+        "weapons": [
+          {
+            "name": "\"Double Take\" 11.5mm ++P Holster-Stocked Pistol",
+            "weapon_stats": "All, R4\", A4+/5+, S1+/1+, D1",
+            "keywords": [ "Small Arm" ]
+          },
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm HE",
+            "weapon_stats": "All, R24\", A4+/xx, S3/3, D2",
+            "keywords": [ "Defensive CC" ]
+          },
+          {
+            "name": "IDX-9 Demolition Explosives",
+            "weapon_stats": "Inf/Vec, R0\", A1+/1+, S6/6, D1, Ammo 2",
+            "keywords": [ "Melee", "Blasting" ],
+            "bonus_traits": "*This weapon may only target infantry when they are garrisoned in buildings."
+          }
+        ]
+      },
+      {
+        "id": "svm_bottlerocket",
+        "name": "Bottle Rocket Team",
+        "subname": "Rocket Launcher Team",
+        "type": "Infantry",
+        "class": "Fire Team",
+        "cost": 10,
+        "unit_stats": "Inf, H1, S24\", M3\", Q3, T1+/1/1",
+        "keywords": [ "NBC", "Steel Bones", "Breakdown" ],
+        "weapons": [
+          {
+            "name": "\"Shaker\" 8ga Pump Shotgun",
+            "weapon_stats": "Inf/Vec, R6\", A3+/4+, S1-/1+, D2",
+            "keywords": [ "Small Arm" ]
+          },
+          {
+            "name": "\"Bottle Rocket\" 110mm High Velocity Aircraft Rocket Launcher",
+            "weapon_stats": "Inf/Vec, R28\", A4+/xx, S12/2, D1, Ammo 2",
+            "keywords": [ "Shaped Charge", "Slow Round", "Defensive CC", "Blasting" ]
+          }
+        ]
+      },
+      {
+        "id": "svm_postage",
+        "name": "Postage Team",
+        "subname": "Gun-Mortar Team",
+        "type": "Infantry",
+        "class": "Fire Team",
+        "cost": 15,
+        "unit_stats": "Inf, H1, S24\", M4\", Q2, T1+/1/1-",
+        "keywords": [ "NBC", "Steel Bones", "Breakdown" ],
+        "weapons": [
+          {
+            "name": "\"Shaker\" 8ga Pump Shotgun",
+            "weapon_stats": "Inf/Vec, R6\", A3+/4+, S1-/1+, D2",
+            "keywords": [ "Small Arm" ]
+          },
+          {
+            "name": "\"Postage Gun\" 65mm Reactor-Driven Gun-Mortar",
+            "weapon_stats": "Inf/Vec, Ammo 5",
+            "keywords": [ "Turret" ],
+            "ammos": [
+              {
+                "name": "\"Air Mail\" Low-Pressure Parabolic Drive Demolition Charge",
+                "ammo_stats": "Inf/Vec, R28\", A4+/xx, S3/2, D1",
+                "keywords": [ "No CC", "Shaped Charge", "Light Indirect (2)" ]
+              },
+              {
+                "name": "\"Express Mail\" High-Pressure Direct Drive AT Charge",
+                "ammo_stats": "R10\", A4+/xx, S8/1, D1",
+                "keywords": [ "Shaped Charge", "Slow Round", "No CC (Inf.)" ]
+              },
+              {
+                "name": "\"Letter Bomb\" 600 kPa Pressure Blast",
+                "ammo_stats": "R2\", A2+/6+, D2",
+                "keywords": [ "Ignore Cover (2)", "Defensive CC", "Blasting" ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "svm_busters",
+        "name": "Buster Team",
+        "subname": "Particle Accelerator Team",
+        "type": "Infantry",
+        "class": "Fire Team",
+        "cost": 20,
+        "unit_stats": "Inf, H1, S32\", M4\", Q2, T1+/1/1-",
+        "keywords": [ "NBC", "Steel Bones", "Breakdown" ],
+        "weapons": [
+          {
+            "name": "\"Buster Beam\" Particle Thrower",
+            "weapon_stats": "All, R6\", A5+/5+, S1/1, D3",
+            "keywords": [ "Small Arm", "Thermal Sights" ]
+          },
+          {
+            "name": "\"Buster Beam\" Particle Thrower, High-Temperature Operation",
+            "weapon_stats": "Ammo 3",
+            "keywords": [ "Turret", "Thermal Sights" ],
+            "ammos": [
+              {
+                "name": "Collider Burst",
+                "ammo_stats": "Air, R32\", A4+/6+, S4/4, D2",
+                "keywords": [ "Radar Anti-Air" ]
+              },
+              {
+                "name": "Particle Dart",
+                "ammo_stats": "Inf/Vec, R16\", A3+/xx, S5/1+, D1",
+                "keywords": [ "Shaped Charge" ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "svm_thinman",
+        "name": "Thin Man Team",
+        "subname": "Scout-Sniper Team",
+        "type": "Infantry",
+        "class": "Special Inf",
+        "cost": 20,
+        "unit_stats": "Inf, H1, S32\", M4\", Q4, T1/1-/1-",
+        "keywords": [ "NBC", "Fearless" ],
+        "bonus_traits": "This unit cannot desant.",
+        "weapons": [
+          {
+            "name": "\"Double Down\" 11.5mm ++P Automatic Pistol Carbine",
+            "weapon_stats": "All, R6\", A4+/4+, S1/1+, D2",
+            "keywords": [ "Small Arm" ]
+          },
+          {
+            "name": "\"Thin Man\" 13mm LW Anti-Materiel Rifle",
+            "weapon_stats": "All, R24\", A3+/xx, S2/2, D1",
+            "keywords": [ "No CC (Inf.)", "Scoped" ]
+          },
+          {
+            "name": "\"Survey Ray\" Microwave-Band Ranging Device",
+            "weapon_stats": "All, R36\", A++/xx, D1",
+            "keywords": [ "Designator", "Discreet", "Turret" ]
+          },
+          {
+            "name": "IDX-9 Demolition Explosives",
+            "weapon_stats": "Inf/Vec, R0\", A1+/1+, S6/6, D1, Ammo 2",
+            "keywords": [ "Melee", "Blasting" ],
+            "bonus_traits": "*This weapon may only target infantry when they are garrisoned in buildings."
+          }
+        ]
+      },
+      {
+        "id": "svm_handsaw",
+        "name": "Handsaw Team",
+        "subname": "Breakthrough Team",
+        "type": "Infantry",
+        "class": "Special Inf",
+        "cost": 20,
+        "unit_stats": "Inf, H1, S12\", M3\", Q5, T2/2/1+",
+        "keywords": [ "NBC", "Assault Specialist", "Steel Bones" ],
+        "bonus_traits": "This unit may move 6\" in order to charge into CC. When charging, it ignores terrain costs (but not for water terrain), vaults H1 walls for free, and can ignore the entrance cost for a structure if its target is garrisoned inside.",
+        "weapons": [
+          {
+            "name": "\"Handsaw\" 7.76mm MMG",
+            "weapon_stats": "All, R12\", A3+/3+, S1/1+, D2",
+            "keywords": [ "Small Arm" ]
+          },
+          {
+            "name": "\"Little Friend\" 74mm Disposable RPG",
+            "weapon_stats": "Inf/Vec, R8\", A4+/5+, S7/1+, D1, Ammo 4",
+            "keywords": [ "Small Arm", "Shaped Charge", "Slow Round", "Multi-Gun" ],
+            "bonus_traits": "*May only attack targets within the same firing arc as the Handsaw’s target."
+          }
+        ]
+      },
+      {
+        "id": "svm_divers",
+        "name": "Steel Divers",
+        "subname": "Armored Diver Team",
+        "type": "Infantry",
+        "class": "Special Inf",
+        "cost": 20,
+        "unit_stats": "Inf, H1, S12\", M3\", Q5, T2/2/2",
+        "keywords": [ "NBC", "Assault Specialist", "Amphibious", "Steel Bones" ],
+        "bonus_traits": "This unit is not negatively affected by Chemical Weapons. When this unit enters Deep Water, it gains Ambush and a -2 Cover Modifier which cannot be negated by Ignore Cover. It may move 6” within any contiguous body of water.",
+        "weapons": [
+          {
+            "name": "\"Sea Spear\" Harpoon Cannon",
+            "weapon_stats": "Inf/Vec, R8\", A3+/4+, S2/2, D1",
+            "keywords": [ "Air-Filling", "Small Arm" ]
+          },
+          {
+            "name": "Boarding Hatchets & Fishgigs",
+            "weapon_stats": "Inf/Vec, R0\", A1+/1+, S1+/1+, D2",
+            "keywords": [ "Melee" ]
+          },
+          {
+            "name": "\"Magnet Block\" Limpet Mine",
+            "weapon_stats": "Vec, R0\", A1+/1+, S12/12, D1, Ammo 2",
+            "keywords": [ "Melee", "Blasting" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_beetle_box",
+        "name": "Beetle Box",
+        "subname": "Logistics Van",
+        "type": "Vehicle",
+        "class": "Logistics",
+        "cost": 10,
+        "unit_stats": "Vec (W), H2, S16\", M10\", Q2, T2/2/2",
+        "keywords": [ "NBC", "PC (2, Rear)", "Tow (2)", "Wheeled", "Resupply (2)" ],
+        "bonus_traits": "Hulk Eaters may deposit resupply into this vehicle when performing a salvage action.",
+        "weapons": [
+          {
+            "name": "\"Dynamo-Luxe\" 7.76mm Automatic Rifle Conversion",
+            "weapon_stats": "Inf, R10\", A4+/5+, S1/1+, D2",
+            "keywords": [ "Small Arm" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_messrack",
+        "name": "Mess Rack",
+        "subname": "Salvage and Supply Trailer",
+        "type": "Vehicle",
+        "class": "Logistics",
+        "cost": 5,
+        "unit_stats": "Vec (C), H1, S16\", M3\", Q1, T1/1/1",
+        "keywords": [ "NBC", "Resupply (4)", "Carriage" ],
+        "bonus_traits": "This unit may perform Hulk Eater actions without being unhitched.",
+        "weapons": [
+          {
+            "name": "\"Dynamo-Lite\" 7.76mm Carbine Conversion",
+            "weapon_stats": "All, R8\", A4+/5+, S1/1+, D1",
+            "keywords": [ "Small Arm" ]
+          },
+          {
+            "name": "\"Hulk Eater\" Salvage Crane and Hand Tools",
+            "weapon_stats": "Vec, R3\", A++/++",
+            "keywords": [ "Turret", "Hulk Eater" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_pillbox",
+        "name": "Portable Pillbox",
+        "subname": "Deployable Bunker",
+        "type": "Vehicle",
+        "class": "Logistics",
+        "cost": 10,
+        "unit_stats": "Vec (C), H1, S0\", M0\", Q*, T6/6/2",
+        "keywords": [ "NBC", "Carriage" ],
+        "bonus_traits": "When this trailer is unhitched, it may be permanently converted into an immobile pillbox with H2, Q6, T12/12/12, and PC (3). Embarked units can fire any one non-Melee weapon as if it were a Small Arm and are identified with the pillbox.",
+        "weapons": [
+        ]
+      },
+
+      {
+        "id": "svm_hardveld",
+        "name": "Hardveld",
+        "subname": "APC",
+        "type": "Vehicle",
+        "class": "Carrier",
+        "cost": 15,
+        "unit_stats": "Vec, H2, S24\", M8\", Q2, T8/6/5",
+        "keywords": [ "NBC", "PC (3, Rear)" ],
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm HE",
+            "weapon_stats": "All, R24\", A4+/6+, S3/3, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Spud Gun\" 37mm LV Smoke Launcher",
+            "weapon_stats": "Gnd, R20\", A++/++, D1, Ammo 4",
+            "keywords": [ "Turret", "No CC", "Soap-Smoke (2\")" ]
+          }
+
+        ]
+      },
+
+      {
+        "id": "svm_tracktruck",
+        "name": "Track Truck",
+        "subname": "Armored Logistics Crawler",
+        "type": "Vehicle",
+        "class": "Carrier",
+        "cost": 20,
+        "unit_stats": "Vec, H2, S24\", M8\", Q3, T6/6/5",
+        "keywords": [ "NBC", "Resupply (6)", "Tow (8)", "PC (3, Rear)", "Disk Jockeys" ],
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm HE",
+            "weapon_stats": "All, R24\", A4+/6+, S3/3, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Tuber Tube\" 37mm Smoke Launcher",
+            "weapon_stats": "Gnd, R4\", A++/++, D1, Ammo 1",
+            "keywords": [ "Turret", "No CC", "Soap-Smoke (2\")" ]
+          },
+          {
+            "name": "\"Hulk Eater MkII\" Salvage Crane & Powered Equipment",
+            "weapon_stats": "Vec, R4\", A++/++",
+            "keywords": [ "Turret", "Hulk Eater" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_tumbletruck",
+        "name": "Tumble Truck",
+        "subname": "Ad-Hoc IFV",
+        "type": "Vehicle",
+        "class": "Carrier",
+        "cost": 25,
+        "unit_stats": "Vec, H2, S24\", M8\", Q3, T8/6/6",
+        "keywords": [ "NBC", "Tow (6)", "PC (3, Rear)", "Disk Jockeys" ],
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm APHE",
+            "weapon_stats": "All, R24\", A4+/4+, S3/4, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Bottle Rocket\" 110mm High Velocity Aircraft Rocket Pod",
+            "weapon_stats": "Inf/Vec, R32\", A4+/5+, S12/2, D1, Ammo 3",
+            "keywords": [ "Turret", "Shaped Charge", "Slow Round", "No CC (Inf.)", "Blasting" ]
+          },
+          {
+            "name": "Bulldozer Blade",
+            "weapon_stats": "Vec, R0\", A2+/2+, S3/3, D1",
+            "keywords": [ "Melee", "Rear Attack", "Blasting" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_beetlebrawler",
+        "name": "Beetle Brawler",
+        "subname": "Armored Gun Truck",
+        "type": "Vehicle",
+        "cost": 20,
+        "unit_stats": "Vec (W), H2, S24\", M8\", Q3, T6/4/4",
+        "keywords": [ "NBC", "Wheeled" ],
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm APHE",
+            "weapon_stats": "All, R24\", A4+/5+, S3/4, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Spud Gun\" 37mm LV Smoke Launcher",
+            "weapon_stats": "Gnd, R20\", A++/++, D1, Ammo 4",
+            "keywords": [ "Turret", "No CC", "Soap-Smoke (2\")" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_beetlebuster",
+        "name": "Beetle Buster",
+        "subname": "Armored Autocannon Truck",
+        "type": "Vehicle",
+        "class": "Armor",
+        "cost": 20,
+        "unit_stats": "Vec (W), H2, S24\", M8\", Q3, T5/4/4",
+        "keywords": [ "NBC", "Wheeled" ],
+        "weapons": [
+          {
+            "name": "\"Bandsaw\" 40mm Autocannon",
+            "weapon_stats": "Inf/Vec, R40\", A4+/5+, S5/7, D2, Ammo 4",
+            "keywords": [ "No CC (Inf.)", "Turret" ]
+          },
+          {
+            "name": "\"Handsaw\" 7.76mm MMG",
+            "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Tuber Tube\" 37mm Smoke Launcher",
+            "weapon_stats": "Gnd, R4\", A++/++, D1, Ammo 1",
+            "keywords": [ "Turret", "No CC", "Soap-Smoke (2\")" ]
+          }
+
+        ]
+      },
+
+      {
+        "id": "svm_thornveld",
+        "name": "Thornveld",
+        "subname": "Medium Tank",
+        "type": "Vehicle",
+        "class": "Armor",
+        "cost": 25,
+        "unit_stats": "Vec, H2, S32\", M8\", Q3, T10/7/5",
+        "keywords": [ "NBC", "Tow (2)", "Disk Jockeys" ],
+        "weapons": [
+          {
+            "name": "\"Handsaw\" 7.76mm MMG",
+            "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+            "keywords": [ "Turret", "Thermal Sights" ]
+          },
+          {
+            "name": "\"Blast Pipe\" 76mm Pack Howitzer",
+            "weapon_stats": "Ammo 5",
+            "keywords": [ "Turret", "Thermal Sights" ],
+            "ammos": [
+              {
+                "name": "76mm HEAT",
+                "ammo_stats": "Inf/Vec, R28\", A3+/4+, S9/1+, D1",
+                "keywords": [ "No CC (Inf.)", "Shaped Charge", "Slow Round" ]
+              },
+              {
+                "name": "76mm Demolition Canister",
+                "ammo_stats": "Inf/Vec, R16\", A3+/4+, S3/2, D2",
+                "keywords": [ "Defensive CC (Inf.)", "Shaped Charge" ]
+              },
+              {
+                "name": "76mm Nacreous Smoke",
+                "ammo_stats": "Gnd, R28\", A++/++, D1",
+                "keywords": [ "No CC", "Soap-Smoke (3\")" ]
+              }
+            ]
+          },
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm APHE, sponson",
+            "weapon_stats": "All, R24\", A4+/5+, S3/4, D2",
+            "keywords": [ "Multi-Gun" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_snakeye",
+        "name": "Snake Eye",
+        "subname": "Heavy SPAAG",
+        "type": "Vehicle",
+        "class": "Armor",
+        "cost": 35,
+        "unit_stats": "Vec, H2, S32\", M8\", Q3, T10/8/5",
+        "keywords": [ "NBC" ],
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm HE",
+            "weapon_stats": "All, R24\", A4+/6+, S3/3, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Handsaw\" 7.76mm MMG, hull",
+            "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+            "keywords": [ "Multi-Gun" ]
+          },
+          {
+            "name": "\"Hacksaw\" 40mm Autocannon Set",
+            "weapon_stats": "All, R36\", A4+/4+, S5/7, D2, Ammo 3",
+            "keywords": [ "No CC (Inf.)", "Radar Anti-Air", "Turret" ],
+            "bonus_traits": "*This weapon blindfires normally (A6+) at Air targets through Smoke. Gains half-range bonus at R20”."
+          }
+        ]
+      },
+
+      {
+        "id": "svm_boxcar",
+        "name": "Boxcar",
+        "subname": "Howitzer Tank",
+        "type": "Vehicle",
+        "class": "Armor",
+        "cost": 45,
+        "unit_stats": "Vec, H2, S32\", M8\", Q3, T16/9/6",
+        "keywords": [ "NBC" ],
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm APHE",
+            "weapon_stats": "All, R24\", A4+/5+, S3/4, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Smokestack\" 152mm Gun-Howitzer",
+            "weapon_stats": "Ammo 4",
+            "keywords": [ "Turret" ],
+            "ammos": [
+              {
+                "name": "152mm HEAT",
+                "ammo_stats": "Inf/Vec, R40\", A3+/4+, S15/6, D1",
+                "keywords": [ "No CC (Inf.)", "Shaped Charge", "Slow Round", "Blasting" ]
+              },
+              {
+                "name": "152mm Demolition Cluster",
+                "ammo_stats": "Gnd, R∞\", A4+/5+, S6/2, D2",
+                "keywords": [ "Heavy Indirect (3)", "No CC", "Radius (3\")", "Shaped Charge" ]
+              },
+              {
+                "name": "152mm Nacreous Smoke",
+                "ammo_stats": "Gnd, R4-32\", A++/++, D2",
+                "keywords": [ "No CC", "Soap-Smoke (4\")" ]
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_beetlebug",
+        "name": "Beetle Bug",
+        "subname": "Gun Truck",
+        "type": "Vehicle",
+        "class": "Fire Support",
+        "cost": 5,
+        "unit_stats": "Vec (W), H2, S16\", M10\", Q2, T2/1+/1+",
+        "keywords": [ "NBC", "PC (1, Sides, Rear)", "Wheeled" ],
+        "bonus_traits": "Embarked units can fire any one non-Melee weapon as if it were a Small Arm and are identified with the vehicle.",
+        "weapons": [
+          {
+            "name": "\"Shaker\" 8ga Pump Shotgun",
+            "weapon_stats": "Inf/Vec, R6\", A3+/4+, S1-/1+, D2",
+            "keywords": [ "Small Arm" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_bandsawbug",
+        "name": "Bandsaw Bug",
+        "subname": "AA Gun Truck",
+        "type": "Vehicle",
+        "class": "Fire Support",
+        "cost": 15,
+        "unit_stats": "Vec (W), H2, S24\", M10\", Q2, T2/1+/1",
+        "keywords": [ "NBC", "Wheeled" ],
+        "weapons": [
+          {
+            "name": "\"Dynamo-Lite\" 7.76mm Carbine Conversion",
+            "weapon_stats": "All, R8\", A4+/5+, S1/1+, D1",
+            "keywords": [ "Small Arm" ]
+          },
+          {
+            "name": "\"Bandsaw\" 40mm Autocannon",
+            "weapon_stats": "All, R40\", A4+/xx, S5/7, D2, Ammo 4",
+            "keywords": [ "No CC (Inf.)", "Tracking Anti-Air", "Turret" ],
+            "bonus_traits": "*In the front arc, this weapon cannot target Inf/Vec."
+          }
+        ]
+      },
+
+      {
+        "id": "svm_jackknife",
+        "name": "Jackknife",
+        "subname": "Forward Observer Vehicle",
+        "type": "Vehicle",
+        "class": "Fire Support",
+        "cost": 15,
+        "unit_stats": "Vec (W), H2, S32\", M10\", Q2, T2/2/1+",
+        "keywords": [ "NBC", "Wheeled" ],
+        "bonus_traits": "This unit may activate to call an artillery fire mission during the Support Phase, replacing a friendly TACOM's turn. This unit gains Ambush from partial shadow.",
+        "weapons": [
+          {
+            "name": "\"Dynamo-Luxe\" 7.76mm Automatic Rifle Conversion",
+            "weapon_stats": "Inf, R10\", A4+/5+, S1/1+, D2",
+            "keywords": [ "Small Arm" ]
+          },
+          {
+            "name": "\"Survey Ray\" Microwave-Band Ranging Device",
+            "weapon_stats": "All, R36\", A++/++, D1",
+            "keywords": [ "Designator", "Discreet", "Turret" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_hexode",
+        "name": "Hexode",
+        "subname": "Tankette",
+        "type": "Vehicle",
+        "class": "Fire Support",
+        "cost": 15,
+        "unit_stats": "Vec, H1, S24\", M8\", Q3, T4/4/4",
+        "keywords": [ "NBC", "Tow (6)", "Light" ],
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm HE",
+            "weapon_stats": "All, R24\", A4+/4+, S3/3, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Spud Gun\" 37mm LV Smoke Launcher",
+            "weapon_stats": "Gnd, R20\", A++/++, D1, Ammo 3",
+            "keywords": [ "Turret", "No CC", "Soap-Smoke (2\")" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_bushveld",
+        "name": "Bushveld",
+        "subname": "Howitzer Crawler",
+        "type": "Vehicle",
+        "class": "Fire Support",
+        "cost": 25,
+        "unit_stats": "Vec, H2, S32\", M8\", Q3, T9/6/2",
+        "keywords": [ "NBC" ],
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm HE",
+            "weapon_stats": "All, R24\", A4+/6+, S3/3, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Blast Pipe\" 76mm Pack Howitzer",
+            "weapon_stats": "Ammo 5",
+            "keywords": [ "Turret" ],
+            "ammos": [
+              {
+                "name": "76mm HEAT",
+                "ammo_stats": "Inf/Vec, R28\", A3+/6+, S9/1+, D1",
+                "keywords": [ "No CC (Inf.)", "Shaped Charge", "Slow Round" ]
+              },
+              {
+                "name": "76mm Demolition Cluster",
+                "ammo_stats": "Gnd, R40\", A4+/5+, S4/2, D1",
+                "keywords": [ "Light Indirect (3)", "Radius (2\")", "No CC", "Shaped Charge" ]
+              },
+              {
+                "name": "76mm Nacreous Smoke",
+                "ammo_stats": "Gnd, R40\", A++/++, D2",
+                "keywords": [ "Light Indirect (3)", "No CC", "Soap-Smoke (3\")" ]
+              }
+            ]
+          },
+          {
+            "name": "Bulldozer Blade",
+            "weapon_stats": "Vec, R0\", A2+/2+, S3/3, D1",
+            "keywords": [ "Melee", "Rear Attack", "Blasting" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_lowveld",
+        "name": "Lowveld",
+        "subname": "Heavy SPG",
+        "type": "Vehicle",
+        "class": "Fire Support",
+        "cost": 30,
+        "unit_stats": "Vec, H2, S32\", M8\", Q3, T9/5/2",
+        "keywords": [ "NBC" ],
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm HE",
+            "weapon_stats": "All, R24\", A4+/6+, S3/3, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Smokestack\" 152mm Gun-Howitzer",
+            "weapon_stats": "Ammo 4",
+            "keywords": [],
+            "ammos": [
+              {
+                "name": "152mm HEAT",
+                "ammo_stats": "Inf/Vec, R40\", A3+/5+, S15/6, D1",
+                "keywords": [ "No CC (Inf.)", "Shaped Charge", "Slow Round", "Blasting" ]
+              },
+              {
+                "name": "152mm Demolition Cluster",
+                "ammo_stats": "Gnd, R∞\", A4+/5+, S6/2, D2",
+                "keywords": [ "Heavy Indirect (3)", "No CC", "Radius (3\")", "Shaped Charge" ]
+              },
+              {
+                "name": "152mm Nacreous Smoke",
+                "ammo_stats": "Gnd, R∞\", A++/++, D3",
+                "keywords": [ "Heavy Indirect (3)", "No CC", "Soap-Smoke (4\")" ]
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_highveld",
+        "name": "Highveld",
+        "subname": "Tank Destroyer",
+        "type": "Vehicle",
+        "class": "Fire Support",
+        "cost": 30,
+        "unit_stats": "Vec, H2, S32\", M8\", Q3, T9/5/4",
+        "keywords": [ "NBC" ],
+        "weapons": [
+          {
+            "name": "\"Handsaw\" 7.76mm MMG",
+            "weapon_stats": "All, R12\", A4+/5+, S1/1+, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Firebar\" 152mm High-Velocity Howitzer",
+            "weapon_stats": "A3+/5+, Ammo 5",
+            "keywords": [ "Thermal Sights", "Shaped Charge" ],
+            "ammos": [
+              {
+                "name": "152mm Alloy HEAT",
+                "ammo_stats": "Inf/Vec, R40\", S18/2, D1",
+                "keywords": [ "No CC (Inf.)", "Slow Round", "Blasting" ]
+              },
+              {
+                "name": "152mm Demolition Canister",
+                "ammo_stats": "All, R20\", A3+/5+, S5/3, D2",
+                "keywords": [ "Defensive CC (Inf.)" ]
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_seawrecker",
+        "name": "Sea Wrecker",
+        "subname": "Armored Salvage Vessel",
+        "type": "Vehicle",
+        "class": "Special Vec",
+        "cost": 20,
+        "unit_stats": "Vec, H2, S24\", M10\", Q2, T5/5/5",
+        "keywords": [ "NBC", "PC (5, Any)", "Resupply (4)", "Watercraft" ],
+        "bonus_traits": "",
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm APHE",
+            "weapon_stats": "All, R24\", A4+/6+, S3/4, D2",
+            "keywords": [ "Turret" ]
+          },
+          {
+            "name": "\"Hulk Eater MkIII\" Aquatic Salvage Crane & Diving Support Equipment",
+            "weapon_stats": "Vec, R4\", A++/++",
+            "keywords": [ "Turret", "Hulk Eater" ]
+          },
+          {
+            "name": "Reinforced Tug Fender",
+            "weapon_stats": "Vec, R0\", A2+/2+, S4/4, D2",
+            "keywords": [ "Melee", "Rear Attack" ],
+            "bonus_traits": "*This weapon can only target units within its frontal arc, or that charged its frontal arc."
+          }
+        ]
+      },
+
+      {
+        "id": "svm_mothfly",
+        "name": "Mothfly",
+        "subname": "Utility Helicopter",
+        "type": "Aircraft",
+        "class": "Helicopter",
+        "cost": 20,
+        "unit_stats": "Air, H2, S32\", M25\", Q3, T2/3/3",
+        "keywords": [ "NBC", "PC (3, Sides)", "Tow (2)", "Disk Jockeys" ],
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm HE, belly",
+            "weapon_stats": "All, R24\", A4+/6+, S3/3, D2",
+            "keywords": []
+          },
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm HE, doors",
+            "weapon_stats": "All, R24\", A4+/4+, S3/3, D2",
+            "keywords": [ "Door Gun (Sides)" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_damselfly",
+        "name": "Damselfly",
+        "subname": "Heavy Lift Helicopter",
+        "type": "Aircraft",
+        "class": "Helicopter",
+        "cost": 25,
+        "unit_stats": "Air, H2, S32\", M25\", Q3, T2/3/3",
+        "keywords": [ "NBC", "PC (6, Front)", "Resupply (6)", "Tow (6)", "Decoy Protection (1)", "Disk Jockeys" ],
+        "bonus_traits": "Ground vehicles may embark inside this helicopter via its frontal arc. Embarked vehicles take up PC space equal to 2x frontal toughness.",
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" HMG, 14.5mm HE",
+            "weapon_stats": "All, R24\", A4+/5+, S3/3, D2",
+            "keywords": [ "Door Gun (Front)" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_mantisfly",
+        "name": "Mantisfly",
+        "subname": "Scout Attack Helicopter",
+        "type": "Aircraft",
+        "class": "Helicopter",
+        "cost": 30,
+        "unit_stats": "Air, H1, S32\", M30\", Q3, T2/2/2",
+        "keywords": [ "NBC", "Decoy Protection (2)", "Disk Jockeys" ],
+        "weapons": [
+          {
+            "name": "\"Dynamo-Luxe\" 7.76mm Automatic Rifle Conversion",
+            "weapon_stats": "All, R8\", A4+/5+, S1/1+, D2",
+            "keywords": [ "Door Gun (Sides, Front)" ]
+          },
+          {
+            "name": "\"Bandsaw\" 40mm Autocannon",
+            "weapon_stats": "All, R40\", A4+/5+, S5/7, D2, Ammo 4",
+            "keywords": []
+          },
+          {
+            "name": "\"Survey Ray\" Microwave-Band Ranging Device",
+            "weapon_stats": "All, R36\", A++/++, D1",
+            "keywords": [ "Designator", "Discreet" ]
+          }
+        ]
+      },
+
+      {
+        "id": "svm_hoverfly",
+        "name": "Hoverfly",
+        "subname": "Remanufactured Gunship",
+        "type": "Aircraft",
+        "class": "Helicopter",
+        "cost": 45,
+        "unit_stats": "Air, H2, S32\", M20\", Q4, T5/4/3",
+        "keywords": [ "NBC", "Decoy Protection (2)", "Disk Jockeys" ],
+        "weapons": [
+          {
+            "name": "\"Bandsaw\" 40mm Autocannon",
+            "weapon_stats": "All, R40\", A4+/4+, S5/7, D2, Ammo 4",
+            "keywords": []
+          },
+          {
+            "name": "\"Wyrd Sister\" 90mm Triple Demolition Rocket Cluster, Quad Set",
+            "weapon_stats": "Inf/Vec, R22\", A5+/5+, S4/1+, D3, Ammo 4",
+            "keywords": [ "Barrage (2)", "Shaped Charge", "Slow Round" ]
+          },
+          {
+            "name": "\"Bottle Rocket\" 110mm High Velocity Aircraft Rockets",
+            "weapon_stats": "Inf/Vec, R32\", A4+/5+, S12/2, D1, Ammo 4",
+            "keywords": [ "Barrage (2)", "Shaped Charge", "Slow Round", "Blasting" ]
+          }
+        ]
+      },
+      {
+        "id": "svm_rosie",
+        "name": "R-3 \"Rosie\"",
+        "subname": "Armed Utility Aircraft",
+        "type": "Aircraft",
+        "class": "Plane",
+        "cost": 15,
+        "unit_stats": "Air (CAS), M10\", Q2, T3, E0",
+        "keywords": [ "Decoy Protection (1)", "Loiter" ],
+        "bonus_traits": "Counts as E3 in dogfights.",
+        "weapons": [
+          {
+            "name": "\"Fat Lady\" 14.5mm HMG Set",
+            "weapon_stats": "All, R5\", A6+, S3, D2",
+            "keywords": []
+          },
+          {
+            "name": "\"Little Friend\" 74mm Disposable RPG, Triple Set",
+            "weapon_stats": "Inf/Vec, R5\", A5+, S7/1+, D3, Ammo 2",
+            "keywords": [ "Barrage (2)", "Shaped Charge", "Slow Round" ],
+            "bonus_traits": "This weapon may not be fired while Loitering."
+          },
+          {
+            "name": "\"Cache Can\" Airdropped Supply Barrel",
+            "weapon_stats": "Gnd, R0\", A++, D1, Ammo 3",
+            "keywords": [ "Radius (3\")", "Rally" ],
+            "bonus_traits": "*Friendlies within this radius may resupply 2 Ammo."
+          }
+        ]
+      },
+      {
+        "id": "svm_yawp",
+        "name": "SiG-17SV \"Yawp\"",
+        "subname": "Piston-Engine Fighter-Bomber",
+        "type": "Aircraft",
+        "class": "Plane",
+        "cost": 25,
+        "unit_stats": "Air (CAP), M10\", Q3, T4, E0",
+        "keywords": [ "Decoy Protection (2)" ],
+        "weapons": [
+          {
+            "name": "\"Hacksaw\" 40mm Autocannon Set",
+            "weapon_stats": "All, R8\", A4+, S5, D3, Ammo 3",
+            "keywords": [ "Radar Anti-Air" ]
+          },
+          {
+            "name": "\"Heat-Eater\" 120mm Infrared AAM",
+            "weapon_stats": "Air, R30\", A4+, S6, D1, Ammo 2",
+            "keywords": [ "Air-Filling", "Guided Missile (1)", "Homing", "Thermal Sights" ]
+          },
+          {
+            "name": "\"Bottle Rocket\" 110mm High Velocity Aircraft Rockets",
+            "weapon_stats": "Inf/Vec, R8\", A4+, S12/2, D1, Ammo 4",
+            "keywords": [ "Barrage (4)", "Shaped Charge", "Slow Round" ]
+          }
+        ]
+      },
+      {
+        "id": "svm_parrot",
+        "name": "Pale Parrot",
+        "subname": "Experimental Strike Fighter",
+        "type": "Aircraft",
+        "class": "Plane",
+        "cost": 35,
+        "unit_stats": "Air (CAP), M14\", Q3, T4, E1",
+        "keywords": [ "Decoy Protection (2)", "Loiter" ],
+        "bonus_traits": "Counts as E3 in dogfights.",
+        "weapons": [
+          {
+            "name": "\"Fleet-Eater\" Particle Projector",
+            "weapon_stats": "Air/Vec, A3+",
+            "keywords": [],
+            "ammos": [
+              {
+                "name": "Composite Particle Collider",
+                "ammo_stats": "R12\", S4, D2",
+                "keywords": [ "Radar Anti-Air" ]
+              },
+              {
+                "name": "Continuous High-Field Collider Overload",
+                "ammo_stats": "R44\", S6, D1, Ammo 3",
+                "keywords": [ "Guided Missile (1)", "Homing", "Thermal Sights", "No CC" ]
+              }
+            ]
+          },
+          {
+            "name": "\"Bottle Rocket\" 110mm High Velocity Aircraft Rockets",
+            "weapon_stats": "Inf/Vec, R8\", A4+, S12/2, D3, Ammo 2",
+            "keywords": [ "Barrage (2)", "Shaped Charge", "Slow Round" ],
+            "bonus_traits": "This weapon may not be fired while Loitering."
+          }
+
+        ]
+      }
+    ]
+  }
+}

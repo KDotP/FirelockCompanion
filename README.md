@@ -78,3 +78,4 @@ There's a healthy mix of some of the best coding I've ever done and "eh, good en
  - The Felidae Verteidigungsministerium was made by @mr.minigunthefox [>link<](https://docs.google.com/document/d/1jnyQCojqAybxi6F4bnQtqjug9zRkmW5GntRNJ91w6os/edit?tab=t.0) 
  - The Golden Hoard of Elektra was made by @Morgis [>link<](https://docs.google.com/document/d/1jCsIz0MDgUWVms92ny3cJUp_kED7dHNIkLH7Hss8oWA/edit?tab=t.0#heading=h.v0wsrqww9t3)
  - The Army of the Flat Counties was made by @Yerikim [>link<](https://docs.google.com/document/d/1ZPIKORBrY3KwI5AUOilD03VwK0QAD3VFeIaIjaM_N0E/edit?tab=t.0#heading=h.dmozfy5h94ej)
+ - The Steel Valley Militia was made by @ Optimore [>link<](https://docs.google.com/document/d/1nj8g634JoVUbrjtTmcJaXaufLzYrKsYrGws_aq8ZfmQ/edit?tab=t.0#heading=h.switk3x52mz9)
