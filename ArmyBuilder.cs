@@ -501,8 +501,6 @@ public partial class ArmyBuilder : Form
         return 0;
     }
 
-    private static bool SupportsDesant(UnitTemplate unit) => IsVehicle(unit);
-
     private void renameToolStripMenuItem_Click(object sender, EventArgs e) => RenameSelectedNode();
     private void deleteToolStripMenuItem_Click(object sender, EventArgs e) => RemoveSelectedNode();
 
@@ -1068,7 +1066,7 @@ public partial class ArmyBuilder : Form
                     FinalizeVehicle();
                     vehicleNode = child;
                     capacity = GetPcCapacity(entry.Unit);
-                    desantSupported = SupportsDesant(entry.Unit);
+                    desantSupported = IsVehicle(entry.Unit);
                     passengerNodes = new List<TreeNode>();
                     entry.HasCarrierAbove = false;
                     entry.HasDesantCarrierAbove = false;

@@ -691,6 +691,7 @@ public partial class PlayScreen : Form
         return m.Success && m.Groups[1].Value == "Air";
     }
 
+    // I despretely want to make this a public function shared by both classes, but I did not program it like that and now it is too late
     private void RecalculateEmbarkState()
     {
         foreach (TreeNode groupNode in activeArmyTree.Nodes)
@@ -709,6 +710,8 @@ public partial class PlayScreen : Form
                 int maxDesant = GetDesantCapacity(vEntry.Unit);
                 int embarkUsed = entries.Where(x => x.Entry.Status == EmbarkStatus.Embarked)
                                             .Sum(x => EmbarkWeight(x.Entry.Unit));
+                if (entries.Where(x => x.Entry.Status == EmbarkStatus.Embarked).Any(x => x.Entry.Unit.keywords.Contains("Compact"))) embarkUsed--; // For the hoard
+
                 int desantUsed = desantSupported
                     ? entries.Where(x => x.Entry.Status == EmbarkStatus.Desanted).Sum(x => EmbarkWeight(x.Entry.Unit))
                     : 0;
