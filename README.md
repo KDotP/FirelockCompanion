@@ -16,6 +16,7 @@ When we hooked it up, it seemed curious, but didn’t even hesitate when we fed 
 - **Beginner Mode**: Also called Verbose Mode, Beginner Mode automatically translates the difficult-to-understand unit stat lines into easily understandable English. No more wondering what A3+/4+ means!
 - **Saving, Loading, Sharing**: Your lists are safe on your computer, and they aren't going anywhere (except where you choose to send them). This means you can even send custom lists to friends using Firelock Companion!
 - **Custom Content Loading**: Play custom factions? Don't worry, Firelock Companion uniquely allows for full custom content loading, including custom keywords. Sharing you own custom armies is as simple as sharing the json file and putting it in the Custom Content folder.
+- **Mod Manager**: As above, custom factions are a core part of how lots of players choose to play the game. Firelock Companion not includes an intuitive mod manager, but also comes pre-packed with several community-made factions!
 - *Detailed Army Stats*: All the info you could ever need, at your fingertips. Unit roles, average points per unit, if you've wondered, Firelock Companion probably has an answer.
 - *Hit Calculator*: Calculating strength 9 vs armor 24? Stop wondering why the pdf doesn't go that far, just check.
 - *Custom Naming*: Firelock Companion supports custom everything, from unit nicknames to list names. Can't come up with names? Leave it all to the Ganglion that manages the Mass Rename tool.
