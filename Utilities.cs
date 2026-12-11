@@ -294,5 +294,11 @@ namespace FirelockCompanion
                 else follower.Visible = true;
             }
         }
+
+        // So I don't have to strip the V from each version every time
+        public static Version ToVersion(this string version)
+        {
+            return Version.Parse(version.StartsWith("v", StringComparison.OrdinalIgnoreCase) ? version[1..] : version);
+        }
     }
 }

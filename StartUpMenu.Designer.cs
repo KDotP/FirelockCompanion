@@ -40,6 +40,7 @@
             versionLabel = new Label();
             versionControlLinkLabel = new Label();
             modManagerButton = new Button();
+            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -56,9 +57,9 @@
             // newArmyButton
             // 
             newArmyButton.Anchor = AnchorStyles.None;
-            newArmyButton.Location = new Point(35, 63);
+            newArmyButton.Location = new Point(24, 61);
             newArmyButton.Name = "newArmyButton";
-            newArmyButton.Size = new Size(75, 23);
+            newArmyButton.Size = new Size(88, 31);
             newArmyButton.TabIndex = 1;
             newArmyButton.Text = "New Army";
             newArmyButton.UseVisualStyleBackColor = true;
@@ -67,9 +68,9 @@
             // loadEditButton
             // 
             loadEditButton.Anchor = AnchorStyles.None;
-            loadEditButton.Location = new Point(181, 63);
+            loadEditButton.Location = new Point(170, 61);
             loadEditButton.Name = "loadEditButton";
-            loadEditButton.Size = new Size(94, 23);
+            loadEditButton.Size = new Size(107, 31);
             loadEditButton.TabIndex = 2;
             loadEditButton.Text = "Load and Edit";
             loadEditButton.UseVisualStyleBackColor = true;
@@ -78,9 +79,9 @@
             // loadPlayButton
             // 
             loadPlayButton.Anchor = AnchorStyles.None;
-            loadPlayButton.Location = new Point(336, 63);
+            loadPlayButton.Location = new Point(325, 61);
             loadPlayButton.Name = "loadPlayButton";
-            loadPlayButton.Size = new Size(95, 23);
+            loadPlayButton.Size = new Size(108, 31);
             loadPlayButton.TabIndex = 3;
             loadPlayButton.Text = "Load and Play";
             loadPlayButton.UseVisualStyleBackColor = true;
@@ -157,11 +158,22 @@
             modManagerButton.UseVisualStyleBackColor = false;
             modManagerButton.Click += modManagerButton_Click;
             // 
+            // button1
+            // 
+            button1.Location = new Point(148, 120);
+            button1.Name = "button1";
+            button1.Size = new Size(140, 61);
+            button1.TabIndex = 11;
+            button1.Text = "Rerun Diagnostics";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
             // StartUpMenu
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(460, 304);
+            Controls.Add(button1);
             Controls.Add(modManagerButton);
             Controls.Add(versionControlLinkLabel);
             Controls.Add(versionLabel);
@@ -197,5 +209,6 @@
         private Label versionLabel;
         private Label versionControlLinkLabel;
         private Button modManagerButton;
+        private Button button1;
     }
 }

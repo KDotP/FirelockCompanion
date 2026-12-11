@@ -18,12 +18,13 @@ namespace FirelockCompanion
         private PrivateFontCollection customFonts = new PrivateFontCollection();
         private Font titleFont;
         private bool versionControlEnabled = true;
-        private string version = "0.0.0";
-        private string availableVersion = "0.0.0";
+        private Version version;
+        private Version availableVersion;
         private bool useClasses = true;
 
         private enum VersionResult
         {
+            Ahead,
             UpToDate,
             Outdated,
             Failed
@@ -46,6 +47,31 @@ namespace FirelockCompanion
                 SetVersionControlLink(result);
             }
             LoadTitleFont();
+            // RunDiag(); // Remove once scaling issues are fixed
+        }
+
+        // For fixing scaling issues, remove
+        private void RunDiag()
+        {
+            var screen = Screen.FromControl(this);
+
+            var sb = new System.Text.StringBuilder();
+
+            sb.AppendLine($"Device DPI: {DeviceDpi}");
+            sb.AppendLine($"Screen bounds: {screen.Bounds}");
+            sb.AppendLine($"Screen working area: {screen.WorkingArea}");
+
+            sb.AppendLine($"Form size: {Size}");
+            sb.AppendLine($"Form client size: {ClientSize}");
+
+            sb.AppendLine($"AutoScaleMode: {AutoScaleMode}");
+            sb.AppendLine($"AutoScaleDimensions: {AutoScaleDimensions}");
+            sb.AppendLine($"CurrentAutoScaleDimensions: {CurrentAutoScaleDimensions}");
+
+            sb.AppendLine($"Font: {Font.Name}");
+            sb.AppendLine($"Font size: {Font.Size}");
+
+            MessageBox.Show(string.Join("\n", sb.ToString()), "Diagnostic Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void newArmyButton_Click(object sender, EventArgs e)
@@ -192,7 +218,7 @@ namespace FirelockCompanion
                     if (manifestData == null) return; // Did I really need this?
                     if (manifestData.ContainsKey("version"))
                     {
-                        version = manifestData["version"].ToString();
+                        version = Utilities.ToVersion(manifestData["version"].ToString());
                     }
                 }
                 catch (Exception ex)
@@ -200,7 +226,7 @@ namespace FirelockCompanion
                     MessageBox.Show($"Error reading manifest: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-            
+
         }
 
         private void LoadModManifest()
@@ -239,18 +265,22 @@ namespace FirelockCompanion
 
                 using JsonDocument doc = JsonDocument.Parse(jsonResponse);
 
-                string? latestVersion = doc.RootElement.GetProperty("tag_name").GetString();
-                if (latestVersion == null)
+                Version? latestVersion = Utilities.ToVersion(doc.RootElement.GetProperty("tag_name").GetString());
+                int versionCompare = latestVersion.CompareTo(version);
+
+                if (versionCompare > 0)
                 {
-                    Console.WriteLine("Failed to retrieve the latest version from GitHub API.");
-                    return VersionResult.Failed;
+                    availableVersion = latestVersion;
+                    return VersionResult.Outdated;
                 }
-                if (latestVersion == version)
+                else if (versionCompare < 0)
+                {
+                    return VersionResult.Ahead;
+                }
+                else
                 {
                     return VersionResult.UpToDate;
                 }
-                availableVersion = latestVersion;
-                return VersionResult.Outdated;
             }
             catch (Exception ex)
             {
@@ -263,12 +293,16 @@ namespace FirelockCompanion
         {
             switch (result)
             {
+                case VersionResult.Ahead:
+                    versionControlLinkLabel.Text = $"Ahead with v{version}!";
+                    versionControlLinkLabel.ForeColor = Color.Orange;
+                    break;
                 case VersionResult.UpToDate:
                     versionControlLinkLabel.Text = "Up to Date!";
                     versionControlLinkLabel.ForeColor = Color.Green;
                     break;
                 case VersionResult.Outdated:
-                    versionControlLinkLabel.Text = $"{availableVersion} Available!";
+                    versionControlLinkLabel.Text = $"v{availableVersion} Available!";
                     versionControlLinkLabel.ForeColor = Color.Red;
                     versionControlLinkLabel.Font = new Font(versionControlLinkLabel.Font, FontStyle.Underline);
                     versionControlLinkLabel.Click += VersionControlLinkLabel_Click;
@@ -298,6 +332,11 @@ namespace FirelockCompanion
             {
                 LoadModManifest(); // Refresh the mod manifest when the manager closes
             };
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            RunDiag();
         }
     }
 }
