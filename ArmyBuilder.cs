@@ -2238,6 +2238,7 @@ public partial class ArmyBuilder : Form
         PlayScreen playScreen = new PlayScreen();
         playScreen.LoadArmyFromData(army);
         playScreen.Show();
+        playScreen.Verbose = Verbose;
 
         this.Hide();
         playScreen.FormClosed += (s, args) =>

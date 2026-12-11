@@ -1,3 +1,16 @@
 {
-  "version": "v0.8.0"
+  "version": "v0.8.0",
+  "replace": [
+    "Data.json",
+    "FirelockCompanion.exe",
+    "FirelockCompanion.pdb",
+    "Resources/manifest.json"
+  ],
+  "amend": [
+    "Resources/NamePools.json",
+    "Resources/config.json"
+  ],
+  "add": [
+    "Custom Content/"
+  ]
 }
