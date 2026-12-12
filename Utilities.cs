@@ -7,6 +7,8 @@ using System.Threading.Tasks;
 
 namespace FirelockCompanion
 {
+    public enum FollowSide { Left, Right }
+
     public static class Utilities
     {
         public static string ToVerbose(string conciseStats)
@@ -300,5 +302,75 @@ namespace FirelockCompanion
         {
             return Version.Parse(version.StartsWith("v", StringComparison.OrdinalIgnoreCase) ? version[1..] : version);
         }
+
+        public static List<string> NodesToText(TreeNodeCollection nodes)
+        {
+            List<string> lines = new List<string>();
+
+            foreach (TreeNode groupNode in nodes)
+            {
+                // Separate groups with a blank line
+                if (lines.Count > 0)
+                    lines.Add("");
+
+                lines.Add($"**{groupNode.Text}**");
+
+                foreach (TreeNode unitNode in groupNode.Nodes)
+                {
+                    if (unitNode.Tag is not ActiveUnitEntry entry)
+                        continue;
+
+                    // "Oh hey, nice code you got there, I wonder what it does"
+                    // Take a guess
+                    // A single guess
+                    // "Uhh idk, tercio exception?
+                    // Ding ding ding, bingo!
+                    if (entry.Unit.name == "Tercios")
+                    {
+                        int tercioIndex = 1;
+
+                        foreach (TreeNode childNode in unitNode.Nodes)
+                        {
+                            if (childNode.Tag is not ActiveUnitEntry childEntry)
+                                continue;
+
+                            string prefix = childEntry.Status switch
+                            {
+                                EmbarkStatus.Embarked => $"E/{tercioIndex}",
+                                EmbarkStatus.Desanted => $"D/{tercioIndex}",
+                                _ when childEntry.IsTowed => $"T/{tercioIndex}",
+                                _ => tercioIndex.ToString()
+                            };
+
+                            lines.Add(
+                                $"[{prefix}] {childEntry.Unit.name} - " +
+                                $"{childEntry.Unit.cost} pts - " +
+                                $"\"{childEntry.CustomName}\"");
+
+                            tercioIndex++;
+                        }
+
+                        continue;
+                    }
+
+                    // Prefixslop
+                    string unitPrefix = "";
+
+                    if (entry.Status == EmbarkStatus.Embarked)
+                        unitPrefix = "[E] ";
+                    else if (entry.Status == EmbarkStatus.Desanted)
+                        unitPrefix = "[D] ";
+                    else if (entry.IsTowed)
+                        unitPrefix = "[T] ";
+
+                    lines.Add(
+                        $"{unitPrefix}{entry.Unit.name} - " +
+                        $"{entry.Unit.cost} pts - " +
+                        $"\"{entry.CustomName}\"");
+                }
+            }
+
+            return lines;
+        } 
     }
 }

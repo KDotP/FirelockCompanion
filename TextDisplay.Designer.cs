@@ -28,15 +28,17 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TextDisplay));
             richTextBox1 = new RichTextBox();
             SuspendLayout();
             // 
             // richTextBox1
             // 
+            richTextBox1.BackColor = SystemColors.ControlLight;
             richTextBox1.Dock = DockStyle.Fill;
             richTextBox1.Location = new Point(0, 0);
             richTextBox1.Name = "richTextBox1";
-            richTextBox1.Size = new Size(800, 450);
+            richTextBox1.Size = new Size(623, 362);
             richTextBox1.TabIndex = 0;
             richTextBox1.Text = "";
             // 
@@ -44,15 +46,16 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(623, 362);
             Controls.Add(richTextBox1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MaximizeBox = false;
             MdiChildrenMinimizedAnchorBottom = false;
             MinimizeBox = false;
             Name = "TextDisplay";
             ShowIcon = false;
-            ShowInTaskbar = false;
-            Text = "Text Display";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Army As Text";
             ResumeLayout(false);
         }
 

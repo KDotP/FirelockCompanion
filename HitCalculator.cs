@@ -11,9 +11,6 @@ using System.Windows.Forms;
 
 namespace FirelockCompanion
 {
-    // Other forms can access this
-    public enum FollowSide { Left, Right }
-
     public partial class HitCalculator : Form
     {
         Dictionary<string, Dictionary<string, int>> lookupTable = new Dictionary<string, Dictionary<string, int>>();

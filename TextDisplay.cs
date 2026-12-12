@@ -12,10 +12,10 @@ namespace FirelockCompanion
 {
     public partial class TextDisplay : Form
     {
-        public TextDisplay(string lines)
+        public TextDisplay(List<string> lines)
         {
             InitializeComponent();
-            richTextBox1.Text = lines;
+            richTextBox1.Lines = lines.ToArray();
         }
     }
 }

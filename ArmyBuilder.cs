@@ -2651,75 +2651,11 @@ public partial class ArmyBuilder : Form
             dialog.FileName = $"{armyName}.txt";
             dialog.InitialDirectory = Application.StartupPath;
 
-            if (dialog.ShowDialog() != DialogResult.OK)
-                return;
+            if (dialog.ShowDialog() != DialogResult.OK) return;
 
             try
             {
-                var lines = new List<string>();
-
-                foreach (TreeNode groupNode in activeArmyTree.Nodes)
-                {
-                    // Separate groups with a blank line
-                    if (lines.Count > 0)
-                        lines.Add("");
-
-                    lines.Add($"**{groupNode.Text}**");
-
-                    foreach (TreeNode unitNode in groupNode.Nodes)
-                    {
-                        if (unitNode.Tag is not ActiveUnitEntry entry)
-                            continue;
-
-                        // "Oh hey, nice code you got there, I wonder what it does"
-                        // Take a guess
-                        // A single guess
-                        // "Uhh idk, tercio exception?
-                        // Ding ding ding, bingo!
-                        if (entry.Unit.name == "Tercios")
-                        {
-                            int tercioIndex = 1;
-
-                            foreach (TreeNode childNode in unitNode.Nodes)
-                            {
-                                if (childNode.Tag is not ActiveUnitEntry childEntry)
-                                    continue;
-
-                                string prefix = childEntry.Status switch
-                                {
-                                    EmbarkStatus.Embarked => $"E/{tercioIndex}",
-                                    EmbarkStatus.Desanted => $"D/{tercioIndex}",
-                                    _ when childEntry.IsTowed => $"T/{tercioIndex}",
-                                    _ => tercioIndex.ToString()
-                                };
-
-                                lines.Add(
-                                    $"[{prefix}] {childEntry.Unit.name} - " +
-                                    $"{childEntry.Unit.cost} pts - " +
-                                    $"\"{childEntry.CustomName}\"");
-
-                                tercioIndex++;
-                            }
-
-                            continue;
-                        }
-
-                        // Prefixslop
-                        string unitPrefix = "";
-
-                        if (entry.Status == EmbarkStatus.Embarked)
-                            unitPrefix = "[E] ";
-                        else if (entry.Status == EmbarkStatus.Desanted)
-                            unitPrefix = "[D] ";
-                        else if (entry.IsTowed)
-                            unitPrefix = "[T] ";
-
-                        lines.Add(
-                            $"{unitPrefix}{entry.Unit.name} - " +
-                            $"{entry.Unit.cost} pts - " +
-                            $"\"{entry.CustomName}\"");
-                    }
-                }
+                List<string> lines = Utilities.NodesToText(activeArmyTree.Nodes);
 
                 File.WriteAllLines(dialog.FileName, lines);
 
@@ -2782,9 +2718,9 @@ public partial class ArmyBuilder : Form
 
     private void asTextToolStripMenuItem_Click(object sender, EventArgs e)
     {
-        // To do
-        // Show the army as text like a save, but in a text box so it doesn't have to be saved
-        // Probably leave a save button as well
+        List<string> lines = Utilities.NodesToText(activeArmyTree.Nodes);
+        TextDisplay textDisplay = new TextDisplay(lines);
+        textDisplay.Show();
     }
 
     private void hitCalculatorToolStripMenuItem_Click(object sender, EventArgs e)
