@@ -16,9 +16,10 @@ public partial class ArmyBuilder : Form
     private static List<UnitTemplate> factionUnits;
 
     private HitCalculator hitCalculatorForm;
+    private CancellationTokenSource hitCalculatorTokenSource;
     private ArmyStats statsForm;
+    private FactionViewer factionViewerForm;
     public bool useClasses = true;
-    public bool useSubnodes = false;
     private Dictionary<string, RoleInfo> roleDefinitions = new();
     private List<string> classes = new();
 
@@ -85,11 +86,11 @@ public partial class ArmyBuilder : Form
         addUnitButton.Enabled = false;
 
         // Load roles, classes, and which to use
-        roleDefinitions = SharedData.gameData.roles ?? new Dictionary<string, RoleInfo>();
-        classes = SharedData.gameData.classes ?? new List<string>();
+        roleDefinitions = SharedData.gameData?.roles ?? new Dictionary<string, RoleInfo>();
+        classes = SharedData.gameData?.classes ?? new List<string>();
 
         // Load group names
-        if (SharedData.gameData.formats != null && SharedData.gameData.formats.TryGetValue(faction, out var factionFormat))
+        if (SharedData.gameData?.formats != null && SharedData.gameData.formats.TryGetValue(faction, out var factionFormat))
         {
             if (factionFormat.TryGetValue("group_name", out var customName))
                 currentGroupFormat = customName;
@@ -117,13 +118,11 @@ public partial class ArmyBuilder : Form
 
         // Fill out available units
         PopulateAvailableUnits(faction, availableArmyTree);
+        availableArmyTree.SelectedNode = availableArmyTree.Nodes.Count > 0 ? availableArmyTree.Nodes[0] : null; // Scroll up if a node exists
         RecalculateArmyTotals();
 
         // First group
         createNewGroup();
-
-        FactionViewer fw = new FactionViewer();
-        fw.Show();
     }
 
     private string BuildFullNodeText(ActiveUnitEntry entry, TreeNode node)
@@ -2671,7 +2670,7 @@ public partial class ArmyBuilder : Form
             {
                 statsForm = new ArmyStats();
                 if (!useClasses) statsForm.PopulateRoles(roleDefinitions);
-                else statsForm.PopualteClasses(classes); 
+                else statsForm.PopualteClasses(classes);
                 statsForm.FormClosed += (s, args) =>
                     {
                         statsForm = null;
@@ -2724,7 +2723,16 @@ public partial class ArmyBuilder : Form
                 hitCalculatorForm.Activate();
             }
 
-            _ = Utilities.FollowWindow(this, FollowSide.Right, hitCalculatorForm);
+            hitCalculatorTokenSource = new CancellationTokenSource();
+            if (factionViewerForm == null || factionViewerForm.IsDisposed)
+            {
+                hitCalculatorForm.followTask = Utilities.FollowWindow(this, FollowSide.Right, hitCalculatorForm, hitCalculatorTokenSource.Token);
+            }
+            else
+            {
+                hitCalculatorForm.followTask = Utilities.FollowWindow(factionViewerForm, FollowSide.Right, hitCalculatorForm, hitCalculatorTokenSource.Token);
+            }
+            
             this.Focus();
         }
         else
@@ -2732,6 +2740,61 @@ public partial class ArmyBuilder : Form
             if (hitCalculatorForm == null) return;
             hitCalculatorForm.Close();
             hitCalculatorForm = null;
+        }
+    }
+
+    // I should stop adding new menus now
+    private void unitBrowserToolStripMenuItem_Click(object sender, EventArgs e)
+    {
+        if (unitBrowserToolStripMenuItem.Checked)
+        {
+            if (factionViewerForm == null || factionViewerForm.IsDisposed)
+            {
+                factionViewerForm = new FactionViewer();
+                factionViewerForm.FormClosed += (s, args) =>
+                {
+                    if (hitCalculatorForm != null)
+                    {
+                        hitCalculatorTokenSource.Cancel();
+                        hitCalculatorTokenSource.Dispose();
+                        hitCalculatorTokenSource = new CancellationTokenSource();
+                        hitCalculatorForm.followTask = Utilities.FollowWindow(this, FollowSide.Right, hitCalculatorForm, hitCalculatorTokenSource.Token);
+                    }
+                    factionViewerForm = null;
+                    unitBrowserToolStripMenuItem.Checked = false;
+                };
+                factionViewerForm.Show(this);
+            }
+            else
+            {
+                if (factionViewerForm.WindowState == FormWindowState.Minimized) factionViewerForm.WindowState = FormWindowState.Normal;
+                factionViewerForm.Activate();
+            }
+
+            // Replace calculator follow with self
+            if (hitCalculatorForm != null)
+            {
+                hitCalculatorTokenSource.Cancel();
+                hitCalculatorTokenSource.Dispose();
+                hitCalculatorTokenSource = new CancellationTokenSource();
+                hitCalculatorForm.followTask = Utilities.FollowWindow(factionViewerForm, FollowSide.Right, hitCalculatorForm, hitCalculatorTokenSource.Token);
+            }
+
+            _ = Utilities.FollowWindow(this, FollowSide.Right, factionViewerForm);
+            this.Focus();
+        }
+        else
+        {
+            if (factionViewerForm == null) return;
+            if (hitCalculatorForm != null)
+            {
+                hitCalculatorTokenSource.Cancel();
+                hitCalculatorTokenSource.Dispose();
+                hitCalculatorTokenSource = new CancellationTokenSource();
+                hitCalculatorForm.followTask = Utilities.FollowWindow(this, FollowSide.Right, hitCalculatorForm, hitCalculatorTokenSource.Token);
+            }
+            factionViewerForm.Close();
+            factionViewerForm = null;
         }
     }
 }

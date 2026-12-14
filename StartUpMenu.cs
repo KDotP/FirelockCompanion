@@ -21,7 +21,6 @@ namespace FirelockCompanion
         private Version version;
         private Version availableVersion;
         private bool useClasses = true;
-        private bool useSubnodes = false;
 
         private enum VersionResult
         {
@@ -101,7 +100,6 @@ namespace FirelockCompanion
             ArmyBuilder armyBuilder = new ArmyBuilder();
 
             armyBuilder.useClasses = useClasses;
-            armyBuilder.useSubnodes = useSubnodes;
 
             // Close if window closed, show menu if back is used
             armyBuilder.FormClosed += (s, args) =>
@@ -198,7 +196,7 @@ namespace FirelockCompanion
                     // What if I were to also load other settings and pass them down to armybuilder and claim the app is loosely coupled?
                     // Delightfully devilish seymour
                     useClasses = bool.Parse(configData["use_official_roles"].ToString());
-                    useSubnodes = bool.Parse(configData["populate_sub_nodes"].ToString());
+                    SharedData.useSubNodes = bool.Parse(configData["populate_sub_nodes"].ToString());
                 }
                 catch (Exception ex)
                 {

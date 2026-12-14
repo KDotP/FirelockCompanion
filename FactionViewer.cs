@@ -13,8 +13,6 @@ namespace FirelockCompanion
 {
     public partial class FactionViewer : Form
     {
-        private bool Verbose = false;
-
         public FactionViewer()
         {
             InitializeComponent();
@@ -45,6 +43,7 @@ namespace FirelockCompanion
             }
 
             ArmyBuilder.PopulateAvailableUnits((string) factionSelectComboBox.SelectedItem, factionArmyTree);
+            factionArmyTree.SelectedNode = factionArmyTree.Nodes[0]; // Scroll it up
             detailsTextBox.Text = "Unit/Keyword info will show up here!";
         }
 

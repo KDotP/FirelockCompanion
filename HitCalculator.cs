@@ -14,6 +14,7 @@ namespace FirelockCompanion
     public partial class HitCalculator : Form
     {
         Dictionary<string, Dictionary<string, int>> lookupTable = new Dictionary<string, Dictionary<string, int>>();
+        public Task followTask;
 
         public HitCalculator()
         {

@@ -273,11 +273,19 @@ namespace FirelockCompanion
             return false;
         }
 
-        public static async Task FollowWindow(Form follow, FollowSide side, Form follower)
+        public static async Task FollowWindow(Form follow, FollowSide side, Form follower, CancellationToken? token = null)
         {
             while (!follower.IsDisposed && !follow.IsDisposed)
             {
-                await Task.Delay(16); // I don't think this draws performance too much, but keep an eye on this
+                if (token != null)
+                {
+                    token?.ThrowIfCancellationRequested();
+                    await Task.Delay(16, (CancellationToken) token);
+                }
+                else
+                {
+                    await Task.Delay(16);
+                }
 
                 if (follow.WindowState == FormWindowState.Maximized)
                 {
