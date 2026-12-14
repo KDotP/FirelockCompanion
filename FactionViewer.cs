@@ -19,6 +19,7 @@ namespace FirelockCompanion
         {
             InitializeComponent();
             PopulateFactionComboBox();
+            factionArmyTree.Nodes.Add("Select a faction.");
         }
 
         private void PopulateFactionComboBox()
@@ -36,15 +37,15 @@ namespace FirelockCompanion
 
         private void factionSelectComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (factionSelectComboBox.SelectedItem is not string selectedFaction)
+            if (factionSelectComboBox.SelectedItem == null)
             {
                 factionArmyTree.Nodes.Clear();
                 detailsTextBox.Clear();
                 return;
             }
 
-            // PopulateFactionUnits(gameData, selectedFaction);
-            detailsTextBox.Clear();
+            ArmyBuilder.PopulateAvailableUnits((string) factionSelectComboBox.SelectedItem, factionArmyTree);
+            detailsTextBox.Text = "Unit/Keyword info will show up here!";
         }
 
         private void factionArmyTree_AfterSelect(object sender, TreeViewEventArgs e)

@@ -13,7 +13,7 @@ public partial class ArmyBuilder : Form
     private string currentGroupFormat = "Group X";
     private string currentSaveFormat = "faction";
     private string previousSaveName;
-    private List<UnitTemplate> factionUnits;
+    private static List<UnitTemplate> factionUnits;
 
     private HitCalculator hitCalculatorForm;
     private ArmyStats statsForm;
@@ -116,7 +116,7 @@ public partial class ArmyBuilder : Form
         }
 
         // Fill out available units
-        PopulateAvailableUnits(SharedData.gameData, faction);
+        PopulateAvailableUnits(faction, availableArmyTree);
         RecalculateArmyTotals();
 
         // First group
@@ -326,7 +326,7 @@ public partial class ArmyBuilder : Form
         }
     }
 
-    private Dictionary<string, string> BuildNormalizedKeywords(Dictionary<string, string> raw)
+    private static Dictionary<string, string> BuildNormalizedKeywords(Dictionary<string, string> raw)
     {
         var normalized = new Dictionary<string, string>();
         foreach (var kv in raw)
@@ -591,7 +591,7 @@ public partial class ArmyBuilder : Form
         RenameSelectedNode();
     }
 
-    private void PopulateAvailableUnits(GameData data, string selectedFactionName)
+    public static void PopulateAvailableUnits(string selectedFactionName, TreeView tree)
     {
         void PopulateNodes(UnitTemplate unit, Dictionary<string, TreeNode> categoryNodes)
         {
@@ -601,7 +601,7 @@ public partial class ArmyBuilder : Form
                 TreeNode newCategory = new TreeNode(unit.type);
                 newCategory.Tag = "CATEGORY";
                 categoryNodes[unit.type] = newCategory;
-                availableArmyTree.Nodes.Add(newCategory);
+                tree.Nodes.Add(newCategory);
             }
 
             // Unit Root Node (Minimized by default)
@@ -609,7 +609,7 @@ public partial class ArmyBuilder : Form
             unitNode.Tag = unit;
             categoryNodes[unit.type].Nodes.Add(unitNode);
 
-            if (!useSubnodes) return; // Do not add the dropdown nodes
+            if (!SharedData.useSubNodes) return; // Do not add the dropdown nodes
 
             // Subname / Role
             if (!string.IsNullOrEmpty(unit.subname))
@@ -682,13 +682,13 @@ public partial class ArmyBuilder : Form
             unitNode.Collapse(); // Keep the whole unit closed until clicked
         }
 
-        availableArmyTree.Nodes.Clear();
+        tree.Nodes.Clear();
 
-        if (!data.factions.ContainsKey(selectedFactionName)) return;
+        if (!SharedData.gameData.factions.ContainsKey(selectedFactionName)) return;
 
-        factionUnits = data.factions[selectedFactionName];
+        factionUnits = SharedData.gameData.factions[selectedFactionName];
         Dictionary<string, TreeNode> categoryNodes = new Dictionary<string, TreeNode>();
-        normalizedKeywords = BuildNormalizedKeywords(data.keywords);
+        normalizedKeywords = BuildNormalizedKeywords(SharedData.gameData.keywords);
 
         foreach (UnitTemplate unit in factionUnits)
         {
@@ -702,7 +702,7 @@ public partial class ArmyBuilder : Form
         }
     }
 
-    private TreeNode BuildKeywordsNode(List<string> keywords, Dictionary<string, string> normalizedKeywords)
+    private static TreeNode BuildKeywordsNode(List<string> keywords, Dictionary<string, string> normalizedKeywords)
     {
         List<KeywordInfo> keywordInfos = keywords.Select(kw =>
         {

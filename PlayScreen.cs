@@ -13,7 +13,6 @@ public partial class PlayScreen : Form
 {
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public bool ReturnToMenu { get; private set; } = false;
-    public bool Verbose = false;
 
     private HitCalculator hitCalculatorForm;
 
@@ -221,7 +220,7 @@ public partial class PlayScreen : Form
         if (!string.IsNullOrEmpty(unit.subname)) parts.Add(unit.subname);
         if (!string.IsNullOrEmpty(unit.unit_stats))
         {
-            if (!Verbose) parts.Add(unit.unit_stats);
+            if (!SharedData.Verbose) parts.Add(unit.unit_stats);
             else parts.Add(Utilities.ToVerbose(unit.unit_stats));
         }
         if (!string.IsNullOrEmpty(unit.bonus_traits)) parts.Add(FormatDescription(unit.bonus_traits));
@@ -236,7 +235,7 @@ public partial class PlayScreen : Form
             List<string> weaponLines = new List<string>();
             foreach (var w in unit.weapons)
             {
-                if (!Verbose)
+                if (!SharedData.Verbose)
                 {
                     string wText = $"{w.name} — {w.weapon_stats}";
                     if (w.keywords != null && w.keywords.Count > 0) wText += $" [{string.Join(", ", w.keywords)}]";
@@ -255,7 +254,7 @@ public partial class PlayScreen : Form
                 // Yes, there's already a verbose check, but formatting
                 else
                 {
-                    string weaponStats = Verbose
+                    string weaponStats = SharedData.Verbose
                         ? Utilities.ToVerboseWeaponStats(w.weapon_stats, w.keywords)
                         : w.weapon_stats;
                     string wText = $"{w.name} — {weaponStats}\n";
@@ -266,7 +265,7 @@ public partial class PlayScreen : Form
                     {
                         foreach (var a in w.ammos)
                         {
-                            string ammoStats = Verbose
+                            string ammoStats = SharedData.Verbose
                                 ? Utilities.ToVerboseWeaponStats(a.ammo_stats, a.keywords)
                                 : a.ammo_stats;
                             string aText = $"  -> {a.name} {ammoStats}";

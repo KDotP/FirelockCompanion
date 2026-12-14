@@ -90,7 +90,7 @@
             // 
             splitContainer2.Panel2.Controls.Add(detailsTextBox);
             splitContainer2.Size = new Size(488, 608);
-            splitContainer2.SplitterDistance = 398;
+            splitContainer2.SplitterDistance = 291;
             splitContainer2.TabIndex = 0;
             // 
             // factionArmyTree
@@ -99,7 +99,7 @@
             factionArmyTree.Dock = DockStyle.Fill;
             factionArmyTree.Location = new Point(0, 0);
             factionArmyTree.Name = "factionArmyTree";
-            factionArmyTree.Size = new Size(488, 398);
+            factionArmyTree.Size = new Size(488, 291);
             factionArmyTree.TabIndex = 1;
             factionArmyTree.AfterSelect += factionArmyTree_AfterSelect;
             // 
@@ -112,7 +112,7 @@
             detailsTextBox.Name = "detailsTextBox";
             detailsTextBox.ReadOnly = true;
             detailsTextBox.ScrollBars = RichTextBoxScrollBars.Vertical;
-            detailsTextBox.Size = new Size(488, 206);
+            detailsTextBox.Size = new Size(488, 313);
             detailsTextBox.TabIndex = 1;
             detailsTextBox.Text = "Unit/Keyword info will show up here!";
             // 

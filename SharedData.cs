@@ -10,5 +10,6 @@ namespace FirelockCompanion
     {
         public static GameData? gameData { get; set; }
         public static bool Verbose { get; set; } = false;
+        public static bool useSubNodes { get; set; } = false;
     }
 }
