@@ -15,6 +15,7 @@ public partial class ArmyBuilder : Form
     private string currentSaveFormat = "faction";
     private string previousSaveName;
     private List<UnitTemplate> factionUnits;
+    private GameData cachedGameData;
 
     private HitCalculator hitCalculatorForm;
     private ArmyStats statsForm;
@@ -56,7 +57,7 @@ public partial class ArmyBuilder : Form
     // Node -> its physical position within its group's flat child list (for span comparisons).
     private readonly Dictionary<TreeNode, int> nodePhysicalIndex = new();
 
-    private static string StripParams(string keyword) =>
+    public static string StripParams(string keyword) =>
         ParamPattern.Replace(keyword, "").Trim();
 
     public ArmyBuilder()
@@ -65,10 +66,11 @@ public partial class ArmyBuilder : Form
         InitializeComponent();
     }
 
-    public void SelectFaction(string faction, string newName, int pointsTotal)
+    public void SelectFaction(string faction, string newName, int pointsTotal, GameData ruleset)
     {
         armyName = newName;
         armyNameLabel.Text = armyName;
+        cachedGameData = ruleset; // To pass to factionviewer
 
         maxPoints = pointsTotal;
         pointsLabel.Text = $"Points 000/{maxPoints:000}";
@@ -84,34 +86,6 @@ public partial class ArmyBuilder : Form
         activeArmyTree.DragLeave += activeArmyTree_DragLeave;
 
         addUnitButton.Enabled = false;
-
-        // Process data
-        string jsonString = System.IO.File.ReadAllText("Data.json");
-        GameData ruleset = System.Text.Json.JsonSerializer.Deserialize<GameData>(jsonString);
-
-        // Custom content loader
-        try
-        {
-            string[] customContentFiles = Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, "Custom Content"));
-            for (int i = 0; i < customContentFiles.Length; i++)
-            {
-                if (customContentFiles[i].ToLower().Contains("disabled"))
-                    continue;
-                if (!customContentFiles[i].EndsWith(".json"))
-                    continue;
-                string customString = System.IO.File.ReadAllText(customContentFiles[i]) ?? "null";
-
-                if (customString != "null")
-                {
-                    GameData customData = System.Text.Json.JsonSerializer.Deserialize<GameData>(customString);
-                    ruleset.Merge(customData);
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"Error loading custom content: {ex.Message}", "Custom Content Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
 
         // Load roles, classes, and which to use
         roleDefinitions = ruleset.roles ?? new Dictionary<string, RoleInfo>();
@@ -150,6 +124,9 @@ public partial class ArmyBuilder : Form
 
         // First group
         createNewGroup();
+
+        FactionViewer fw = new FactionViewer(ruleset, Verbose);
+        fw.Show();
     }
 
     private string BuildFullNodeText(ActiveUnitEntry entry, TreeNode node)
@@ -551,7 +528,7 @@ public partial class ArmyBuilder : Form
         addUnitButton.Enabled = e.Node?.Tag is UnitTemplate;
     }
 
-    private static string FormatDescription(string text)
+    public static string FormatDescription(string text)
     {
         if (string.IsNullOrEmpty(text)) return text;
         // Turn each line break into a full blank-line paragraph gap.
@@ -941,7 +918,7 @@ public partial class ArmyBuilder : Form
         AddUnitToActiveArmy(unit);
     }
 
-    private void AddUnitToActiveArmy(UnitTemplate unit)
+    public void AddUnitToActiveArmy(UnitTemplate unit)
     {
         if (currentTargetGroup == null)
         {
@@ -2120,7 +2097,7 @@ public partial class ArmyBuilder : Form
         MessageBox.Show($"Army saved successfully as:\n{customFileName}", "Save Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
-    public void LoadArmyFromFile(string filePath)
+    public void LoadArmyFromFile(string filePath, GameData data)
     {
         if (!System.IO.File.Exists(filePath)) return;
 
@@ -2131,7 +2108,7 @@ public partial class ArmyBuilder : Form
 
             if (saveData == null) return;
 
-            SelectFaction(saveData.FactionName, saveData.ArmyName, saveData.MaxPoints);
+            SelectFaction(saveData.FactionName, saveData.ArmyName, saveData.MaxPoints, data);
 
             activeArmyTree.BeginUpdate();
             activeArmyTree.Nodes.Clear();

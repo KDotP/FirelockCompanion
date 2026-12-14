@@ -30,7 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FactionViewer));
             splitContainer1 = new SplitContainer();
-            comboBox1 = new ComboBox();
+            factionSelectComboBox = new ComboBox();
             splitContainer2 = new SplitContainer();
             factionArmyTree = new TreeView();
             detailsTextBox = new RichTextBox();
@@ -55,7 +55,7 @@
             // 
             // splitContainer1.Panel1
             // 
-            splitContainer1.Panel1.Controls.Add(comboBox1);
+            splitContainer1.Panel1.Controls.Add(factionSelectComboBox);
             splitContainer1.Panel1MinSize = 23;
             // 
             // splitContainer1.Panel2
@@ -65,14 +65,15 @@
             splitContainer1.SplitterDistance = 25;
             splitContainer1.TabIndex = 0;
             // 
-            // comboBox1
+            // factionSelectComboBox
             // 
-            comboBox1.Dock = DockStyle.Fill;
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(0, 0);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(488, 23);
-            comboBox1.TabIndex = 0;
+            factionSelectComboBox.Dock = DockStyle.Fill;
+            factionSelectComboBox.FormattingEnabled = true;
+            factionSelectComboBox.Location = new Point(0, 0);
+            factionSelectComboBox.Name = "factionSelectComboBox";
+            factionSelectComboBox.Size = new Size(488, 23);
+            factionSelectComboBox.TabIndex = 0;
+            factionSelectComboBox.SelectedIndexChanged += factionSelectComboBox_SelectedIndexChanged;
             // 
             // splitContainer2
             // 
@@ -100,6 +101,7 @@
             factionArmyTree.Name = "factionArmyTree";
             factionArmyTree.Size = new Size(488, 398);
             factionArmyTree.TabIndex = 1;
+            factionArmyTree.AfterSelect += factionArmyTree_AfterSelect;
             // 
             // detailsTextBox
             // 
@@ -138,7 +140,7 @@
 
         private SplitContainer splitContainer1;
         private SplitContainer splitContainer2;
-        private ComboBox comboBox1;
+        private ComboBox factionSelectComboBox;
         private TreeView factionArmyTree;
         private RichTextBox detailsTextBox;
     }

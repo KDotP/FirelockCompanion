@@ -129,7 +129,7 @@ namespace FirelockCompanion
                 {
                     ArmyBuilder armyBuilder = CreateArmyBuilder();
                     
-                    armyBuilder.SelectFaction(popup.SelectedFaction, popup.ArmyName, popup.SelectedPoints); 
+                    armyBuilder.SelectFaction(popup.SelectedFaction, popup.ArmyName, popup.SelectedPoints, gameData); 
                 }
             }
         }
@@ -143,7 +143,7 @@ namespace FirelockCompanion
                     string fileToLoad = loadDialog.SelectedFilePath;
 
                     ArmyBuilder armyBuilder = CreateArmyBuilder();
-                    armyBuilder.LoadArmyFromFile(fileToLoad);
+                    armyBuilder.LoadArmyFromFile(fileToLoad, gameData);
                 }
             }
         }
@@ -333,6 +333,7 @@ namespace FirelockCompanion
             manager.FormClosed += (s, args) =>
             {
                 LoadModManifest(); // Refresh the mod manifest when the manager closes
+                LoadData(); // Reload the data to include any new mods that were enabled
             };
         }
     }
