@@ -619,15 +619,7 @@ public partial class ArmyBuilder : Form
 
     private void PopulateAvailableUnits(GameData data, string selectedFactionName)
     {
-        availableArmyTree.Nodes.Clear();
-
-        if (!data.factions.ContainsKey(selectedFactionName)) return;
-
-        factionUnits = data.factions[selectedFactionName];
-        Dictionary<string, TreeNode> categoryNodes = new Dictionary<string, TreeNode>();
-        normalizedKeywords = BuildNormalizedKeywords(data.keywords);
-
-        foreach (UnitTemplate unit in factionUnits)
+        void PopulateNodes(UnitTemplate unit, Dictionary<string, TreeNode> categoryNodes)
         {
             // Core Category Generation (e.g., Infantry, Vehicles)
             if (!categoryNodes.ContainsKey(unit.type))
@@ -642,6 +634,8 @@ public partial class ArmyBuilder : Form
             TreeNode unitNode = new TreeNode($"{unit.name} ({unit.cost} pts)");
             unitNode.Tag = unit;
             categoryNodes[unit.type].Nodes.Add(unitNode);
+
+            if (!useSubnodes) return; // Do not add the dropdown nodes
 
             // Subname / Role
             if (!string.IsNullOrEmpty(unit.subname))
@@ -712,6 +706,19 @@ public partial class ArmyBuilder : Form
             }
 
             unitNode.Collapse(); // Keep the whole unit closed until clicked
+        }
+
+        availableArmyTree.Nodes.Clear();
+
+        if (!data.factions.ContainsKey(selectedFactionName)) return;
+
+        factionUnits = data.factions[selectedFactionName];
+        Dictionary<string, TreeNode> categoryNodes = new Dictionary<string, TreeNode>();
+        normalizedKeywords = BuildNormalizedKeywords(data.keywords);
+
+        foreach (UnitTemplate unit in factionUnits)
+        {
+            PopulateNodes(unit, categoryNodes);
         }
 
         // Keep the main category folders open

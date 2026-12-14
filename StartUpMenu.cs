@@ -59,7 +59,7 @@ namespace FirelockCompanion
             titleLabel.Font = titleFont;
         }
 
-        private ArmyBuilder createArmyBuilder()
+        private ArmyBuilder CreateArmyBuilder()
         {
             ArmyBuilder armyBuilder = new ArmyBuilder();
 
@@ -91,7 +91,7 @@ namespace FirelockCompanion
             {
                 if (popup.ShowDialog() == DialogResult.OK)
                 {
-                    ArmyBuilder armyBuilder = createArmyBuilder();
+                    ArmyBuilder armyBuilder = CreateArmyBuilder();
                     
                     armyBuilder.SelectFaction(popup.SelectedFaction, popup.ArmyName, popup.SelectedPoints); 
                 }
@@ -106,7 +106,7 @@ namespace FirelockCompanion
                 {
                     string fileToLoad = loadDialog.SelectedFilePath;
 
-                    ArmyBuilder armyBuilder = createArmyBuilder();
+                    ArmyBuilder armyBuilder = CreateArmyBuilder();
                     armyBuilder.LoadArmyFromFile(fileToLoad);
                 }
             }

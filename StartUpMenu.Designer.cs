@@ -33,13 +33,13 @@
             newArmyButton = new Button();
             loadEditButton = new Button();
             loadPlayButton = new Button();
-            pictureBox1 = new PictureBox();
             label1 = new Label();
             verboseCheckbox = new CheckBox();
             label2 = new Label();
             versionLabel = new Label();
             versionControlLinkLabel = new Label();
             modManagerButton = new Button();
+            pictureBox1 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -56,9 +56,9 @@
             // newArmyButton
             // 
             newArmyButton.Anchor = AnchorStyles.None;
-            newArmyButton.Location = new Point(24, 61);
+            newArmyButton.Location = new Point(29, 61);
             newArmyButton.Name = "newArmyButton";
-            newArmyButton.Size = new Size(88, 31);
+            newArmyButton.Size = new Size(110, 31);
             newArmyButton.TabIndex = 1;
             newArmyButton.Text = "New Army";
             newArmyButton.UseVisualStyleBackColor = true;
@@ -67,9 +67,9 @@
             // loadEditButton
             // 
             loadEditButton.Anchor = AnchorStyles.None;
-            loadEditButton.Location = new Point(170, 61);
+            loadEditButton.Location = new Point(176, 61);
             loadEditButton.Name = "loadEditButton";
-            loadEditButton.Size = new Size(107, 31);
+            loadEditButton.Size = new Size(110, 31);
             loadEditButton.TabIndex = 2;
             loadEditButton.Text = "Load and Edit";
             loadEditButton.UseVisualStyleBackColor = true;
@@ -78,24 +78,13 @@
             // loadPlayButton
             // 
             loadPlayButton.Anchor = AnchorStyles.None;
-            loadPlayButton.Location = new Point(325, 61);
+            loadPlayButton.Location = new Point(323, 61);
             loadPlayButton.Name = "loadPlayButton";
-            loadPlayButton.Size = new Size(108, 31);
+            loadPlayButton.Size = new Size(110, 31);
             loadPlayButton.TabIndex = 3;
             loadPlayButton.Text = "Load and Play";
             loadPlayButton.UseVisualStyleBackColor = true;
             loadPlayButton.Click += loadPlayButton_Click;
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.BackgroundImageLayout = ImageLayout.None;
-            pictureBox1.Image = Properties.Resources.thatdog;
-            pictureBox1.InitialImage = (Image)resources.GetObject("pictureBox1.InitialImage");
-            pictureBox1.Location = new Point(26, 92);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(369, 223);
-            pictureBox1.TabIndex = 4;
-            pictureBox1.TabStop = false;
             // 
             // label1
             // 
@@ -157,6 +146,17 @@
             modManagerButton.UseVisualStyleBackColor = false;
             modManagerButton.Click += modManagerButton_Click;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.BackgroundImageLayout = ImageLayout.None;
+            pictureBox1.Image = Properties.Resources.thatdog;
+            pictureBox1.InitialImage = (Image)resources.GetObject("pictureBox1.InitialImage");
+            pictureBox1.Location = new Point(26, 92);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(369, 223);
+            pictureBox1.TabIndex = 4;
+            pictureBox1.TabStop = false;
+            // 
             // StartUpMenu
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -190,12 +190,12 @@
         private Button newArmyButton;
         private Button loadEditButton;
         private Button loadPlayButton;
-        private PictureBox pictureBox1;
         private Label label1;
         private CheckBox verboseCheckbox;
         private Label label2;
         private Label versionLabel;
         private Label versionControlLinkLabel;
         private Button modManagerButton;
+        private PictureBox pictureBox1;
     }
 }
