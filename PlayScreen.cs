@@ -168,48 +168,19 @@ public partial class PlayScreen : Form
 
     private void LoadGameData(string factionName)
     {
-        if (!System.IO.File.Exists("Data.json")) return;
-
-        string jsonString = System.IO.File.ReadAllText("Data.json");
-        GameData ruleset = System.Text.Json.JsonSerializer.Deserialize<GameData>(jsonString);
-
-        // Custom content loader
-        try
-        {
-            string[] customContentFiles = Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, "Custom Content"));
-            for (int i = 0; i < customContentFiles.Length; i++)
-            {
-                if (customContentFiles[i].ToLower().Contains("disabled"))
-                    continue;
-                if (!customContentFiles[i].EndsWith(".json"))
-                    continue;
-                string customString = System.IO.File.ReadAllText(customContentFiles[i]) ?? "null";
-
-                if (customString != "null")
-                {
-                    GameData customData = System.Text.Json.JsonSerializer.Deserialize<GameData>(customString);
-                    ruleset.Merge(customData);
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"Error loading custom content: {ex.Message}", "Custom Content Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-
         factionNameLabel.Text = factionName;
 
         // Cache the units for this faction to reference while loading army
-        if (ruleset.factions.ContainsKey(factionName))
+        if (SharedData.gameData.factions.ContainsKey(factionName))
         {
-            factionUnits = ruleset.factions[factionName];
+            factionUnits = SharedData.gameData.factions[factionName];
         }
 
         // Cache and normalize all game keywords for the detail panel
         normalizedKeywords.Clear();
-        if (ruleset.keywords != null)
+        if (SharedData.gameData.keywords != null)
         {
-            foreach (var kv in ruleset.keywords)
+            foreach (var kv in SharedData.gameData.keywords)
             {
                 string baseKey = StripParams(kv.Key);
                 if (!normalizedKeywords.ContainsKey(baseKey))

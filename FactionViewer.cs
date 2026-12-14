@@ -14,18 +14,10 @@ namespace FirelockCompanion
     public partial class FactionViewer : Form
     {
         private bool Verbose = false;
-        private GameData? gameData;
-        private static readonly Regex ParamPattern = new(@"\s*\(.*\)\s*$");
 
-        // All this work being redone, I feel like I should work on serializing more functions, but this already uses like 0 ram so eh
-        private Dictionary<string, string> normalizedKeywords = new Dictionary<string, string>();
-        private record KeywordInfo(string Keyword, string Description);
-
-        public FactionViewer(GameData importData, bool verbose)
+        public FactionViewer()
         {
             InitializeComponent();
-            Verbose = verbose;
-            gameData = importData;
             PopulateFactionComboBox();
         }
 
@@ -33,9 +25,9 @@ namespace FirelockCompanion
         {
             factionSelectComboBox.Items.Clear();
             factionSelectComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
-            if (gameData != null)
+            if (SharedData.gameData != null)
             {
-                foreach (string factionName in gameData.factions.Keys)
+                foreach (string factionName in SharedData.gameData.factions.Keys)
                 {
                     factionSelectComboBox.Items.Add(factionName);
                 }
@@ -44,12 +36,20 @@ namespace FirelockCompanion
 
         private void factionSelectComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            
+            if (factionSelectComboBox.SelectedItem is not string selectedFaction)
+            {
+                factionArmyTree.Nodes.Clear();
+                detailsTextBox.Clear();
+                return;
+            }
+
+            // PopulateFactionUnits(gameData, selectedFaction);
+            detailsTextBox.Clear();
         }
 
         private void factionArmyTree_AfterSelect(object sender, TreeViewEventArgs e)
         {
-
+            ArmyBuilder.ShowNodeDetails(e.Node, detailsTextBox); // I hope this works :)
         }
     }
 }

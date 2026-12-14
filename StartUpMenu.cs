@@ -22,7 +22,6 @@ namespace FirelockCompanion
         private Version availableVersion;
         private bool useClasses = true;
         private bool useSubnodes = false;
-        private GameData? gameData; // So other things can use
 
         private enum VersionResult
         {
@@ -57,7 +56,7 @@ namespace FirelockCompanion
             try
             {
                 string jsonString = System.IO.File.ReadAllText("Data.json");
-                gameData = System.Text.Json.JsonSerializer.Deserialize<GameData>(jsonString);
+                SharedData.gameData = System.Text.Json.JsonSerializer.Deserialize<GameData>(jsonString);
 
                 // Custom content loader
                 try
@@ -72,7 +71,7 @@ namespace FirelockCompanion
                         if (customString != "null")
                         {
                             GameData customData = System.Text.Json.JsonSerializer.Deserialize<GameData>(customString);
-                            gameData.Merge(customData);
+                            SharedData.gameData.Merge(customData);
                         }
                     }
                 }
@@ -97,9 +96,10 @@ namespace FirelockCompanion
 
         private ArmyBuilder CreateArmyBuilder()
         {
+            SharedData.Verbose = verboseCheckbox.Checked;
+
             ArmyBuilder armyBuilder = new ArmyBuilder();
 
-            armyBuilder.Verbose = verboseCheckbox.Checked;
             armyBuilder.useClasses = useClasses;
             armyBuilder.useSubnodes = useSubnodes;
 
@@ -123,13 +123,13 @@ namespace FirelockCompanion
 
         private void newArmyButton_Click(object sender, EventArgs e)
         {
-            using (NewMenu popup = new NewMenu(gameData))
+            using (NewMenu popup = new NewMenu(SharedData.gameData))
             {
                 if (popup.ShowDialog() == DialogResult.OK)
                 {
                     ArmyBuilder armyBuilder = CreateArmyBuilder();
                     
-                    armyBuilder.SelectFaction(popup.SelectedFaction, popup.ArmyName, popup.SelectedPoints, gameData); 
+                    armyBuilder.SelectFaction(popup.SelectedFaction, popup.ArmyName, popup.SelectedPoints); 
                 }
             }
         }
@@ -143,7 +143,7 @@ namespace FirelockCompanion
                     string fileToLoad = loadDialog.SelectedFilePath;
 
                     ArmyBuilder armyBuilder = CreateArmyBuilder();
-                    armyBuilder.LoadArmyFromFile(fileToLoad, gameData);
+                    armyBuilder.LoadArmyFromFile(fileToLoad);
                 }
             }
         }
@@ -155,11 +155,10 @@ namespace FirelockCompanion
                 if (loadDialog.ShowDialog() == DialogResult.OK)
                 {
                     string fileToLoad = loadDialog.SelectedFilePath;
+                    SharedData.Verbose = verboseCheckbox.Checked;
 
                     // Create the PlayScreen window
                     PlayScreen playScreen = new PlayScreen();
-
-                    playScreen.Verbose = verboseCheckbox.Checked;
 
                     // Ensure all UI elements are shown
                     playScreen.Show();

@@ -8,14 +8,12 @@ public partial class ArmyBuilder : Form
 {
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public bool ReturnToMenu { get; private set; } = false;
-    public bool Verbose = false;
 
     private static string armyName = "New Army";
     private string currentGroupFormat = "Group X";
     private string currentSaveFormat = "faction";
     private string previousSaveName;
     private List<UnitTemplate> factionUnits;
-    private GameData cachedGameData;
 
     private HitCalculator hitCalculatorForm;
     private ArmyStats statsForm;
@@ -34,7 +32,7 @@ public partial class ArmyBuilder : Form
     private static readonly Regex TowWeightPattern = new(@"(?:^|,\s*)T(\d+)");
     private static readonly Regex ParamPattern = new(@"\s*\(.*\)\s*$");
     private static readonly Regex DesantCapacityPattern = new(@"^Desant\s*\((\d+)\)"); // For ONE UNIT
-    private Dictionary<string, string> normalizedKeywords = new Dictionary<string, string>();
+    private static Dictionary<string, string> normalizedKeywords = new Dictionary<string, string>();
     private static readonly Regex CommandValuePattern = new(@"(?:^|,\s*)C(\d+)(?:\s*,|$)");
 
     private static readonly TextFormatFlags MeasureFlags = TextFormatFlags.NoPadding | TextFormatFlags.SingleLine; // For special formatting with embark
@@ -66,11 +64,10 @@ public partial class ArmyBuilder : Form
         InitializeComponent();
     }
 
-    public void SelectFaction(string faction, string newName, int pointsTotal, GameData ruleset)
+    public void SelectFaction(string faction, string newName, int pointsTotal)
     {
         armyName = newName;
         armyNameLabel.Text = armyName;
-        cachedGameData = ruleset; // To pass to factionviewer
 
         maxPoints = pointsTotal;
         pointsLabel.Text = $"Points 000/{maxPoints:000}";
@@ -88,11 +85,11 @@ public partial class ArmyBuilder : Form
         addUnitButton.Enabled = false;
 
         // Load roles, classes, and which to use
-        roleDefinitions = ruleset.roles ?? new Dictionary<string, RoleInfo>();
-        classes = ruleset.classes ?? new List<string>();
+        roleDefinitions = SharedData.gameData.roles ?? new Dictionary<string, RoleInfo>();
+        classes = SharedData.gameData.classes ?? new List<string>();
 
         // Load group names
-        if (ruleset.formats != null && ruleset.formats.TryGetValue(faction, out var factionFormat))
+        if (SharedData.gameData.formats != null && SharedData.gameData.formats.TryGetValue(faction, out var factionFormat))
         {
             if (factionFormat.TryGetValue("group_name", out var customName))
                 currentGroupFormat = customName;
@@ -119,13 +116,13 @@ public partial class ArmyBuilder : Form
         }
 
         // Fill out available units
-        PopulateAvailableUnits(ruleset, faction);
+        PopulateAvailableUnits(SharedData.gameData, faction);
         RecalculateArmyTotals();
 
         // First group
         createNewGroup();
 
-        FactionViewer fw = new FactionViewer(ruleset, Verbose);
+        FactionViewer fw = new FactionViewer();
         fw.Show();
     }
 
@@ -495,7 +492,7 @@ public partial class ArmyBuilder : Form
 
     private void activeArmyTree_AfterSelect(object sender, TreeViewEventArgs e)
     {
-        ShowNodeDetails(e.Node);
+        ShowNodeDetails(e.Node, detailsTextBox);
 
         TreeNode node = e.Node;
         while (node != null)
@@ -524,7 +521,7 @@ public partial class ArmyBuilder : Form
 
     private void availableArmyTree_AfterSelect(object sender, TreeViewEventArgs e)
     {
-        ShowNodeDetails(e.Node);
+        ShowNodeDetails(e.Node, detailsTextBox);
         addUnitButton.Enabled = e.Node?.Tag is UnitTemplate;
     }
 
@@ -743,7 +740,7 @@ public partial class ArmyBuilder : Form
     }
 
     // Probably should have always been a seperate function, but these are trying times
-    private string FormatUnitDetails(UnitTemplate unit, string headerOverride = null)
+    private static string FormatUnitDetails(UnitTemplate unit, string headerOverride = null)
     {
         List<string> parts = new List<string>();
 
@@ -752,7 +749,7 @@ public partial class ArmyBuilder : Form
         if (!string.IsNullOrEmpty(unit.subname)) parts.Add(unit.subname);
         if (!string.IsNullOrEmpty(unit.unit_stats))
         {
-            if (!Verbose) parts.Add(unit.unit_stats);
+            if (!SharedData.Verbose) parts.Add(unit.unit_stats);
             else parts.Add(Utilities.ToVerbose(unit.unit_stats));
         }
         if (!string.IsNullOrEmpty(unit.bonus_traits)) parts.Add(FormatDescription(unit.bonus_traits));
@@ -768,7 +765,7 @@ public partial class ArmyBuilder : Form
             List<string> weaponLines = new List<string>();
             foreach (var w in unit.weapons)
             {
-                if (!Verbose)
+                if (!SharedData.Verbose)
                 {
                     string wText = $"{w.name} — {w.weapon_stats}";
                     if (w.keywords != null && w.keywords.Count > 0) wText += $" [{string.Join(", ", w.keywords)}]";
@@ -786,7 +783,7 @@ public partial class ArmyBuilder : Form
                 }
                 else
                 {
-                    string weaponStats = Verbose
+                    string weaponStats = SharedData.Verbose
                         ? Utilities.ToVerboseWeaponStats(w.weapon_stats, w.keywords)
                         : w.weapon_stats;
                     string wText = $"{w.name} — {weaponStats}\n";
@@ -797,7 +794,7 @@ public partial class ArmyBuilder : Form
                     {
                         foreach (var a in w.ammos)
                         {
-                            string ammoStats = Verbose
+                            string ammoStats = SharedData.Verbose
                                 ? Utilities.ToVerboseWeaponStats(a.ammo_stats, a.keywords)
                                 : a.ammo_stats;
                             string aText = $"  -> {a.name} {ammoStats}";
@@ -858,11 +855,11 @@ public partial class ArmyBuilder : Form
     }
 
     // Slight different compared to PlayScreen
-    private void ShowNodeDetails(TreeNode node)
+    public static void ShowNodeDetails(TreeNode node, RichTextBox textBox)
     {
         if (node?.Tag == null)
         {
-            detailsTextBox.Text = node?.Text ?? "";
+            textBox.Text = node?.Text ?? "";
             return;
         }
 
@@ -870,13 +867,13 @@ public partial class ArmyBuilder : Form
         {
             case KeywordInfo kwInfo:
                 {
-                    detailsTextBox.Text = $"{kwInfo.Keyword}\r\n\r\n{FormatDescription(kwInfo.Description)}";
+                    textBox.Text = $"{kwInfo.Keyword}\r\n\r\n{FormatDescription(kwInfo.Description)}";
                     break;
                 }
 
             case List<KeywordInfo> kwList:
                 {
-                    detailsTextBox.Text = string.Join(
+                    textBox.Text = string.Join(
                         "\r\n\r\n----------\r\n\r\n",
                         kwList.Select(k => $"{k.Keyword}\r\n\r\n{FormatDescription(k.Description)}")
                     );
@@ -886,25 +883,25 @@ public partial class ArmyBuilder : Form
             case UnitTemplate unit:
                 {
                     // Format library units
-                    detailsTextBox.Text = FormatUnitDetails(unit);
+                    textBox.Text = FormatUnitDetails(unit);
                     break;
                 }
 
             case ActiveUnitEntry activeEntry:
                 {
                     // Format active army units with their custom names
-                    detailsTextBox.Text = FormatUnitDetails(activeEntry.Unit, $"{activeEntry.Unit.name} — \"{activeEntry.CustomName}\"");
+                    textBox.Text = FormatUnitDetails(activeEntry.Unit, $"{activeEntry.Unit.name} — \"{activeEntry.CustomName}\"");
                     break;
                 }
 
             default:
-                detailsTextBox.Text = node.Text;
+                textBox.Text = node.Text;
                 break;
         }
 
-        detailsTextBox.SelectionStart = 0;
-        detailsTextBox.SelectionLength = 0;
-        detailsTextBox.ScrollToCaret();
+        textBox.SelectionStart = 0;
+        textBox.SelectionLength = 0;
+        textBox.ScrollToCaret();
     }
 
     private void availableArmyTree_NodeMouseDoubleClick(object sender, TreeNodeMouseClickEventArgs e)
@@ -2097,7 +2094,7 @@ public partial class ArmyBuilder : Form
         MessageBox.Show($"Army saved successfully as:\n{customFileName}", "Save Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
-    public void LoadArmyFromFile(string filePath, GameData data)
+    public void LoadArmyFromFile(string filePath)
     {
         if (!System.IO.File.Exists(filePath)) return;
 
@@ -2108,7 +2105,7 @@ public partial class ArmyBuilder : Form
 
             if (saveData == null) return;
 
-            SelectFaction(saveData.FactionName, saveData.ArmyName, saveData.MaxPoints, data);
+            SelectFaction(saveData.FactionName, saveData.ArmyName, saveData.MaxPoints);
 
             activeArmyTree.BeginUpdate();
             activeArmyTree.Nodes.Clear();
@@ -2223,7 +2220,6 @@ public partial class ArmyBuilder : Form
         PlayScreen playScreen = new PlayScreen();
         playScreen.LoadArmyFromData(army);
         playScreen.Show();
-        playScreen.Verbose = Verbose;
 
         this.Hide();
         playScreen.FormClosed += (s, args) =>
