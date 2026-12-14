@@ -15,6 +15,7 @@ public partial class PlayScreen : Form
     public bool ReturnToMenu { get; private set; } = false;
 
     private HitCalculator hitCalculatorForm;
+    private FactionViewer unitBrowserForm;
 
     // Core Game Data caches
     private List<UnitTemplate> factionUnits;
@@ -1407,6 +1408,38 @@ public partial class PlayScreen : Form
             if (hitCalculatorForm == null) return;
             hitCalculatorForm.Close();
             hitCalculatorForm = null;
+        }
+    }
+
+    // Currently appears on the left, consider going right? Just copy the script from armybuilder
+    private void unitBrowserCheck_CheckedChanged(object sender, EventArgs e)
+    {
+        if (unitBrowserCheck.Checked)
+        {
+            if (unitBrowserForm == null || unitBrowserForm.IsDisposed)
+            {
+                unitBrowserForm = new FactionViewer();
+                unitBrowserForm.FormClosed += (s, args) =>
+                {
+                    unitBrowserForm = null;
+                    unitBrowserCheck.Checked = false;
+                };
+                unitBrowserForm.Show(this);
+            }
+            else
+            {
+                if (unitBrowserForm.WindowState == FormWindowState.Minimized) unitBrowserForm.WindowState = FormWindowState.Normal;
+                unitBrowserForm.Activate();
+            }
+
+            _ = Utilities.FollowWindow(this, FollowSide.Left, unitBrowserForm);
+            this.Focus();
+        }
+        else
+        {
+            if (unitBrowserForm == null) return;
+            unitBrowserForm.Close();
+            unitBrowserForm = null;
         }
     }
 }

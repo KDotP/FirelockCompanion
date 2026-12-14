@@ -40,6 +40,7 @@
             ActiveArmy = new Label();
             activeArmyTree = new TreeView();
             splitContainer4 = new SplitContainer();
+            unitBrowserCheck = new CheckBox();
             hitCalculatorCheck = new CheckBox();
             label1 = new Label();
             splitContainer3 = new SplitContainer();
@@ -224,6 +225,7 @@
             // splitContainer4.Panel1
             // 
             splitContainer4.Panel1.BackColor = SystemColors.ControlLight;
+            splitContainer4.Panel1.Controls.Add(unitBrowserCheck);
             splitContainer4.Panel1.Controls.Add(hitCalculatorCheck);
             splitContainer4.Panel1.Controls.Add(label1);
             // 
@@ -234,10 +236,21 @@
             splitContainer4.SplitterDistance = 25;
             splitContainer4.TabIndex = 0;
             // 
+            // unitBrowserCheck
+            // 
+            unitBrowserCheck.AutoSize = true;
+            unitBrowserCheck.Location = new Point(3, 2);
+            unitBrowserCheck.Name = "unitBrowserCheck";
+            unitBrowserCheck.Size = new Size(93, 19);
+            unitBrowserCheck.TabIndex = 3;
+            unitBrowserCheck.Text = "Unit Browser";
+            unitBrowserCheck.UseVisualStyleBackColor = true;
+            unitBrowserCheck.CheckedChanged += unitBrowserCheck_CheckedChanged;
+            // 
             // hitCalculatorCheck
             // 
             hitCalculatorCheck.AutoSize = true;
-            hitCalculatorCheck.Location = new Point(396, 3);
+            hitCalculatorCheck.Location = new Point(396, 2);
             hitCalculatorCheck.Name = "hitCalculatorCheck";
             hitCalculatorCheck.Size = new Size(107, 19);
             hitCalculatorCheck.TabIndex = 3;
@@ -367,5 +380,6 @@
         private Label currentArmyValueLabel;
         private Button ttsButton;
         private CheckBox hitCalculatorCheck;
+        private CheckBox unitBrowserCheck;
     }
 }
