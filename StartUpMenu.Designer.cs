@@ -40,7 +40,6 @@
             versionLabel = new Label();
             versionControlLinkLabel = new Label();
             modManagerButton = new Button();
-            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -158,22 +157,11 @@
             modManagerButton.UseVisualStyleBackColor = false;
             modManagerButton.Click += modManagerButton_Click;
             // 
-            // button1
-            // 
-            button1.Location = new Point(148, 120);
-            button1.Name = "button1";
-            button1.Size = new Size(140, 61);
-            button1.TabIndex = 11;
-            button1.Text = "Rerun Diagnostics";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
-            // 
             // StartUpMenu
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(460, 304);
-            Controls.Add(button1);
             Controls.Add(modManagerButton);
             Controls.Add(versionControlLinkLabel);
             Controls.Add(versionLabel);
@@ -209,6 +197,5 @@
         private Label versionLabel;
         private Label versionControlLinkLabel;
         private Button modManagerButton;
-        private Button button1;
     }
 }

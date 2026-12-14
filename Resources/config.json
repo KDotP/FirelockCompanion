@@ -2,5 +2,6 @@
   "enable_version_control": "true",
   "faction_agnostic": "false",
   "enable_scenario_units": "false",
-  "use_official_roles": "true"
+  "use_official_roles": "true",
+  "populate_sub_nodes": "false"
 }

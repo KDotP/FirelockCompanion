@@ -19,6 +19,7 @@ public partial class ArmyBuilder : Form
     private HitCalculator hitCalculatorForm;
     private ArmyStats statsForm;
     public bool useClasses = true;
+    public bool useSubnodes = false;
     private Dictionary<string, RoleInfo> roleDefinitions = new();
     private List<string> classes = new();
 

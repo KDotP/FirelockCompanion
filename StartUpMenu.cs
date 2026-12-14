@@ -21,6 +21,7 @@ namespace FirelockCompanion
         private Version version;
         private Version availableVersion;
         private bool useClasses = true;
+        private bool useSubnodes = false;
 
         private enum VersionResult
         {
@@ -50,28 +51,38 @@ namespace FirelockCompanion
             // RunDiag(); // Remove once scaling issues are fixed
         }
 
-        // For fixing scaling issues, remove
-        private void RunDiag()
+        private void LoadTitleFont()
         {
-            var screen = Screen.FromControl(this);
+            string fontPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Bombardier-Regular.ttf");
+            customFonts.AddFontFile(fontPath);
+            titleFont = new Font(customFonts.Families[0], 36, FontStyle.Regular);
+            titleLabel.Font = titleFont;
+        }
 
-            var sb = new System.Text.StringBuilder();
+        private ArmyBuilder createArmyBuilder()
+        {
+            ArmyBuilder armyBuilder = new ArmyBuilder();
 
-            sb.AppendLine($"Device DPI: {DeviceDpi}");
-            sb.AppendLine($"Screen bounds: {screen.Bounds}");
-            sb.AppendLine($"Screen working area: {screen.WorkingArea}");
+            armyBuilder.Verbose = verboseCheckbox.Checked;
+            armyBuilder.useClasses = useClasses;
+            armyBuilder.useSubnodes = useSubnodes;
 
-            sb.AppendLine($"Form size: {Size}");
-            sb.AppendLine($"Form client size: {ClientSize}");
+            // Close if window closed, show menu if back is used
+            armyBuilder.FormClosed += (s, args) =>
+            {
+                if (armyBuilder.ReturnToMenu)
+                {
+                    this.Show();
+                }
+                else
+                {
+                    this.Close();
+                }
+            };
+            armyBuilder.Show(); // No idea why this is needed, but it's only needed for this call
+            this.Hide();
 
-            sb.AppendLine($"AutoScaleMode: {AutoScaleMode}");
-            sb.AppendLine($"AutoScaleDimensions: {AutoScaleDimensions}");
-            sb.AppendLine($"CurrentAutoScaleDimensions: {CurrentAutoScaleDimensions}");
-
-            sb.AppendLine($"Font: {Font.Name}");
-            sb.AppendLine($"Font size: {Font.Size}");
-
-            MessageBox.Show(string.Join("\n", sb.ToString()), "Diagnostic Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return armyBuilder;
         }
 
         private void newArmyButton_Click(object sender, EventArgs e)
@@ -80,35 +91,11 @@ namespace FirelockCompanion
             {
                 if (popup.ShowDialog() == DialogResult.OK)
                 {
-                    ArmyBuilder armyBuilder = new ArmyBuilder();
-                    armyBuilder.Verbose = verboseCheckbox.Checked;
-                    armyBuilder.SelectFaction(popup.SelectedFaction, popup.ArmyName, popup.SelectedPoints);
-                    armyBuilder.useClasses = useClasses;
-
-                    // Close if window closed, show menu if back is used
-                    armyBuilder.FormClosed += (s, args) =>
-                    {
-                        if (armyBuilder.ReturnToMenu)
-                        {
-                            this.Show();
-                        }
-                        else
-                        {
-                            this.Close();
-                        }
-                    };
-                    armyBuilder.Show(); // No idea why this is needed, but it's only needed for this call
-                    this.Hide();
+                    ArmyBuilder armyBuilder = createArmyBuilder();
+                    
+                    armyBuilder.SelectFaction(popup.SelectedFaction, popup.ArmyName, popup.SelectedPoints); 
                 }
             }
-        }
-
-        private void LoadTitleFont()
-        {
-            string fontPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Resources", "Bombardier-Regular.ttf");
-            customFonts.AddFontFile(fontPath);
-            titleFont = new Font(customFonts.Families[0], 36, FontStyle.Regular);
-            titleLabel.Font = titleFont;
         }
 
         private void loadEditButton_Click(object sender, EventArgs e)
@@ -119,30 +106,8 @@ namespace FirelockCompanion
                 {
                     string fileToLoad = loadDialog.SelectedFilePath;
 
-                    // Create the ArmyBuilder window
-                    ArmyBuilder builderForm = new ArmyBuilder();
-
-                    builderForm.Verbose = verboseCheckbox.Checked;
-
-                    // Ensure all UI elements are shown
-                    builderForm.Show();
-
-                    // Push the data into the builder
-                    builderForm.LoadArmyFromFile(fileToLoad);
-                    builderForm.useClasses = useClasses;
-
-                    this.Hide();
-                    builderForm.FormClosed += (s, args) =>
-                    {
-                        if (builderForm.ReturnToMenu)
-                        {
-                            this.Show();
-                        }
-                        else
-                        {
-                            this.Close();
-                        }
-                    };
+                    ArmyBuilder armyBuilder = createArmyBuilder();
+                    armyBuilder.LoadArmyFromFile(fileToLoad);
                 }
             }
         }
@@ -198,6 +163,7 @@ namespace FirelockCompanion
                     // What if I were to also load other settings and pass them down to armybuilder and claim the app is loosely coupled?
                     // Delightfully devilish seymour
                     useClasses = bool.Parse(configData["use_official_roles"].ToString());
+                    useSubnodes = bool.Parse(configData["populate_sub_nodes"].ToString());
                 }
                 catch (Exception ex)
                 {
@@ -332,11 +298,6 @@ namespace FirelockCompanion
             {
                 LoadModManifest(); // Refresh the mod manifest when the manager closes
             };
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            RunDiag();
         }
     }
 }
