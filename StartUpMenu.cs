@@ -22,6 +22,7 @@ namespace FirelockCompanion
         private Version availableVersion;
         private bool useClasses = true;
         private bool useSubnodes = false;
+        private GameData? gameData; // So other things can use
 
         private enum VersionResult
         {
@@ -48,7 +49,42 @@ namespace FirelockCompanion
                 SetVersionControlLink(result);
             }
             LoadTitleFont();
-            // RunDiag(); // Remove once scaling issues are fixed
+            LoadData();
+        }
+
+        private void LoadData()
+        {
+            try
+            {
+                string jsonString = System.IO.File.ReadAllText("Data.json");
+                gameData = System.Text.Json.JsonSerializer.Deserialize<GameData>(jsonString);
+
+                // Custom content loader
+                try
+                {
+                    string modManifestPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Custom Content/mods.manifest.json");
+                    string json = File.ReadAllText(modManifestPath);
+                    List<string> loadedMods = JsonSerializer.Deserialize<Utilities.CustomFactions>(json).enabled;
+                    foreach (string mod in loadedMods)
+                    {
+                        string modPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, $"Custom Content/{mod}.json");
+                        string customString = System.IO.File.ReadAllText(modPath) ?? "null";
+                        if (customString != "null")
+                        {
+                            GameData customData = System.Text.Json.JsonSerializer.Deserialize<GameData>(customString);
+                            gameData.Merge(customData);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error loading custom content. Check Mod Manager.\n{ex.Message}", "Custom Content Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading factions: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void LoadTitleFont()
@@ -87,7 +123,7 @@ namespace FirelockCompanion
 
         private void newArmyButton_Click(object sender, EventArgs e)
         {
-            using (NewMenu popup = new NewMenu())
+            using (NewMenu popup = new NewMenu(gameData))
             {
                 if (popup.ShowDialog() == DialogResult.OK)
                 {

@@ -21,18 +21,12 @@ namespace FirelockCompanion
         public string ArmyName { get; private set; }
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public int SelectedPoints { get; private set; }
+        private GameData? data;
 
-        // Needs both to properly compile I think idk I'm tired
-        private class CustomFactions
-        {
-            public List<string> enabled { get; set; } = new List<string>();
-            public List<string> disabled { get; set; } = new List<string>();
-        }
-
-        public NewMenu()
+        public NewMenu(GameData importData)
         {
             InitializeComponent();
-
+            data = importData;
             factionBox.DropDownStyle = ComboBoxStyle.DropDownList;
 
             PopulateComboBox();
@@ -40,47 +34,15 @@ namespace FirelockCompanion
 
         private void PopulateComboBox()
         {
-            try
-            {
-                string jsonString = System.IO.File.ReadAllText("Data.json");
-                GameData data = System.Text.Json.JsonSerializer.Deserialize<GameData>(jsonString);
+           factionBox.Items.Clear();
 
-                // Custom content loader
-                try
-                {
-                    string modManifestPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Custom Content/mods.manifest.json");
-                    string json = File.ReadAllText(modManifestPath);
-                    List<string> loadedMods = JsonSerializer.Deserialize<CustomFactions>(json).enabled;
-                    foreach(string mod in loadedMods)
-                    {
-                        string modPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, $"Custom Content/{mod}.json");
-                        string customString = System.IO.File.ReadAllText(modPath) ?? "null";
-                        if (customString != "null")
-                        {
-                            GameData customData = System.Text.Json.JsonSerializer.Deserialize<GameData>(customString);
-                            data.Merge(customData);
-                        }
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error loading custom content. Check Mod Manager.\n{ex.Message}", "Custom Content Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+           factionBox.Items.Add("Select a faction...");
+           factionBox.SelectedIndex = 0;
 
-                factionBox.Items.Clear();
-
-                factionBox.Items.Add("Select a faction...");
-                factionBox.SelectedIndex = 0;
-
-                foreach (string factionName in data.factions.Keys)
-                {
-                    factionBox.Items.Add(factionName);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error loading factions: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+           foreach (string factionName in data.factions.Keys)
+           {
+                factionBox.Items.Add(factionName);
+           }
         }
 
         private void createButton_Click(object sender, EventArgs e)

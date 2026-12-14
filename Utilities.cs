@@ -11,6 +11,12 @@ namespace FirelockCompanion
 
     public static class Utilities
     {
+        public class CustomFactions
+        {
+            public List<string> enabled { get; set; } = new List<string>();
+            public List<string> disabled { get; set; } = new List<string>();
+        }
+
         public static string ToVerbose(string conciseStats)
         {
             if (string.IsNullOrWhiteSpace(conciseStats))

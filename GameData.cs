@@ -12,7 +12,7 @@ namespace FirelockCompanion
     public enum EmbarkStatus { None, Embarked, Desanted }
     public enum EmbarkRole { None, Carrier, Passenger }
 
-    internal class GameData
+    public class GameData
     {
         public Dictionary<string, string> keywords { get; set; }
         public Dictionary<string, List<UnitTemplate>> factions { get; set; }
