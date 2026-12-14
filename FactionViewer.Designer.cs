@@ -122,9 +122,13 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(488, 637);
             Controls.Add(splitContainer1);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
             Icon = (Icon)resources.GetObject("$this.Icon");
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "FactionViewer";
-            Text = "Faction Viewer";
+            ShowInTaskbar = false;
+            Text = "Unit Browser";
             splitContainer1.Panel1.ResumeLayout(false);
             splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
