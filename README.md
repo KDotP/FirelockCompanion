@@ -9,6 +9,10 @@ When we hooked it up, it seemed curious, but didn’t even hesitate when we fed 
 
 \- Rayleigh Irving, Federal Intelligence
 
+## FAQ
+
+Before starting, I recommend reading the FAQ here: https://github.com/KDotP/FirelockCompanion/discussions/19
+
 ## Features
 
 - **Army Builder**: Beyond just tracking point usage, Firelock Companion also lists all unit stats, weapon stats, and keyword definitions! Gone are the days of searching through the books for what Saturating means. Also tracks command points, groups, embarking, desanting, and even towing!

@@ -40,6 +40,7 @@
             versionControlLinkLabel = new Label();
             modManagerButton = new Button();
             pictureBox1 = new PictureBox();
+            button1 = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -157,11 +158,23 @@
             pictureBox1.TabIndex = 4;
             pictureBox1.TabStop = false;
             // 
+            // button1
+            // 
+            button1.BackColor = SystemColors.ActiveCaption;
+            button1.Location = new Point(437, 2);
+            button1.Name = "button1";
+            button1.Size = new Size(20, 23);
+            button1.TabIndex = 11;
+            button1.Text = "?";
+            button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
+            // 
             // StartUpMenu
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(460, 304);
+            Controls.Add(button1);
             Controls.Add(modManagerButton);
             Controls.Add(versionControlLinkLabel);
             Controls.Add(versionLabel);
@@ -197,5 +210,6 @@
         private Label versionControlLinkLabel;
         private Button modManagerButton;
         private PictureBox pictureBox1;
+        private Button button1;
     }
 }

@@ -176,7 +176,7 @@
             ttsButton.Name = "ttsButton";
             ttsButton.Size = new Size(85, 28);
             ttsButton.TabIndex = 3;
-            ttsButton.Text = "Sent to TTS";
+            ttsButton.Text = "Send to TTS";
             ttsButton.UseVisualStyleBackColor = true;
             ttsButton.Click += ttsButton_Click;
             // 

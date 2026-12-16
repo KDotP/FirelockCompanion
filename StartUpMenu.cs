@@ -126,8 +126,8 @@ namespace FirelockCompanion
                 if (popup.ShowDialog() == DialogResult.OK)
                 {
                     ArmyBuilder armyBuilder = CreateArmyBuilder();
-                    
-                    armyBuilder.SelectFaction(popup.SelectedFaction, popup.ArmyName, popup.SelectedPoints); 
+
+                    armyBuilder.SelectFaction(popup.SelectedFaction, popup.ArmyName, popup.SelectedPoints);
                 }
             }
         }
@@ -332,6 +332,16 @@ namespace FirelockCompanion
                 LoadModManifest(); // Refresh the mod manifest when the manager closes
                 LoadData(); // Reload the data to include any new mods that were enabled
             };
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            // Opens link in default browser
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = "https://github.com/KDotP/FirelockCompanion/discussions/19",
+                UseShellExecute = true
+            });
         }
     }
 }
