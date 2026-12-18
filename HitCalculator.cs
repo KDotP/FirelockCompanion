@@ -16,6 +16,9 @@ namespace FirelockCompanion
         Dictionary<string, Dictionary<string, int>> lookupTable = new Dictionary<string, Dictionary<string, int>>();
         public Task followTask;
 
+        private int savedHitChance = -1;
+        private int savedKillChance = -1;
+
         public HitCalculator()
         {
             InitializeComponent();
@@ -35,6 +38,7 @@ namespace FirelockCompanion
             coverTextbox.TextChanged += (s, e) => calculateResults();
             strengthTextbox.TextChanged += (s, e) => calculateResults();
             toughnessTextbox.TextChanged += (s, e) => calculateResults();
+            diceTextbox.TextChanged += (s, e) => calculateResults();
         }
 
         private void CalculateAccuracy()
@@ -43,6 +47,7 @@ namespace FirelockCompanion
             if (!int.TryParse(accuracyTextbox.Text, out int accuracy))
             {
                 hitLabel.Text = "Hits on N/A";
+                savedHitChance = -1;
                 return;
             }
 
@@ -66,6 +71,7 @@ namespace FirelockCompanion
             if (!int.TryParse(pinTextbox.Text, out int pin))
             {
                 hitLabel.Text = "Hits on N/A";
+                savedHitChance = -1;
                 return;
             }
             accuracy += (int)Math.Floor(pin * 0.5); // Round down pin for -1 per 2
@@ -73,15 +79,18 @@ namespace FirelockCompanion
             if (accuracy <= 1)
             {
                 hitLabel.Text = $"Cannot miss!";
+                savedHitChance = 1;
             }
             else if (accuracy > 6)
             {
                 hitLabel.Text = $"Cannot hit";
+                savedHitChance = -1;
                 return;
             }
             else
             {
                 hitLabel.Text = $"Hits on {accuracy}+";
+                savedHitChance = accuracy;
             }
         }
 
@@ -93,12 +102,14 @@ namespace FirelockCompanion
             if (!lookupTable.TryGetValue(strength, out var row))
             {
                 killLabel.Text = "Kills on N/A";
+                savedKillChance = -1;
                 return;
             }
 
             if (!row.TryGetValue(toughness, out int killChance))
             {
                 killLabel.Text = "Kills on N/A";
+                savedKillChance = -1;
                 return;
             }
 
@@ -140,21 +151,55 @@ namespace FirelockCompanion
             {
                 killLabel.Text = "Could Never Kill";
                 hitLabel.Text = "Hits on N/A"; // You cannot shoot pointless shots
+                savedKillChance = -1;
             }
             else if (killChance <= 1)
             {
                 killLabel.Text = "Will always kill";
+                savedKillChance = 1;
             }
             else
             {
                 killLabel.Text = $"Kills on {killChance}+";
+                savedKillChance = killChance;
             }
+        }
+
+        private void CalculateDice()
+        {
+            if(!int.TryParse(diceTextbox.Text, out int dice)) {
+                averagePinLabel.Text = "N/A Average Pin";
+                killChanceLabel.Text = "N/A% Chance to Kill";
+                return;
+            }
+
+            // Can't fire at all if there's no chance to kill
+            if (savedHitChance <= -1 || savedKillChance <= -1 || savedHitChance > 6 || savedKillChance > 6)
+            {
+                averagePinLabel.Text = "N/A Average Pin";
+                killChanceLabel.Text = "N/A% Chance to Kill";
+                return;
+            }
+
+            // I cast... int to double! I also upcast it to third level
+            // This kept failing so everything gets a cast
+            double hitChance = (7.0 - (double) savedHitChance) / 6.0;
+            double missChance = ((double) savedHitChance - 1.0) / 6.0;
+            double averagePin = ((hitChance * 3.0) + (missChance)) * (double) dice;
+            averagePin = Math.Round(averagePin, 2);
+            averagePinLabel.Text = $"{averagePin.ToString()} Average Pin";
+
+            double killChance = (7 - (double) savedKillChance) / 6.0;
+            double successChance = hitChance * killChance;
+            double anyShotKills = Math.Round(1.0 - Math.Pow(1.0 - successChance, dice), 2);
+            killChanceLabel.Text = $"{anyShotKills * 100}% Chance to Kill";
         }
 
         private void calculateResults()
         {
             CalculateAccuracy();
             CalculateKill();
+            CalculateDice();
         }
 
         private void LoadLookupTable()

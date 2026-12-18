@@ -51,16 +51,22 @@
             resultsBox = new GroupBox();
             killLabel = new Label();
             hitLabel = new Label();
+            diceTextbox = new TextBox();
+            label7 = new Label();
+            groupBox4 = new GroupBox();
+            killChanceLabel = new Label();
+            averagePinLabel = new Label();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox3.SuspendLayout();
             resultsBox.SuspendLayout();
+            groupBox4.SuspendLayout();
             SuspendLayout();
             // 
             // accuracyTextbox
             // 
             accuracyTextbox.Location = new Point(12, 27);
-            accuracyTextbox.MaxLength = 2;
+            accuracyTextbox.MaxLength = 1;
             accuracyTextbox.Name = "accuracyTextbox";
             accuracyTextbox.Size = new Size(128, 23);
             accuracyTextbox.TabIndex = 0;
@@ -259,7 +265,7 @@
             resultsBox.BackColor = Color.AntiqueWhite;
             resultsBox.Controls.Add(killLabel);
             resultsBox.Controls.Add(hitLabel);
-            resultsBox.Location = new Point(12, 443);
+            resultsBox.Location = new Point(12, 448);
             resultsBox.Name = "resultsBox";
             resultsBox.Size = new Size(128, 60);
             resultsBox.TabIndex = 7;
@@ -284,11 +290,63 @@
             hitLabel.TabIndex = 0;
             hitLabel.Text = "Hits on 4+";
             // 
+            // diceTextbox
+            // 
+            diceTextbox.Location = new Point(12, 532);
+            diceTextbox.MaxLength = 2;
+            diceTextbox.Name = "diceTextbox";
+            diceTextbox.Size = new Size(128, 23);
+            diceTextbox.TabIndex = 10;
+            diceTextbox.Text = "1";
+            diceTextbox.TextAlign = HorizontalAlignment.Center;
+            // 
+            // label7
+            // 
+            label7.Location = new Point(12, 514);
+            label7.Name = "label7";
+            label7.Size = new Size(128, 23);
+            label7.TabIndex = 10;
+            label7.Text = "Attack Dice";
+            label7.TextAlign = ContentAlignment.TopCenter;
+            // 
+            // groupBox4
+            // 
+            groupBox4.BackColor = Color.LightGoldenrodYellow;
+            groupBox4.Controls.Add(killChanceLabel);
+            groupBox4.Controls.Add(averagePinLabel);
+            groupBox4.Location = new Point(12, 565);
+            groupBox4.Name = "groupBox4";
+            groupBox4.Size = new Size(128, 60);
+            groupBox4.TabIndex = 8;
+            groupBox4.TabStop = false;
+            groupBox4.Text = "Odds";
+            // 
+            // killChanceLabel
+            // 
+            killChanceLabel.AutoSize = true;
+            killChanceLabel.Location = new Point(9, 36);
+            killChanceLabel.Name = "killChanceLabel";
+            killChanceLabel.Size = new Size(105, 15);
+            killChanceLabel.TabIndex = 0;
+            killChanceLabel.Text = "50% Chance to Kill";
+            // 
+            // averagePinLabel
+            // 
+            averagePinLabel.AutoSize = true;
+            averagePinLabel.Location = new Point(9, 19);
+            averagePinLabel.Name = "averagePinLabel";
+            averagePinLabel.Size = new Size(79, 15);
+            averagePinLabel.TabIndex = 0;
+            averagePinLabel.Text = "2 Average Pin";
+            // 
             // HitCalculator
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(152, 515);
+            ClientSize = new Size(152, 636);
+            Controls.Add(groupBox4);
+            Controls.Add(diceTextbox);
+            Controls.Add(label7);
             Controls.Add(resultsBox);
             Controls.Add(groupBox3);
             Controls.Add(groupBox2);
@@ -315,6 +373,8 @@
             groupBox3.PerformLayout();
             resultsBox.ResumeLayout(false);
             resultsBox.PerformLayout();
+            groupBox4.ResumeLayout(false);
+            groupBox4.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -343,5 +403,10 @@
         private GroupBox resultsBox;
         private Label killLabel;
         private Label hitLabel;
+        private TextBox diceTextbox;
+        private Label label7;
+        private GroupBox groupBox4;
+        private Label killChanceLabel;
+        private Label averagePinLabel;
     }
 }

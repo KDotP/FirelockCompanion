@@ -327,7 +327,7 @@ namespace FirelockCompanion
                 if (lines.Count > 0)
                     lines.Add("");
 
-                lines.Add($"**{groupNode.Text}**");
+                lines.Add($"**{groupNode.Text} **");
 
                 foreach (TreeNode unitNode in groupNode.Nodes)
                 {
