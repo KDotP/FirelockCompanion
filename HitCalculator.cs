@@ -24,6 +24,7 @@ namespace FirelockCompanion
             InitializeComponent();
             LoadLookupTable();
             SubscribeElements();
+            calculateResults();
         }
 
         private void SubscribeElements()
@@ -191,9 +192,8 @@ namespace FirelockCompanion
 
             double killChance = (7 - (double) savedKillChance) / 6.0;
             double successChance = hitChance * killChance;
-            double anyShotKills = Math.Round(1.0 - Math.Pow(1.0 - successChance, dice), 2);
-            int finalKillChance = (int) (anyShotKills * 100);
-            killChanceLabel.Text = $"{finalKillChance}% Chance to Kill";
+            double anyShotKills = Math.Round(1.0 - Math.Pow(1.0 - successChance, dice), 2) * 100;
+            killChanceLabel.Text = $"{(int) anyShotKills}% Chance to Kill";
         }
 
         private void calculateResults()

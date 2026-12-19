@@ -328,7 +328,7 @@
             killChanceLabel.Name = "killChanceLabel";
             killChanceLabel.Size = new Size(105, 15);
             killChanceLabel.TabIndex = 0;
-            killChanceLabel.Text = "50% Chance to Kill";
+            killChanceLabel.Text = "25% Chance to Kill";
             // 
             // averagePinLabel
             // 
