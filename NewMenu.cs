@@ -66,11 +66,6 @@ namespace FirelockCompanion
             try
             {
                 SelectedPoints = int.Parse(pointsBox.Text);
-                if (SelectedPoints % 100 != 0)
-                {
-                    MessageBox.Show($"Army points must be a multiple of 100.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
             }
             catch
             {
