@@ -94,9 +94,9 @@
             label1.Font = new Font("Segoe UI", 9.75F, FontStyle.Italic, GraphicsUnit.Point, 0);
             label1.Location = new Point(3, 261);
             label1.Name = "label1";
-            label1.Size = new Size(92, 34);
+            label1.Size = new Size(112, 34);
             label1.TabIndex = 5;
-            label1.Text = "Firelock 198X\r\nby RifleInfantry";
+            label1.Text = "Firelock 198X\r\nby Drekfort M.D.C.";
             // 
             // verboseCheckbox
             // 

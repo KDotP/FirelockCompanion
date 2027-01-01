@@ -72,7 +72,7 @@ There's a healthy mix of some of the best coding I've ever done and "eh, good en
 
 ## Acknowledgements
 
- - Thank you to RifleInfantry for developing Firelock 198X!
+ - Thank you to Drekfort M.D.C. for developing Firelock 198X!
     - Support Firelock 198X's development [>here<](https://www.patreon.com/RifleInfantry)
     - You can download Firelock 198X's manuals [>here<](https://drekfortmdc.itch.io/firelock-198x-09-public)
  - Thank you to everyone using Firelock Companion! I hope it helps make the game a little more approachable.
@@ -84,3 +84,15 @@ There's a healthy mix of some of the best coding I've ever done and "eh, good en
  - The Golden Hoard of Elektra was made by @Morgis [>link<](https://docs.google.com/document/d/1jCsIz0MDgUWVms92ny3cJUp_kED7dHNIkLH7Hss8oWA/edit?tab=t.0#heading=h.v0wsrqww9t3)
  - The Army of the Flat Counties was made by @Yerikim [>link<](https://docs.google.com/document/d/1ZPIKORBrY3KwI5AUOilD03VwK0QAD3VFeIaIjaM_N0E/edit?tab=t.0#heading=h.dmozfy5h94ej)
  - The Steel Valley Militia was made by @Optimore [>link<](https://docs.google.com/document/d/1nj8g634JoVUbrjtTmcJaXaufLzYrKsYrGws_aq8ZfmQ/edit?tab=t.0#heading=h.switk3x52mz9)
+
+ ## License
+
+This project is a derivative work of Firelock 198X by Drekfort M.D.C.
+
+The original work is licensed under the Creative Commons Attitbution-NonCommercial-ShareAlike 4.0 International License.
+
+This project is distributed under the same license.
+
+Modifications: This project has been modified from the original work. Changes include providing a novel method of interacting with the original work's content, as well as providing a new user interface and additional features not present in the original work. The modifications are intended to enhance the usability and accessibility of the original work for users.
+
+See the LICENSE file for more details.

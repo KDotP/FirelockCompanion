@@ -1,6 +1,7 @@
 [
   "Most weapons have a +1 chance to hit at half range.",
-  "TACOMs can spot from inside a carrier.",
+  "Units can spot from inside a carrier.",
+  "TACOMs can call missions from inside a carrier.",
   "Small arms can still be fired while inside a carrier.",
   "Units are still able to spot as normal while embarked, desanted, or towed.",
   "To decide which arc is targeted while firing on a target, use center to center measurement and use the first arc it passes through.",
@@ -8,9 +9,9 @@
   "For LOS, you can draw a line from any point on the edge of one unit to any point on the edge of another.",
   "Infinite blinds can embark/desant into vehicles and do not count towards that carrier's capacity.",
   "You can edit the Mass Rename list by editing NameLists.json in Resources.",
-  "Some units have keywords that don't exist in the standard game. Their keywords reflect special rules which Firelock Companion may need to be warned about.",
+  "Some units have keywords that don't exist in the standard game. Their keywords reflect special rules which Firelock Companion may need to handle internally.",
   "The first strength value for Shaped Charge ammo is the strength against armored targets, while the second is against infantry. There's more complexity, too. Check the keyword.",
-  "Rygo forces are estimated to only be ~160,000, including only 5,000 aircraft. Whenever you kill one, you're putting a measurable dent in their force numbers.",
+  "Rygo forces are estimated to only be ~160,000 \"people\", including a mere 5,000 aircraft. Whenever you kill one, you're putting a measurable dent in their force numbers.",
   "The earlier you throw you gunpowder into the great gun, the luckier you will be in the next year.",
   "Time-to-target is usually reduced by 1 at half range. This applies to guided and heavy indirect weapons.",
   "Vehicles do not lose movement from pin.",
@@ -25,7 +26,7 @@
   "Homing type attacks can still roll to hit aircraft that have left the board.",
   "If an attack and a smoke resolve at the same time, the attack does not suffer the smoke penalty.",
   "Per the rules, you are not allowed to play the Federals without first downing an entire bottle of your alcohol of choice.",
-  "It's okay to bring units with intent for them to die. It's not like you're the one writing letter back to their families.",
+  "It's okay to bring units with intent for them to die. It's not like you're the one writing letters back to their families.",
   "Smoke generally favors units with thermal sights or sense.",
-  "Any weapon with the Nuclear keyword cannot be reloaded."
+  "Any weapon with the Nuclear keyword cannot be reloaded unless it fails to arm when fired."
 ]
